@@ -6,6 +6,8 @@ const ptBR: Record<TranslationKey, string> = {
   'ping.title': '🏓 Pong!',
   'ping.latency': 'Latência',
   'ping.api': 'API',
+  'ping.websocket': 'Minha latência de **websocket** é **{latency}** ms.',
+  'ping.refresh': 'Atualizar',
 
   'language.description': 'Altera o idioma do bot',
   'language.option': 'Idioma a usar',

@@ -6,6 +6,8 @@ const hi: Record<TranslationKey, string> = {
   'ping.title': '🏓 पॉन्ग!',
   'ping.latency': 'लेटेंसी',
   'ping.api': 'API',
+  'ping.websocket': 'मेरी **वेबसॉकेट** लेटेंसी **{latency}** ms है।',
+  'ping.refresh': 'रीफ़्रेश',
 
   'language.description': 'बॉट की भाषा बदलें',
   'language.option': 'इस्तेमाल करने की भाषा',

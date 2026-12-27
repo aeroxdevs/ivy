@@ -6,6 +6,8 @@ const ja: Record<TranslationKey, string> = {
   'ping.title': '🏓 ポン！',
   'ping.latency': 'レイテンシ',
   'ping.api': 'API',
+  'ping.websocket': '**WebSocket** のレイテンシは **{latency}** ms です。',
+  'ping.refresh': '更新',
 
   'language.description': 'ボットの言語を変更します',
   'language.option': '使用する言語',

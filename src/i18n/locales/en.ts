@@ -4,6 +4,8 @@ const en = {
   'ping.title': '🏓 Pong!',
   'ping.latency': 'Latency',
   'ping.api': 'API',
+  'ping.websocket': 'My **websocket** latency is **{latency}** ms.',
+  'ping.refresh': 'Refresh',
 
   'language.description': 'Change the bot language',
   'language.option': 'Language to use',

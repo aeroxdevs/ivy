@@ -6,6 +6,8 @@ const ko: Record<TranslationKey, string> = {
   'ping.title': '🏓 퐁!',
   'ping.latency': '지연 시간',
   'ping.api': 'API',
+  'ping.websocket': '**웹소켓** 지연 시간은 **{latency}** ms입니다.',
+  'ping.refresh': '새로고침',
 
   'language.description': '봇 언어를 변경합니다',
   'language.option': '사용할 언어',

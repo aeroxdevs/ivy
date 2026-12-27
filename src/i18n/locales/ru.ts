@@ -6,6 +6,8 @@ const ru: Record<TranslationKey, string> = {
   'ping.title': '🏓 Понг!',
   'ping.latency': 'Задержка',
   'ping.api': 'API',
+  'ping.websocket': 'Задержка **websocket** — **{latency}** мс.',
+  'ping.refresh': 'Обновить',
 
   'language.description': 'Меняет язык бота',
   'language.option': 'Язык для использования',
