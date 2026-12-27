@@ -1,0 +1,14 @@
+import { MessageFlags } from 'discord.js'
+import type { ButtonHandler } from '@/types/interactions'
+import { buildPingContainer } from '@/utils/ping'
+
+export default {
+  async execute(interaction, _params, client) {
+    const websocketLatency = Math.round(client.ws.ping)
+
+    await interaction.update({
+      components: [buildPingContainer(websocketLatency)],
+      flags: MessageFlags.IsComponentsV2
+    })
+  }
+} satisfies ButtonHandler

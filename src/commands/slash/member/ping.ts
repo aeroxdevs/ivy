@@ -1,7 +1,7 @@
-import { SlashCommandBuilder, EmbedBuilder } from 'discord.js'
+import { MessageFlags, SlashCommandBuilder } from 'discord.js'
 import type { SlashCommand } from '@/types/commands'
 import { localize, translate } from '@/i18n'
-import { resolveLocale } from '@/services/locale'
+import { buildPingContainer } from '@/utils/ping'
 
 export default {
   data: new SlashCommandBuilder()
@@ -10,22 +10,11 @@ export default {
     .setDescriptionLocalizations(localize('ping.description')),
 
   async execute(interaction) {
-    const locale = await resolveLocale(interaction.guildId)
-    const start = Date.now()
-    await interaction.deferReply()
-    const latency = Date.now() - start
-    const apiLatency = Math.round(interaction.client.ws.ping)
+    const websocketLatency = Math.round(interaction.client.ws.ping)
 
-    await interaction.editReply({
-      embeds: [
-        new EmbedBuilder()
-          .setColor('Blue')
-          .setTitle(translate(locale, 'ping.title'))
-          .addFields(
-            { name: translate(locale, 'ping.latency'), value: `${latency}ms`, inline: true },
-            { name: translate(locale, 'ping.api'), value: `${apiLatency}ms`, inline: true }
-          )
-      ]
+    await interaction.reply({
+      components: [buildPingContainer(websocketLatency)],
+      flags: MessageFlags.IsComponentsV2
     })
   }
 } satisfies SlashCommand
