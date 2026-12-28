@@ -34,6 +34,14 @@ The goal is simple: one bot that covers the everyday needs of a Discord server. 
 
 ---
 
+## Invite
+
+Add Ivy to your Discord server with this link:
+
+https://discord.com/oauth2/authorize?client_id=1587037831132479621
+
+---
+
 ## Status
 
 Ivy is in active development. The core framework is in place, but the bot is not ready for production use yet.
