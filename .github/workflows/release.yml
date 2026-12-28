@@ -35,19 +35,35 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Read version
+        id: version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build archives
+        if: steps.version.outputs.exists == 'false'
         run: |
           git archive --format=zip --prefix=ivy/ -o ivy.zip HEAD
           git archive --format=tar.gz --prefix=ivy/ -o ivy.tar.gz HEAD
 
       - name: Create release
+        if: steps.version.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="build-${GITHUB_RUN_NUMBER}"
+          VERSION="${{ steps.version.outputs.version }}"
+          TAG="v$VERSION"
           COMMIT_MSG="$(git log -1 --pretty=%s)"
           BODY=$(printf 'Automated release from main.\n\nCommit: %s\n\n%s' "${GITHUB_SHA::7}" "$COMMIT_MSG")
           gh release create "$TAG" ivy.zip ivy.tar.gz \
-            --title "Ivy" \
+            --title "Ivy $TAG" \
             --notes "$BODY" \
             --target "$GITHUB_SHA"
