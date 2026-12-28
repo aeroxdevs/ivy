@@ -16,6 +16,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-workspace
+
+      - name: Typecheck
+        run: pnpm --ignore-workspace typecheck
+
+      - name: Lint
+        run: pnpm --ignore-workspace lint
+
       - name: Build archives
         run: |
           git archive --format=zip --prefix=ivy/ -o ivy.zip HEAD
