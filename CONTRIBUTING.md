@@ -156,12 +156,49 @@ If `package.json` or `pnpm-lock.yaml` changes after you pull, run `pnpm install`
 1. Create a new branch in your fork.
 2. Make your changes.
 3. Run the checks from section 4.2.
-4. Commit with a clear message. Use `update:` for features and fixes, `chore:` for small maintenance, and `ci:` for workflows.
+4. Commit with a clear message in the project format. See [Commit messages](#commit-messages) below.
 5. Push your branch and open a pull request against `main`.
 
 Describe what changed and why. Link the related issue if one exists. If your change affects how the bot behaves, open an issue first so we can talk about it before you spend time.
 
 Releases are made by the maintainers when the version in `package.json` changes. You do not need to edit the version.
+
+#### Commit messages
+
+Every commit message must use this format:
+
+```
+<type>: <short summary>
+```
+
+Rules:
+
+- Write the type in lowercase, then a colon, then one space.
+- Do not add a scope in parentheses.
+- Write the summary in lowercase, in the imperative form, with no period at the end.
+- Keep the summary short and clear. One line is usually enough.
+
+Allowed types:
+
+| Type | Use |
+| --- | --- |
+| `update` | New features and changes to existing behavior |
+| `fix` | Bug fixes |
+| `feat` | New features, as an alternative to `update` |
+| `chore` | Maintenance, docs, or small cleanup |
+| `ci` | GitHub Actions workflows |
+| `docs` | Documentation only |
+| `refactor` | Code cleanup without behavior changes |
+| `style` | Formatting only, no logic changes |
+
+Examples:
+
+```
+update: add jsk alias for dokdo
+fix: stop reply ping in help command
+chore: add CONTRIBUTING.md
+ci: release only when package version changes
+```
 
 ### 4.7 Report a bug
 
