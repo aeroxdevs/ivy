@@ -2,7 +2,12 @@ import { guildId as defaultGuildId } from '@/config/env'
 import type { GuildDocument } from '@/models/Guild'
 import Guild from '@/models/Guild'
 
-const configCache = new Map<string, { config: GuildDocument; cachedAt: number }>()
+// One cache per process. Build entries are separate bundles, so a module-level
+// cache would not be shared between commands and events.
+const cacheStore = globalThis as typeof globalThis & {
+  __ivyGuildConfigCache?: Map<string, { config: GuildDocument; cachedAt: number }>
+}
+const configCache = (cacheStore.__ivyGuildConfigCache ??= new Map())
 const CACHE_DURATION = 60_000
 
 function resolveGuildId(guildId?: string): string {

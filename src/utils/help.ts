@@ -1,3 +1,5 @@
+import fs from 'fs'
+import path from 'path'
 import {
   ActionRowBuilder,
   Colors,
@@ -11,8 +13,8 @@ import {
 import { translate, type Locale, type TranslationKey } from '@/i18n'
 
 export const HELP_SELECT_ID = 'help:select'
-export const HELP_BANNER_URL =
-  'https://raw.githubusercontent.com/shinoholic/ivy/main/assets/banner.png'
+export const HELP_BANNER_NAME = 'banner.png'
+export const HELP_BANNER_URL = `attachment://${HELP_BANNER_NAME}`
 
 export type HelpCategory = 'general' | 'settings'
 export type HelpView = HelpCategory | 'home'
@@ -31,6 +33,11 @@ export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
     labelKey: 'help.category.settings',
     commands: ['prefix', 'language']
   }
+}
+
+export function helpBannerFiles(): { attachment: string; name: string }[] {
+  const file = path.join(process.cwd(), 'assets', HELP_BANNER_NAME)
+  return fs.existsSync(file) ? [{ attachment: file, name: HELP_BANNER_NAME }] : []
 }
 
 function buildMenu(locale: Locale, view: HelpView): ActionRowBuilder<StringSelectMenuBuilder> {
@@ -59,18 +66,21 @@ function buildMenu(locale: Locale, view: HelpView): ActionRowBuilder<StringSelec
   return new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu)
 }
 
-export function buildHelpHomeContainer(locale: Locale): ContainerBuilder {
-  return new ContainerBuilder()
-    .setAccentColor(Colors.White)
-    .addMediaGalleryComponents(
+export function buildHelpHomeContainer(locale: Locale, includeBanner = true): ContainerBuilder {
+  const container = new ContainerBuilder().setAccentColor(Colors.White)
+
+  if (includeBanner) {
+    container.addMediaGalleryComponents(
       new MediaGalleryBuilder().addItems(new MediaGalleryItemBuilder().setURL(HELP_BANNER_URL))
     )
+  }
+
+  return container
     .addTextDisplayComponents(
       new TextDisplayBuilder().setContent(
         '-# **Your all-in-one Discord bot for effortless server control and a better community experience.**'
       )
     )
-    .addSeparatorComponents(new SeparatorBuilder())
     .addSeparatorComponents(new SeparatorBuilder())
     .addActionRowComponents(buildMenu(locale, 'home'))
     .addSeparatorComponents(new SeparatorBuilder())
