@@ -50,13 +50,13 @@ const COLORS = {
   rose: '\x1b[38;5;204m'
 } as const
 
-const LEVEL_COLORS: Record<LogLevel, string> = {
-  debug: COLORS.gray,
-  info: COLORS.cyan,
-  success: COLORS.green,
-  warn: COLORS.yellow,
-  error: COLORS.red,
-  fatal: COLORS.brightRed
+const LEVEL_STYLES: Record<LogLevel, { icon: string; label: string; color: string }> = {
+  debug: { icon: '◆', label: 'DEBUG', color: COLORS.gray },
+  info: { icon: '◆', label: 'INFO', color: COLORS.cyan },
+  success: { icon: '✔', label: 'OK', color: COLORS.green },
+  warn: { icon: '▲', label: 'WARN', color: COLORS.yellow },
+  error: { icon: '✖', label: 'ERROR', color: COLORS.red },
+  fatal: { icon: '✖', label: 'FATAL', color: COLORS.brightRed }
 }
 
 const TYPE_COLORS = {
@@ -67,7 +67,7 @@ const TYPE_COLORS = {
   key: COLORS.gray
 } as const
 
-const INDENT = 11
+const INDENT = 18
 
 let lastLineBlank = false
 
@@ -183,35 +183,66 @@ function printData(data: LogData): void {
   }
 }
 
-export function logBanner(title: string, color: BannerColor): void {
-  const accent = COLORS[color]
-  const width = Math.max(title.length + 6, 44)
-  const line = '═'.repeat(width)
-  const padded = title.padStart(Math.floor((width + title.length) / 2)).padEnd(width)
+function rgb(r: number, g: number, b: number): string {
+  return `\x1b[38;2;${r};${g};${b}m`
+}
+
+function gradient(text: string, from: [number, number, number], to: [number, number, number]): string {
+  const chars = [...text]
+  const steps = Math.max(1, chars.length - 1)
+
+  return (
+    chars
+      .map((char, index) => {
+        const t = index / steps
+        const r = Math.round(from[0] + (to[0] - from[0]) * t)
+        const g = Math.round(from[1] + (to[1] - from[1]) * t)
+        const b = Math.round(from[2] + (to[2] - from[2]) * t)
+        return rgb(r, g, b) + char
+      })
+      .join('') + COLORS.reset
+  )
+}
+
+const BANNER_ART = [
+  '██╗██╗   ██╗██╗   ██╗',
+  '██║██║   ██║╚██╗ ██╔╝',
+  '██║██║   ██║ ╚████╔╝',
+  '██║╚██╗ ██╔╝  ╚██╔╝',
+  '██║ ╚████╔╝    ██║',
+  '╚═╝  ╚═══╝     ╚═╝'
+]
+
+const BANNER_FROM: [number, number, number] = [88, 101, 242]
+const BANNER_TO: [number, number, number] = [235, 100, 220]
+
+export function logBanner(title: string, _color?: BannerColor): void {
+  const artWidth = Math.max(...BANNER_ART.map((row) => [...row].length))
+  const width = Math.max(artWidth, 44)
+  const rule = gradient('─'.repeat(width), BANNER_FROM, BANNER_TO)
+  const subtitle = `${title} · multipurpose Discord bot`
 
   blank()
+  console.log(rule)
+  for (const rawRow of BANNER_ART) {
+    const row = rawRow.padEnd(artWidth, ' ')
+    const pad = Math.max(0, Math.floor((width - [...row].length) / 2))
+    console.log(' '.repeat(pad) + gradient(row, BANNER_FROM, BANNER_TO))
+  }
+  console.log(rule)
   console.log(
-    [
-      accent + '╔' + line + '╗' + COLORS.reset,
-      accent +
-        '║' +
-        COLORS.reset +
-        COLORS.bold +
-        accent +
-        padded +
-        COLORS.reset +
-        accent +
-        '║' +
-        COLORS.reset,
-      accent + '╚' + line + '╝' + COLORS.reset
-    ].join('\n')
+    ' '.repeat(Math.max(0, Math.floor((width - subtitle.length) / 2))) +
+      COLORS.gray +
+      subtitle +
+      COLORS.reset
   )
   lastLineBlank = false
   blank()
 }
 
 function createLogger(level: LogLevel): LoggerFn {
-  const color = LEVEL_COLORS[level]
+  const styleInfo = LEVEL_STYLES[level]
+  const color = styleInfo.color
 
   const base = (message: string, data?: LogData, bold = false): void => {
     if (!message) return
@@ -220,11 +251,23 @@ function createLogger(level: LogLevel): LoggerFn {
     if (spaced) blank()
 
     const now = time()
-    const prefix = COLORS.gray + '[' + now + ']' + COLORS.reset + ' '
-    const indent = ' '.repeat(now.length + 3)
+    const label = styleInfo.label.padEnd(5)
+    const prefix =
+      COLORS.gray +
+      '[' +
+      now +
+      ']' +
+      COLORS.reset +
+      ' ' +
+      color +
+      styleInfo.icon +
+      ' ' +
+      label +
+      COLORS.reset +
+      ' '
+    const indent = ' '.repeat(now.length + 3 + 2 + label.length + 1)
     const width = process.stdout.columns ?? 80
-    const max = Math.max(20, width - (now.length + 3))
-    const style = color + (bold ? COLORS.bold : '')
+    const max = Math.max(20, width - indent.length)
 
     let first = true
 
@@ -234,7 +277,7 @@ function createLogger(level: LogLevel): LoggerFn {
         return
       }
 
-      write((first ? prefix : indent) + style + line + COLORS.reset)
+      write((first ? prefix : indent) + COLORS.brightWhite + (bold ? COLORS.bold : '') + line + COLORS.reset)
       first = false
     })
 
