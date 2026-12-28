@@ -34,7 +34,13 @@ const en = {
   'prefix.support': 'Support Server',
   'prefix.invalid': 'Prefix must be 1-10 characters with no spaces.',
   'prefix.permission': 'You need the Manage Server permission to change the prefix.',
-  'prefix.usage': 'Use `{prefix}prefix set (prefix)` to change the prefix.'
+  'prefix.usage': 'Use `{prefix}prefix set (prefix)` to change the prefix.',
+
+  'help.description': 'View the command list',
+  'help.placeholder': 'Select a category',
+  'help.category.general': 'General',
+  'help.category.settings': 'Bot Settings',
+  'help.home': 'Home'
 }
 
 export type TranslationKey = keyof typeof en

@@ -36,7 +36,13 @@ const ko: Record<TranslationKey, string> = {
   'prefix.support': '지원 서버',
   'prefix.invalid': '접두사는 1~10자여야 하며 공백을 포함할 수 없습니다.',
   'prefix.permission': '접두사를 변경하려면 서버 관리 권한이 필요합니다.',
-  'prefix.usage': '접두사를 변경하려면 `{prefix}prefix set (prefix)`를 사용하세요.'
+  'prefix.usage': '접두사를 변경하려면 `{prefix}prefix set (prefix)`를 사용하세요.',
+
+  'help.description': '명령어 목록 보기',
+  'help.placeholder': '카테고리 선택',
+  'help.category.general': '일반',
+  'help.category.settings': '봇 설정',
+  'help.home': '홈'
 }
 
 export default ko

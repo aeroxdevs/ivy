@@ -36,7 +36,13 @@ const hi: Record<TranslationKey, string> = {
   'prefix.support': 'सपोर्ट सर्वर',
   'prefix.invalid': 'प्रीफ़िक्स 1-10 अक्षर का होना चाहिए और उसमें स्पेस नहीं हो सकता।',
   'prefix.permission': 'प्रीफ़िक्स बदलने के लिए आपको सर्वर प्रबंधित करें अनुमति चाहिए।',
-  'prefix.usage': 'प्रीफ़िक्स बदलने के लिए `{prefix}prefix set (prefix)` इस्तेमाल करें।'
+  'prefix.usage': 'प्रीफ़िक्स बदलने के लिए `{prefix}prefix set (prefix)` इस्तेमाल करें।',
+
+  'help.description': 'कमांड सूची देखें',
+  'help.placeholder': 'एक श्रेणी चुनें',
+  'help.category.general': 'सामान्य',
+  'help.category.settings': 'बॉट सेटिंग्स',
+  'help.home': 'होम'
 }
 
 export default hi

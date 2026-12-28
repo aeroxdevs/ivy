@@ -36,7 +36,13 @@ const ptBR: Record<TranslationKey, string> = {
   'prefix.support': 'Servidor de suporte',
   'prefix.invalid': 'O prefixo deve ter 1 a 10 caracteres e não pode conter espaços.',
   'prefix.permission': 'Você precisa da permissão Gerenciar servidor para alterar o prefixo.',
-  'prefix.usage': 'Use `{prefix}prefix set (prefix)` para alterar o prefixo.'
+  'prefix.usage': 'Use `{prefix}prefix set (prefix)` para alterar o prefixo.',
+
+  'help.description': 'Ver a lista de comandos',
+  'help.placeholder': 'Selecione uma categoria',
+  'help.category.general': 'Geral',
+  'help.category.settings': 'Configurações do bot',
+  'help.home': 'Início'
 }
 
 export default ptBR

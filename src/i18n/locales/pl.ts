@@ -36,7 +36,13 @@ const pl: Record<TranslationKey, string> = {
   'prefix.support': 'Serwer wsparcia',
   'prefix.invalid': 'Prefiks musi mieć 1-10 znaków i nie może zawierać spacji.',
   'prefix.permission': 'Do zmiany prefiksu potrzebujesz uprawnienia Zarządzanie serwerem.',
-  'prefix.usage': 'Użyj `{prefix}prefix set (prefix)`, aby zmienić prefiks.'
+  'prefix.usage': 'Użyj `{prefix}prefix set (prefix)`, aby zmienić prefiks.',
+
+  'help.description': 'Zobacz listę komend',
+  'help.placeholder': 'Wybierz kategorię',
+  'help.category.general': 'Ogólne',
+  'help.category.settings': 'Ustawienia bota',
+  'help.home': 'Start'
 }
 
 export default pl

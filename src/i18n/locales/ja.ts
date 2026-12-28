@@ -36,7 +36,13 @@ const ja: Record<TranslationKey, string> = {
   'prefix.support': 'サポートサーバー',
   'prefix.invalid': 'プレフィックスは1〜10文字で、スペースは使えません。',
   'prefix.permission': 'プレフィックスを変更するには「サーバーを管理」権限が必要です。',
-  'prefix.usage': 'プレフィックスを変更するには `{prefix}prefix set (prefix)` を使ってください。'
+  'prefix.usage': 'プレフィックスを変更するには `{prefix}prefix set (prefix)` を使ってください。',
+
+  'help.description': 'コマンド一覧を表示',
+  'help.placeholder': 'カテゴリを選択',
+  'help.category.general': '一般',
+  'help.category.settings': 'ボット設定',
+  'help.home': 'ホーム'
 }
 
 export default ja

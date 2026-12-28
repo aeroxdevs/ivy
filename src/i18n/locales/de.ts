@@ -36,7 +36,13 @@ const de: Record<TranslationKey, string> = {
   'prefix.support': 'Support-Server',
   'prefix.invalid': 'Das Präfix muss 1–10 Zeichen lang sein und darf keine Leerzeichen enthalten.',
   'prefix.permission': 'Du brauchst die Berechtigung „Server verwalten“, um das Präfix zu ändern.',
-  'prefix.usage': 'Nutze `{prefix}prefix set (prefix)`, um das Präfix zu ändern.'
+  'prefix.usage': 'Nutze `{prefix}prefix set (prefix)`, um das Präfix zu ändern.',
+
+  'help.description': 'Befehlsliste anzeigen',
+  'help.placeholder': 'Wähle eine Kategorie',
+  'help.category.general': 'Allgemein',
+  'help.category.settings': 'Bot-Einstellungen',
+  'help.home': 'Start'
 }
 
 export default de

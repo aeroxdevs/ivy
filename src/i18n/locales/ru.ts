@@ -36,7 +36,13 @@ const ru: Record<TranslationKey, string> = {
   'prefix.support': 'Сервер поддержки',
   'prefix.invalid': 'Префикс должен быть от 1 до 10 символов без пробелов.',
   'prefix.permission': 'Для изменения префикса нужно право «Управление сервером».',
-  'prefix.usage': 'Используйте `{prefix}prefix set (prefix)`, чтобы изменить префикс.'
+  'prefix.usage': 'Используйте `{prefix}prefix set (prefix)`, чтобы изменить префикс.',
+
+  'help.description': 'Посмотреть список команд',
+  'help.placeholder': 'Выберите категорию',
+  'help.category.general': 'Общее',
+  'help.category.settings': 'Настройки бота',
+  'help.home': 'Главная'
 }
 
 export default ru
