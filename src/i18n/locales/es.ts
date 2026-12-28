@@ -25,7 +25,18 @@ const es: Record<TranslationKey, string> = {
 
   'error.command': 'Ocurrió un error al ejecutar el comando',
   'error.interaction': 'Ocurrió un error al procesar la interacción',
-  'error.guildOnly': 'Este comando solo se puede usar en servidores.'
+  'error.guildOnly': 'Este comando solo se puede usar en servidores.',
+
+  'prefix.description': 'Mira o cambia el prefijo del servidor',
+  'prefix.set.description': 'Cambia el prefijo del servidor',
+  'prefix.set.option': 'Nuevo prefijo para este servidor',
+  'prefix.current': '{user} · [**Guild Prefix**]({url}) de este **servidor** es `{prefix}`',
+  'prefix.changed': '{user} · [**Guild Prefix**]({url}) ha sido **cambiado** a `{prefix}`',
+  'prefix.mention': '{user} Mi prefijo en {guild} es **{prefix}**\nCámbialo con `{prefix}prefix set (prefix)`',
+  'prefix.support': 'Servidor de soporte',
+  'prefix.invalid': 'El prefijo debe tener 1-10 caracteres y no puede tener espacios.',
+  'prefix.permission': 'Necesitas el permiso Gestionar servidor para cambiar el prefijo.',
+  'prefix.usage': 'Usa `{prefix}prefix set (prefix)` para cambiar el prefijo.'
 }
 
 export default es

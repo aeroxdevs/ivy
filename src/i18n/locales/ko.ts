@@ -25,7 +25,18 @@ const ko: Record<TranslationKey, string> = {
 
   'error.command': '명령어 실행 중 오류가 발생했습니다',
   'error.interaction': '상호작용 처리 중 오류가 발생했습니다',
-  'error.guildOnly': '이 명령어는 서버에서만 사용할 수 있습니다.'
+  'error.guildOnly': '이 명령어는 서버에서만 사용할 수 있습니다.',
+
+  'prefix.description': '서버 접두사를 확인하거나 변경합니다',
+  'prefix.set.description': '서버 접두사를 변경합니다',
+  'prefix.set.option': '이 서버의 새 접두사',
+  'prefix.current': '{user} · [**Guild Prefix**]({url}) 이 **서버**의 접두사는 `{prefix}`입니다',
+  'prefix.changed': '{user} · [**Guild Prefix**]({url}) 가 `{prefix}`(으)로 **변경**되었습니다',
+  'prefix.mention': '{user} {guild}에서 내 접두사는 **{prefix}**입니다\n`{prefix}prefix set (prefix)`로 변경하세요',
+  'prefix.support': '지원 서버',
+  'prefix.invalid': '접두사는 1~10자여야 하며 공백을 포함할 수 없습니다.',
+  'prefix.permission': '접두사를 변경하려면 서버 관리 권한이 필요합니다.',
+  'prefix.usage': '접두사를 변경하려면 `{prefix}prefix set (prefix)`를 사용하세요.'
 }
 
 export default ko

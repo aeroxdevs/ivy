@@ -43,7 +43,7 @@ export function invalidateGuildCache(guildId?: string): void {
 }
 
 export async function updateGuildConfig(
-  update: Partial<Pick<GuildDocument, 'staffRoleIds' | 'locale'>>,
+  update: Partial<Pick<GuildDocument, 'staffRoleIds' | 'locale' | 'prefix'>>,
   guildId?: string
 ): Promise<GuildDocument> {
   const target = resolveGuildId(guildId)
@@ -73,6 +73,18 @@ export async function setGuildLocale(locale: string, guildId?: string): Promise<
   const config = await Guild.findOneAndUpdate(
     { guildId: target },
     { $set: { locale } },
+    { new: true, upsert: true, setDefaultsOnInsert: true }
+  ).lean()
+
+  invalidateGuildCache(target)
+  return config!
+}
+
+export async function setGuildPrefix(prefix: string, guildId?: string): Promise<GuildDocument> {
+  const target = resolveGuildId(guildId)
+  const config = await Guild.findOneAndUpdate(
+    { guildId: target },
+    { $set: { prefix } },
     { new: true, upsert: true, setDefaultsOnInsert: true }
   ).lean()
 

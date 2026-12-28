@@ -25,7 +25,18 @@ const ptBR: Record<TranslationKey, string> = {
 
   'error.command': 'Ocorreu um erro ao executar o comando',
   'error.interaction': 'Ocorreu um erro ao processar a interação',
-  'error.guildOnly': 'Este comando só pode ser usado em servidores.'
+  'error.guildOnly': 'Este comando só pode ser usado em servidores.',
+
+  'prefix.description': 'Veja ou altere o prefixo do servidor',
+  'prefix.set.description': 'Altera o prefixo do servidor',
+  'prefix.set.option': 'Novo prefixo para este servidor',
+  'prefix.current': '{user} · [**Guild Prefix**]({url}) deste **servidor** é `{prefix}`',
+  'prefix.changed': '{user} · [**Guild Prefix**]({url}) foi **alterado** para `{prefix}`',
+  'prefix.mention': '{user} Meu prefixo em {guild} é **{prefix}**\nAltere com `{prefix}prefix set (prefix)`',
+  'prefix.support': 'Servidor de suporte',
+  'prefix.invalid': 'O prefixo deve ter 1 a 10 caracteres e não pode conter espaços.',
+  'prefix.permission': 'Você precisa da permissão Gerenciar servidor para alterar o prefixo.',
+  'prefix.usage': 'Use `{prefix}prefix set (prefix)` para alterar o prefixo.'
 }
 
 export default ptBR

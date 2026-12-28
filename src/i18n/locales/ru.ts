@@ -25,7 +25,18 @@ const ru: Record<TranslationKey, string> = {
 
   'error.command': 'Произошла ошибка при выполнении команды',
   'error.interaction': 'Произошла ошибка при обработке взаимодействия',
-  'error.guildOnly': 'Эту команду можно использовать только на сервере.'
+  'error.guildOnly': 'Эту команду можно использовать только на сервере.',
+
+  'prefix.description': 'Просмотр или изменение префикса сервера',
+  'prefix.set.description': 'Изменяет префикс сервера',
+  'prefix.set.option': 'Новый префикс для этого сервера',
+  'prefix.current': '{user} · [**Guild Prefix**]({url}) префикс этого **сервера** — `{prefix}`',
+  'prefix.changed': '{user} · [**Guild Prefix**]({url}) **изменён** на `{prefix}`',
+  'prefix.mention': '{user} Мой префикс на {guild} — **{prefix}**\nИзмените его с помощью `{prefix}prefix set (prefix)`',
+  'prefix.support': 'Сервер поддержки',
+  'prefix.invalid': 'Префикс должен быть от 1 до 10 символов без пробелов.',
+  'prefix.permission': 'Для изменения префикса нужно право «Управление сервером».',
+  'prefix.usage': 'Используйте `{prefix}prefix set (prefix)`, чтобы изменить префикс.'
 }
 
 export default ru

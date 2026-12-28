@@ -3,7 +3,8 @@ import mongoose from 'mongoose'
 const guildSchema = new mongoose.Schema({
   guildId: { type: String, required: true, unique: true },
   staffRoleIds: { type: [String], default: [] },
-  locale: { type: String, default: 'en' }
+  locale: { type: String, default: 'en' },
+  prefix: { type: String, default: null }
 })
 
 export type GuildDocument = mongoose.InferSchemaType<typeof guildSchema>

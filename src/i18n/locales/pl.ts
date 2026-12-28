@@ -25,7 +25,18 @@ const pl: Record<TranslationKey, string> = {
 
   'error.command': 'Wystąpił błąd podczas wykonywania komendy',
   'error.interaction': 'Wystąpił błąd podczas obsługi interakcji',
-  'error.guildOnly': 'Tej komendy można używać tylko na serwerze.'
+  'error.guildOnly': 'Tej komendy można używać tylko na serwerze.',
+
+  'prefix.description': 'Wyświetla lub zmienia prefiks serwera',
+  'prefix.set.description': 'Zmienia prefiks serwera',
+  'prefix.set.option': 'Nowy prefiks dla tego serwera',
+  'prefix.current': '{user} · [**Guild Prefix**]({url}) dla tego **serwera** to `{prefix}`',
+  'prefix.changed': '{user} · [**Guild Prefix**]({url}) został **zmieniony** na `{prefix}`',
+  'prefix.mention': '{user} Mój prefiks na {guild} to **{prefix}**\nZmień go za pomocą `{prefix}prefix set (prefix)`',
+  'prefix.support': 'Serwer wsparcia',
+  'prefix.invalid': 'Prefiks musi mieć 1-10 znaków i nie może zawierać spacji.',
+  'prefix.permission': 'Do zmiany prefiksu potrzebujesz uprawnienia Zarządzanie serwerem.',
+  'prefix.usage': 'Użyj `{prefix}prefix set (prefix)`, aby zmienić prefiks.'
 }
 
 export default pl

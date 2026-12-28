@@ -25,7 +25,18 @@ const hi: Record<TranslationKey, string> = {
 
   'error.command': 'कमांड चलाते समय गड़बड़ी हुई',
   'error.interaction': 'इंटरैक्शन संभालते समय गड़बड़ी हुई',
-  'error.guildOnly': 'यह कमांड सिर्फ़ सर्वर में इस्तेमाल हो सकता है।'
+  'error.guildOnly': 'यह कमांड सिर्फ़ सर्वर में इस्तेमाल हो सकता है।',
+
+  'prefix.description': 'सर्वर प्रीफ़िक्स देखें या बदलें',
+  'prefix.set.description': 'सर्वर प्रीफ़िक्स बदलें',
+  'prefix.set.option': 'इस सर्वर के लिए नया प्रीफ़िक्स',
+  'prefix.current': '{user} · [**Guild Prefix**]({url}) इस **सर्वर** का प्रीफ़िक्स `{prefix}` है',
+  'prefix.changed': '{user} · [**Guild Prefix**]({url}) को `{prefix}` में **बदल** दिया गया है',
+  'prefix.mention': '{user} {guild} में मेरा प्रीफ़िक्स **{prefix}** है\nइसे `{prefix}prefix set (prefix)` से बदलें',
+  'prefix.support': 'सपोर्ट सर्वर',
+  'prefix.invalid': 'प्रीफ़िक्स 1-10 अक्षर का होना चाहिए और उसमें स्पेस नहीं हो सकता।',
+  'prefix.permission': 'प्रीफ़िक्स बदलने के लिए आपको सर्वर प्रबंधित करें अनुमति चाहिए।',
+  'prefix.usage': 'प्रीफ़िक्स बदलने के लिए `{prefix}prefix set (prefix)` इस्तेमाल करें।'
 }
 
 export default hi

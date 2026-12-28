@@ -23,7 +23,18 @@ const en = {
 
   'error.command': 'An error occurred while executing the command',
   'error.interaction': 'An error occurred while processing the interaction',
-  'error.guildOnly': 'This command can only be used in servers.'
+  'error.guildOnly': 'This command can only be used in servers.',
+
+  'prefix.description': 'View or change the server prefix',
+  'prefix.set.description': 'Change the server prefix',
+  'prefix.set.option': 'New prefix for this server',
+  'prefix.current': '{user} · [**Guild Prefix**]({url}) for this **server** is `{prefix}`',
+  'prefix.changed': '{user} · [**Guild Prefix**]({url}) has been **changed** to `{prefix}`',
+  'prefix.mention': '{user} My prefix in {guild} is **{prefix}**\nChange it with `{prefix}prefix set (prefix)`',
+  'prefix.support': 'Support Server',
+  'prefix.invalid': 'Prefix must be 1-10 characters with no spaces.',
+  'prefix.permission': 'You need the Manage Server permission to change the prefix.',
+  'prefix.usage': 'Use `{prefix}prefix set (prefix)` to change the prefix.'
 }
 
 export type TranslationKey = keyof typeof en

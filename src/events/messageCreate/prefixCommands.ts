@@ -1,7 +1,7 @@
 import { EmbedBuilder, Message, Client } from 'discord.js'
 import type { Event } from '@/types/events'
 import { hasPermission, checkCooldown, type PermissionContext } from '@/services/permissions'
-import { prefix } from '@/config/env'
+import { resolvePrefix } from '@/services/prefix'
 import { translate, type TranslationKey } from '@/i18n'
 import { resolveLocale } from '@/services/locale'
 import logger from '@/utils/logger'
@@ -16,9 +16,11 @@ const PERMISSION_KEYS: Record<string, TranslationKey | null> = {
 export default {
   async execute(message: Message, client: Client): Promise<void> {
     if (message.author.bot || !message.guild) return
-    if (!message.content.startsWith(prefix)) return
 
-    const args = message.content.slice(prefix.length).trim().split(/ +/)
+    const guildPrefix = await resolvePrefix(message.guildId)
+    if (!message.content.startsWith(guildPrefix)) return
+
+    const args = message.content.slice(guildPrefix.length).trim().split(/ +/)
     const commandName = args.shift()?.toLowerCase()
     if (!commandName) return
 

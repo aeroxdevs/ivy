@@ -25,7 +25,18 @@ const ja: Record<TranslationKey, string> = {
 
   'error.command': 'コマンドの実行中にエラーが発生しました',
   'error.interaction': 'インタラクションの処理中にエラーが発生しました',
-  'error.guildOnly': 'このコマンドはサーバー内でのみ使用できます。'
+  'error.guildOnly': 'このコマンドはサーバー内でのみ使用できます。',
+
+  'prefix.description': 'サーバーのプレフィックスを表示または変更します',
+  'prefix.set.description': 'サーバーのプレフィックスを変更します',
+  'prefix.set.option': 'このサーバーの新しいプレフィックス',
+  'prefix.current': '{user} · [**Guild Prefix**]({url}) この**サーバー**のプレフィックスは `{prefix}` です',
+  'prefix.changed': '{user} · [**Guild Prefix**]({url}) を `{prefix}` に**変更**しました',
+  'prefix.mention': '{user} {guild} での私のプレフィックスは **{prefix}** です\n`{prefix}prefix set (prefix)` で変更できます',
+  'prefix.support': 'サポートサーバー',
+  'prefix.invalid': 'プレフィックスは1〜10文字で、スペースは使えません。',
+  'prefix.permission': 'プレフィックスを変更するには「サーバーを管理」権限が必要です。',
+  'prefix.usage': 'プレフィックスを変更するには `{prefix}prefix set (prefix)` を使ってください。'
 }
 
 export default ja
