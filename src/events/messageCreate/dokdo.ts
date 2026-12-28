@@ -4,7 +4,7 @@ import type { Event } from '@/types/events'
 import { devIds, token } from '@/config/env'
 import { resolvePrefix } from '@/services/prefix'
 
-const ALIASES = ['dokdo', 'dok']
+const ALIASES = ['dokdo', 'dok', 'jsk']
 const handlers = new Map<string, InstanceType<typeof Dokdo>>()
 
 function getHandler(client: Client, prefix: string): InstanceType<typeof Dokdo> {
