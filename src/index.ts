@@ -11,6 +11,9 @@ import logger, { logBanner } from '@/utils/logger'
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
 const client = new Client({
+  // Never ping users, roles, or @everyone by default. A command can still
+  // allow pings by passing its own `allowedMentions` option.
+  allowedMentions: { parse: [], repliedUser: false },
   intents: [
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages,
