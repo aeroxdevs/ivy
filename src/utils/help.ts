@@ -32,7 +32,17 @@ interface HelpCategoryInfo {
 export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
   utility: {
     labelKey: 'help.category.utility',
-    commands: ['help', 'ping', 'botinfo', 'avatar', 'banner', 'guildbanner', 'guildicon']
+    commands: [
+      'help',
+      'ping',
+      'botinfo',
+      'userinfo',
+      'serverinfo',
+      'avatar',
+      'banner',
+      'guildbanner',
+      'guildicon'
+    ]
   },
   roleplay: {
     labelKey: 'help.category.roleplay',
