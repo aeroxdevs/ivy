@@ -135,17 +135,31 @@ function guildTargetUrls(kind: GuildImageKind, guild: Guild) {
       : guild.iconURL({ extension: ext, size: IMAGE_SIZE })
 }
 
+async function withFreshBanner(
+  target: UserImageTarget,
+  fetchUser: () => Promise<User>
+): Promise<UserImageTarget> {
+  const user = await fetchUser().catch(() => null)
+  if (!user) return target
+  return { ...target, bannerUrl: (ext) => user.bannerURL({ extension: ext, size: IMAGE_SIZE }) }
+}
+
 export async function runUserImagePrefix(
   kind: UserImageKind,
   message: Message,
   args: string[]
 ): Promise<void> {
   const locale = await resolveLocale(message.guildId)
-  const target = await resolvePrefixTarget(message, args[0])
+  let target = await resolvePrefixTarget(message, args[0])
 
   if (!target) {
     await message.reply({ embeds: [errorEmbed(locale, 'utility.userNotFound')] })
     return
+  }
+
+  if (kind === 'banner') {
+    const id = target.id
+    target = await withFreshBanner(target, () => message.client.users.fetch(id, { force: true }))
   }
 
   const container = buildContainer(
@@ -169,7 +183,15 @@ export async function runUserImageSlash(
   interaction: ChatInputCommandInteraction
 ): Promise<void> {
   const locale = await resolveLocale(interaction.guildId)
-  const target = resolveSlashTarget(interaction)
+  let target = resolveSlashTarget(interaction)
+
+  if (kind === 'banner') {
+    const id = target.id
+    target = await withFreshBanner(target, () =>
+      interaction.client.users.fetch(id, { force: true })
+    )
+  }
+
   const container = buildContainer(
     target.name,
     target.id,
