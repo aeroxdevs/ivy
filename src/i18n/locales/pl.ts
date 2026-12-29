@@ -32,7 +32,8 @@ const pl: Record<TranslationKey, string> = {
   'prefix.set.option': 'Nowy prefiks dla tego serwera',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) dla tego **serwera** to `{prefix}`',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) został **zmieniony** na `{prefix}`',
-  'prefix.mention': '{user} Mój prefiks na {guild} to **{prefix}**\nZmień go za pomocą `{prefix}prefix set (prefix)`',
+  'prefix.mention':
+    '{user} Mój prefiks na {guild} to **{prefix}**\nZmień go za pomocą `{prefix}prefix set (prefix)`',
   'prefix.support': 'Serwer wsparcia',
   'prefix.invalid': 'Prefiks musi mieć 1-10 znaków i nie może zawierać spacji.',
   'prefix.permission': 'Do zmiany prefiksu potrzebujesz uprawnienia Zarządzanie serwerem.',
@@ -42,7 +43,11 @@ const pl: Record<TranslationKey, string> = {
   'help.placeholder': 'Wybierz kategorię',
   'help.category.general': 'Ogólne',
   'help.category.settings': 'Ustawienia bota',
-  'help.home': 'Start'
+  'help.home': 'Start',
+
+  'roleplay.description': 'Wyślij GIF z roleplay',
+  'roleplay.option': 'Użytkownik, którego dotyczy',
+  'roleplay.subcommand': 'Wyślij GIF z {action}'
 }
 
 export default pl

@@ -32,7 +32,8 @@ const hi: Record<TranslationKey, string> = {
   'prefix.set.option': 'इस सर्वर के लिए नया प्रीफ़िक्स',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) इस **सर्वर** का प्रीफ़िक्स `{prefix}` है',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) को `{prefix}` में **बदल** दिया गया है',
-  'prefix.mention': '{user} {guild} में मेरा प्रीफ़िक्स **{prefix}** है\nइसे `{prefix}prefix set (prefix)` से बदलें',
+  'prefix.mention':
+    '{user} {guild} में मेरा प्रीफ़िक्स **{prefix}** है\nइसे `{prefix}prefix set (prefix)` से बदलें',
   'prefix.support': 'सपोर्ट सर्वर',
   'prefix.invalid': 'प्रीफ़िक्स 1-10 अक्षर का होना चाहिए और उसमें स्पेस नहीं हो सकता।',
   'prefix.permission': 'प्रीफ़िक्स बदलने के लिए आपको सर्वर प्रबंधित करें अनुमति चाहिए।',
@@ -42,7 +43,11 @@ const hi: Record<TranslationKey, string> = {
   'help.placeholder': 'एक श्रेणी चुनें',
   'help.category.general': 'सामान्य',
   'help.category.settings': 'बॉट सेटिंग्स',
-  'help.home': 'होम'
+  'help.home': 'होम',
+
+  'roleplay.description': 'रोलप्ले GIF भेजें',
+  'roleplay.option': 'जिस यूज़र पर इस्तेमाल करना है',
+  'roleplay.subcommand': '{action} GIF भेजें'
 }
 
 export default hi

@@ -32,7 +32,8 @@ const ptBR: Record<TranslationKey, string> = {
   'prefix.set.option': 'Novo prefixo para este servidor',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) deste **servidor** é `{prefix}`',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) foi **alterado** para `{prefix}`',
-  'prefix.mention': '{user} Meu prefixo em {guild} é **{prefix}**\nAltere com `{prefix}prefix set (prefix)`',
+  'prefix.mention':
+    '{user} Meu prefixo em {guild} é **{prefix}**\nAltere com `{prefix}prefix set (prefix)`',
   'prefix.support': 'Servidor de suporte',
   'prefix.invalid': 'O prefixo deve ter 1 a 10 caracteres e não pode conter espaços.',
   'prefix.permission': 'Você precisa da permissão Gerenciar servidor para alterar o prefixo.',
@@ -42,7 +43,11 @@ const ptBR: Record<TranslationKey, string> = {
   'help.placeholder': 'Selecione uma categoria',
   'help.category.general': 'Geral',
   'help.category.settings': 'Configurações do bot',
-  'help.home': 'Início'
+  'help.home': 'Início',
+
+  'roleplay.description': 'Enviar um GIF de roleplay',
+  'roleplay.option': 'Usuário para usar',
+  'roleplay.subcommand': 'Enviar um GIF de {action}'
 }
 
 export default ptBR

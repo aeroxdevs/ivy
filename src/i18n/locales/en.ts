@@ -30,7 +30,8 @@ const en = {
   'prefix.set.option': 'New prefix for this server',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) for this **server** is `{prefix}`',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) has been **changed** to `{prefix}`',
-  'prefix.mention': '{user} My prefix in {guild} is **{prefix}**\nChange it with `{prefix}prefix set (prefix)`',
+  'prefix.mention':
+    '{user} My prefix in {guild} is **{prefix}**\nChange it with `{prefix}prefix set (prefix)`',
   'prefix.support': 'Support Server',
   'prefix.invalid': 'Prefix must be 1-10 characters with no spaces.',
   'prefix.permission': 'You need the Manage Server permission to change the prefix.',
@@ -40,7 +41,11 @@ const en = {
   'help.placeholder': 'Select a category',
   'help.category.general': 'General',
   'help.category.settings': 'Bot Settings',
-  'help.home': 'Home'
+  'help.home': 'Home',
+
+  'roleplay.description': 'Send a roleplay GIF',
+  'roleplay.option': 'User to use it on',
+  'roleplay.subcommand': 'Send a {action} GIF'
 }
 
 export type TranslationKey = keyof typeof en
