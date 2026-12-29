@@ -10,7 +10,7 @@ import type {
 } from 'discord.js'
 
 export type CommandPermission = 'dev' | 'admin' | 'staff' | 'member'
-export type CommandCategory = never // Add your own categories here, e.g. 'moderation' | 'fun' | 'utility'
+export type CommandCategory = 'general' | 'utility' | 'settings'
 
 export type CooldownScope = 'user' | 'guild' | 'global'
 

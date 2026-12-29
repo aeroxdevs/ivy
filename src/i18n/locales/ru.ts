@@ -32,7 +32,8 @@ const ru: Record<TranslationKey, string> = {
   'prefix.set.option': 'Новый префикс для этого сервера',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) префикс этого **сервера** — `{prefix}`',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) **изменён** на `{prefix}`',
-  'prefix.mention': '{user} Мой префикс на {guild} — **{prefix}**\nИзмените его с помощью `{prefix}prefix set (prefix)`',
+  'prefix.mention':
+    '{user} Мой префикс на {guild} — **{prefix}**\nИзмените его с помощью `{prefix}prefix set (prefix)`',
   'prefix.support': 'Сервер поддержки',
   'prefix.invalid': 'Префикс должен быть от 1 до 10 символов без пробелов.',
   'prefix.permission': 'Для изменения префикса нужно право «Управление сервером».',
@@ -40,7 +41,22 @@ const ru: Record<TranslationKey, string> = {
 
   'help.description': 'Посмотреть список команд',
   'help.placeholder': 'Выберите категорию',
+  'serverinfo.description': 'Показать информацию об этом сервере',
+  'serverinfo.defaultDescription':
+    'Сообщество с {members} участниками, {text} текстовыми каналами и {voice} голосовыми каналами.',
+  'serverinfo.information': 'Информация',
+  'serverinfo.general': 'Общее',
+  'serverinfo.ownerLine': '**Владелец:** {owner}',
+  'serverinfo.membersLine': '**{members} участников · {roles} ролей**',
+  'serverinfo.channelsLine': '**Текстовые каналы:** {text} · **Голосовые каналы:** {voice}',
+  'serverinfo.createdLine': '**Создан** {created}',
+  'serverinfo.idLine': '**ID**: {id}',
+  'serverinfo.icon': 'Иконка',
+  'serverinfo.banner': 'Баннер',
+  'serverinfo.link': 'Ссылка на сервер',
+
   'help.category.general': 'Общее',
+  'help.category.utility': 'Утилиты',
   'help.category.settings': 'Настройки бота',
   'help.home': 'Главная'
 }

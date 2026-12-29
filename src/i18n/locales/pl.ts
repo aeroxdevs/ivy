@@ -32,7 +32,8 @@ const pl: Record<TranslationKey, string> = {
   'prefix.set.option': 'Nowy prefiks dla tego serwera',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) dla tego **serwera** to `{prefix}`',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) został **zmieniony** na `{prefix}`',
-  'prefix.mention': '{user} Mój prefiks na {guild} to **{prefix}**\nZmień go za pomocą `{prefix}prefix set (prefix)`',
+  'prefix.mention':
+    '{user} Mój prefiks na {guild} to **{prefix}**\nZmień go za pomocą `{prefix}prefix set (prefix)`',
   'prefix.support': 'Serwer wsparcia',
   'prefix.invalid': 'Prefiks musi mieć 1-10 znaków i nie może zawierać spacji.',
   'prefix.permission': 'Do zmiany prefiksu potrzebujesz uprawnienia Zarządzanie serwerem.',
@@ -40,7 +41,22 @@ const pl: Record<TranslationKey, string> = {
 
   'help.description': 'Zobacz listę komend',
   'help.placeholder': 'Wybierz kategorię',
+  'serverinfo.description': 'Wyświetla informacje o tym serwerze',
+  'serverinfo.defaultDescription':
+    'Społeczność z {members} członkami, {text} kanałami tekstowymi i {voice} kanałami głosowymi.',
+  'serverinfo.information': 'Informacje',
+  'serverinfo.general': 'Ogólne',
+  'serverinfo.ownerLine': '**Właściciel:** {owner}',
+  'serverinfo.membersLine': '**{members} członków · {roles} ról**',
+  'serverinfo.channelsLine': '**Kanały tekstowe:** {text} · **Kanały głosowe:** {voice}',
+  'serverinfo.createdLine': '**Utworzono** {created}',
+  'serverinfo.idLine': '**ID**: {id}',
+  'serverinfo.icon': 'Ikona',
+  'serverinfo.banner': 'Baner',
+  'serverinfo.link': 'Link serwera',
+
   'help.category.general': 'Ogólne',
+  'help.category.utility': 'Narzędzia',
   'help.category.settings': 'Ustawienia bota',
   'help.home': 'Start'
 }

@@ -30,15 +30,31 @@ const en = {
   'prefix.set.option': 'New prefix for this server',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) for this **server** is `{prefix}`',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) has been **changed** to `{prefix}`',
-  'prefix.mention': '{user} My prefix in {guild} is **{prefix}**\nChange it with `{prefix}prefix set (prefix)`',
+  'prefix.mention':
+    '{user} My prefix in {guild} is **{prefix}**\nChange it with `{prefix}prefix set (prefix)`',
   'prefix.support': 'Support Server',
   'prefix.invalid': 'Prefix must be 1-10 characters with no spaces.',
   'prefix.permission': 'You need the Manage Server permission to change the prefix.',
   'prefix.usage': 'Use `{prefix}prefix set (prefix)` to change the prefix.',
 
+  'serverinfo.description': 'View information about this server',
+  'serverinfo.defaultDescription':
+    'A community with {members} members, {text} text channels, and {voice} voice channels.',
+  'serverinfo.information': 'Information',
+  'serverinfo.general': 'General',
+  'serverinfo.ownerLine': '**Owner:** {owner}',
+  'serverinfo.membersLine': '**{members} members · {roles} roles**',
+  'serverinfo.channelsLine': '**Text Channels:** {text} · **Voice Channels:** {voice}',
+  'serverinfo.createdLine': '**Created** {created}',
+  'serverinfo.idLine': '**ID**: {id}',
+  'serverinfo.icon': 'Icon',
+  'serverinfo.banner': 'Banner',
+  'serverinfo.link': 'Server Link',
+
   'help.description': 'View the command list',
   'help.placeholder': 'Select a category',
   'help.category.general': 'General',
+  'help.category.utility': 'Utility',
   'help.category.settings': 'Bot Settings',
   'help.home': 'Home'
 }
