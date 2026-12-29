@@ -32,7 +32,8 @@ const hi: Record<TranslationKey, string> = {
   'prefix.set.option': 'इस सर्वर के लिए नया प्रीफ़िक्स',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) इस **सर्वर** का प्रीफ़िक्स `{prefix}` है',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) को `{prefix}` में **बदल** दिया गया है',
-  'prefix.mention': '{user} {guild} में मेरा प्रीफ़िक्स **{prefix}** है\nइसे `{prefix}prefix set (prefix)` से बदलें',
+  'prefix.mention':
+    '{user} {guild} में मेरा प्रीफ़िक्स **{prefix}** है\nइसे `{prefix}prefix set (prefix)` से बदलें',
   'prefix.support': 'सपोर्ट सर्वर',
   'prefix.invalid': 'प्रीफ़िक्स 1-10 अक्षर का होना चाहिए और उसमें स्पेस नहीं हो सकता।',
   'prefix.permission': 'प्रीफ़िक्स बदलने के लिए आपको सर्वर प्रबंधित करें अनुमति चाहिए।',
@@ -40,7 +41,22 @@ const hi: Record<TranslationKey, string> = {
 
   'help.description': 'कमांड सूची देखें',
   'help.placeholder': 'एक श्रेणी चुनें',
+  'serverinfo.description': 'इस सर्वर की जानकारी देखें',
+  'serverinfo.defaultDescription':
+    '{members} सदस्यों, {text} टेक्स्ट चैनल और {voice} वॉइस चैनल वाली एक कम्युनिटी।',
+  'serverinfo.information': 'जानकारी',
+  'serverinfo.general': 'सामान्य',
+  'serverinfo.ownerLine': '**मालिक:** {owner}',
+  'serverinfo.membersLine': '**{members} सदस्य · {roles} रोल**',
+  'serverinfo.channelsLine': '**टेक्स्ट चैनल:** {text} · **वॉइस चैनल:** {voice}',
+  'serverinfo.createdLine': '**बनाया गया** {created}',
+  'serverinfo.idLine': '**आईडी**: {id}',
+  'serverinfo.icon': 'आइकन',
+  'serverinfo.banner': 'बैनर',
+  'serverinfo.link': 'सर्वर लिंक',
+
   'help.category.general': 'सामान्य',
+  'help.category.utility': 'उपयोगिता',
   'help.category.settings': 'बॉट सेटिंग्स',
   'help.home': 'होम'
 }

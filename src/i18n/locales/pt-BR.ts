@@ -32,7 +32,8 @@ const ptBR: Record<TranslationKey, string> = {
   'prefix.set.option': 'Novo prefixo para este servidor',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) deste **servidor** é `{prefix}`',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) foi **alterado** para `{prefix}`',
-  'prefix.mention': '{user} Meu prefixo em {guild} é **{prefix}**\nAltere com `{prefix}prefix set (prefix)`',
+  'prefix.mention':
+    '{user} Meu prefixo em {guild} é **{prefix}**\nAltere com `{prefix}prefix set (prefix)`',
   'prefix.support': 'Servidor de suporte',
   'prefix.invalid': 'O prefixo deve ter 1 a 10 caracteres e não pode conter espaços.',
   'prefix.permission': 'Você precisa da permissão Gerenciar servidor para alterar o prefixo.',
@@ -40,7 +41,22 @@ const ptBR: Record<TranslationKey, string> = {
 
   'help.description': 'Ver a lista de comandos',
   'help.placeholder': 'Selecione uma categoria',
+  'serverinfo.description': 'Veja informações deste servidor',
+  'serverinfo.defaultDescription':
+    'Uma comunidade com {members} membros, {text} canais de texto e {voice} canais de voz.',
+  'serverinfo.information': 'Informações',
+  'serverinfo.general': 'Geral',
+  'serverinfo.ownerLine': '**Dono:** {owner}',
+  'serverinfo.membersLine': '**{members} membros · {roles} cargos**',
+  'serverinfo.channelsLine': '**Canais de texto:** {text} · **Canais de voz:** {voice}',
+  'serverinfo.createdLine': '**Criado** {created}',
+  'serverinfo.idLine': '**ID**: {id}',
+  'serverinfo.icon': 'Ícone',
+  'serverinfo.banner': 'Banner',
+  'serverinfo.link': 'Link do servidor',
+
   'help.category.general': 'Geral',
+  'help.category.utility': 'Utilitários',
   'help.category.settings': 'Configurações do bot',
   'help.home': 'Início'
 }

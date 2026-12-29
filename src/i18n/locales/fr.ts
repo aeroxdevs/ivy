@@ -32,15 +32,32 @@ const fr: Record<TranslationKey, string> = {
   'prefix.set.option': 'Nouveau préfixe pour ce serveur',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) pour ce **serveur** est `{prefix}`',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) a été **changé** en `{prefix}`',
-  'prefix.mention': '{user} Mon préfixe sur {guild} est **{prefix}**\nChange-le avec `{prefix}prefix set (prefix)`',
+  'prefix.mention':
+    '{user} Mon préfixe sur {guild} est **{prefix}**\nChange-le avec `{prefix}prefix set (prefix)`',
   'prefix.support': 'Serveur de support',
   'prefix.invalid': 'Le préfixe doit faire 1 à 10 caractères sans espaces.',
-  'prefix.permission': 'Vous avez besoin de la permission Gérer le serveur pour changer le préfixe.',
+  'prefix.permission':
+    'Vous avez besoin de la permission Gérer le serveur pour changer le préfixe.',
   'prefix.usage': 'Utilisez `{prefix}prefix set (prefix)` pour changer le préfixe.',
 
   'help.description': 'Voir la liste des commandes',
   'help.placeholder': 'Choisis une catégorie',
+  'serverinfo.description': 'Affiche les informations de ce serveur',
+  'serverinfo.defaultDescription':
+    'Une communauté avec {members} membres, {text} salons texte et {voice} salons vocaux.',
+  'serverinfo.information': 'Informations',
+  'serverinfo.general': 'Général',
+  'serverinfo.ownerLine': '**Propriétaire :** {owner}',
+  'serverinfo.membersLine': '**{members} membres · {roles} rôles**',
+  'serverinfo.channelsLine': '**Salons texte :** {text} · **Salons vocaux :** {voice}',
+  'serverinfo.createdLine': '**Créé** {created}',
+  'serverinfo.idLine': '**ID**: {id}',
+  'serverinfo.icon': 'Icône',
+  'serverinfo.banner': 'Bannière',
+  'serverinfo.link': 'Lien du serveur',
+
   'help.category.general': 'Général',
+  'help.category.utility': 'Utilitaires',
   'help.category.settings': 'Paramètres du bot',
   'help.home': 'Accueil'
 }

@@ -32,7 +32,8 @@ const ko: Record<TranslationKey, string> = {
   'prefix.set.option': '이 서버의 새 접두사',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) 이 **서버**의 접두사는 `{prefix}`입니다',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) 가 `{prefix}`(으)로 **변경**되었습니다',
-  'prefix.mention': '{user} {guild}에서 내 접두사는 **{prefix}**입니다\n`{prefix}prefix set (prefix)`로 변경하세요',
+  'prefix.mention':
+    '{user} {guild}에서 내 접두사는 **{prefix}**입니다\n`{prefix}prefix set (prefix)`로 변경하세요',
   'prefix.support': '지원 서버',
   'prefix.invalid': '접두사는 1~10자여야 하며 공백을 포함할 수 없습니다.',
   'prefix.permission': '접두사를 변경하려면 서버 관리 권한이 필요합니다.',
@@ -40,7 +41,22 @@ const ko: Record<TranslationKey, string> = {
 
   'help.description': '명령어 목록 보기',
   'help.placeholder': '카테고리 선택',
+  'serverinfo.description': '이 서버의 정보를 표시합니다',
+  'serverinfo.defaultDescription':
+    '{members}명의 멤버, {text}개의 텍스트 채널, {voice}개의 음성 채널이 있는 커뮤니티입니다.',
+  'serverinfo.information': '정보',
+  'serverinfo.general': '일반',
+  'serverinfo.ownerLine': '**소유자:** {owner}',
+  'serverinfo.membersLine': '**{members} 멤버 · {roles} 역할**',
+  'serverinfo.channelsLine': '**텍스트 채널:** {text} · **음성 채널:** {voice}',
+  'serverinfo.createdLine': '**생성일** {created}',
+  'serverinfo.idLine': '**ID**: {id}',
+  'serverinfo.icon': '아이콘',
+  'serverinfo.banner': '배너',
+  'serverinfo.link': '서버 링크',
+
   'help.category.general': '일반',
+  'help.category.utility': '유틸리티',
   'help.category.settings': '봇 설정',
   'help.home': '홈'
 }
