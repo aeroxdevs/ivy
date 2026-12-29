@@ -43,13 +43,25 @@ const ja: Record<TranslationKey, string> = {
   'help.description': 'コマンド一覧を表示',
   'help.placeholder': 'カテゴリを選択',
   'help.category.general': '一般',
+  'help.category.utility': 'ユーティリティ',
   'help.category.roleplay': 'ロールプレイ',
   'help.category.settings': 'ボット設定',
   'help.home': 'ホーム',
 
   'roleplay.description': 'ロールプレイGIFを送信します',
   'roleplay.option': '対象のユーザー',
-  'roleplay.subcommand': '{action}のGIFを送信します'
+  'roleplay.subcommand': '{action}のGIFを送信します',
+
+  'avatar.description': 'ユーザーのアバターを表示します',
+  'banner.description': 'ユーザーのバナーを表示します',
+  'guildbanner.description': 'サーバーのバナーを表示します',
+  'guildicon.description': 'サーバーのアイコンを表示します',
+  'utility.option': '表示するユーザー',
+  'utility.userNotFound': 'ユーザーが見つかりません。',
+  'utility.noBanner': 'このユーザーにはバナーがありません。',
+  'utility.noGuildBanner': 'このサーバーにはバナーがありません。',
+  'utility.noGuildIcon': 'このサーバーにはアイコンがありません。',
+  'utility.unavailable': '画像を利用できません。'
 }
 
 export default ja

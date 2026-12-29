@@ -40,13 +40,25 @@ const en = {
   'help.description': 'View the command list',
   'help.placeholder': 'Select a category',
   'help.category.general': 'General',
+  'help.category.utility': 'Utility',
   'help.category.roleplay': 'Roleplay',
   'help.category.settings': 'Bot Settings',
   'help.home': 'Home',
 
   'roleplay.description': 'Send a roleplay GIF',
   'roleplay.option': 'User to use it on',
-  'roleplay.subcommand': 'Send a {action} GIF'
+  'roleplay.subcommand': 'Send a {action} GIF',
+
+  'avatar.description': "View a user's avatar",
+  'banner.description': "View a user's banner",
+  'guildbanner.description': 'View the server banner',
+  'guildicon.description': 'View the server icon',
+  'utility.option': 'User to view',
+  'utility.userNotFound': 'User not found.',
+  'utility.noBanner': 'This user has no banner.',
+  'utility.noGuildBanner': 'This server has no banner.',
+  'utility.noGuildIcon': 'This server has no icon.',
+  'utility.unavailable': 'Image not available.'
 }
 
 export type TranslationKey = keyof typeof en

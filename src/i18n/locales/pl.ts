@@ -42,13 +42,25 @@ const pl: Record<TranslationKey, string> = {
   'help.description': 'Zobacz listę komend',
   'help.placeholder': 'Wybierz kategorię',
   'help.category.general': 'Ogólne',
+  'help.category.utility': 'Narzędzia',
   'help.category.roleplay': 'Roleplay',
   'help.category.settings': 'Ustawienia bota',
   'help.home': 'Start',
 
   'roleplay.description': 'Wyślij GIF z roleplay',
   'roleplay.option': 'Użytkownik, którego dotyczy',
-  'roleplay.subcommand': 'Wyślij GIF z {action}'
+  'roleplay.subcommand': 'Wyślij GIF z {action}',
+
+  'avatar.description': 'Wyświetla awatar użytkownika',
+  'banner.description': 'Wyświetla baner użytkownika',
+  'guildbanner.description': 'Wyświetla baner serwera',
+  'guildicon.description': 'Wyświetla ikonę serwera',
+  'utility.option': 'Użytkownik do wyświetlenia',
+  'utility.userNotFound': 'Nie znaleziono użytkownika.',
+  'utility.noBanner': 'Ten użytkownik nie ma banera.',
+  'utility.noGuildBanner': 'Ten serwer nie ma banera.',
+  'utility.noGuildIcon': 'Ten serwer nie ma ikony.',
+  'utility.unavailable': 'Obraz jest niedostępny.'
 }
 
 export default pl
