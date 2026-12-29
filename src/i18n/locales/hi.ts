@@ -42,13 +42,25 @@ const hi: Record<TranslationKey, string> = {
   'help.description': 'कमांड सूची देखें',
   'help.placeholder': 'एक श्रेणी चुनें',
   'help.category.general': 'सामान्य',
+  'help.category.utility': 'उपयोगिता',
   'help.category.roleplay': 'रोलप्ले',
   'help.category.settings': 'बॉट सेटिंग्स',
   'help.home': 'होम',
 
   'roleplay.description': 'रोलप्ले GIF भेजें',
   'roleplay.option': 'जिस यूज़र पर इस्तेमाल करना है',
-  'roleplay.subcommand': '{action} GIF भेजें'
+  'roleplay.subcommand': '{action} GIF भेजें',
+
+  'avatar.description': 'यूज़र का अवतार देखें',
+  'banner.description': 'यूज़र का बैनर देखें',
+  'guildbanner.description': 'सर्वर का बैनर देखें',
+  'guildicon.description': 'सर्वर का आइकन देखें',
+  'utility.option': 'देखने के लिए यूज़र',
+  'utility.userNotFound': 'यूज़र नहीं मिला।',
+  'utility.noBanner': 'इस यूज़र का कोई बैनर नहीं है।',
+  'utility.noGuildBanner': 'इस सर्वर का कोई बैनर नहीं है।',
+  'utility.noGuildIcon': 'इस सर्वर का कोई आइकन नहीं है।',
+  'utility.unavailable': 'तस्वीर उपलब्ध नहीं है।'
 }
 
 export default hi

@@ -42,13 +42,25 @@ const ko: Record<TranslationKey, string> = {
   'help.description': '명령어 목록 보기',
   'help.placeholder': '카테고리 선택',
   'help.category.general': '일반',
+  'help.category.utility': '유틸리티',
   'help.category.roleplay': '역할극',
   'help.category.settings': '봇 설정',
   'help.home': '홈',
 
   'roleplay.description': '역할극 GIF를 보냅니다',
   'roleplay.option': '사용할 대상 사용자',
-  'roleplay.subcommand': '{action} GIF 보내기'
+  'roleplay.subcommand': '{action} GIF 보내기',
+
+  'avatar.description': '사용자의 아바타를 봅니다',
+  'banner.description': '사용자의 배너를 봅니다',
+  'guildbanner.description': '서버 배너를 봅니다',
+  'guildicon.description': '서버 아이콘을 봅니다',
+  'utility.option': '볼 사용자',
+  'utility.userNotFound': '사용자를 찾을 수 없습니다.',
+  'utility.noBanner': '이 사용자에게는 배너가 없습니다.',
+  'utility.noGuildBanner': '이 서버에는 배너가 없습니다.',
+  'utility.noGuildIcon': '이 서버에는 아이콘이 없습니다.',
+  'utility.unavailable': '이미지를 사용할 수 없습니다.'
 }
 
 export default ko

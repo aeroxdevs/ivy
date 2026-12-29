@@ -42,13 +42,25 @@ const es: Record<TranslationKey, string> = {
   'help.description': 'Ver la lista de comandos',
   'help.placeholder': 'Selecciona una categoría',
   'help.category.general': 'General',
+  'help.category.utility': 'Utilidades',
   'help.category.roleplay': 'Juegos de rol',
   'help.category.settings': 'Ajustes del bot',
   'help.home': 'Inicio',
 
   'roleplay.description': 'Envía un GIF de rol',
   'roleplay.option': 'Usuario al que aplicarlo',
-  'roleplay.subcommand': 'Envía un GIF de {action}'
+  'roleplay.subcommand': 'Envía un GIF de {action}',
+
+  'avatar.description': 'Ver el avatar de un usuario',
+  'banner.description': 'Ver el banner de un usuario',
+  'guildbanner.description': 'Ver el banner del servidor',
+  'guildicon.description': 'Ver el icono del servidor',
+  'utility.option': 'Usuario a ver',
+  'utility.userNotFound': 'Usuario no encontrado.',
+  'utility.noBanner': 'Este usuario no tiene banner.',
+  'utility.noGuildBanner': 'Este servidor no tiene banner.',
+  'utility.noGuildIcon': 'Este servidor no tiene icono.',
+  'utility.unavailable': 'Imagen no disponible.'
 }
 
 export default es

@@ -42,13 +42,25 @@ const ru: Record<TranslationKey, string> = {
   'help.description': 'Посмотреть список команд',
   'help.placeholder': 'Выберите категорию',
   'help.category.general': 'Общее',
+  'help.category.utility': 'Утилиты',
   'help.category.roleplay': 'Ролевые игры',
   'help.category.settings': 'Настройки бота',
   'help.home': 'Главная',
 
   'roleplay.description': 'Отправить GIF для ролевой игры',
   'roleplay.option': 'Пользователь, к которому применить',
-  'roleplay.subcommand': 'Отправить GIF с {action}'
+  'roleplay.subcommand': 'Отправить GIF с {action}',
+
+  'avatar.description': 'Показать аватар пользователя',
+  'banner.description': 'Показать баннер пользователя',
+  'guildbanner.description': 'Показать баннер сервера',
+  'guildicon.description': 'Показать значок сервера',
+  'utility.option': 'Пользователь для просмотра',
+  'utility.userNotFound': 'Пользователь не найден.',
+  'utility.noBanner': 'У этого пользователя нет баннера.',
+  'utility.noGuildBanner': 'У этого сервера нет баннера.',
+  'utility.noGuildIcon': 'У этого сервера нет значка.',
+  'utility.unavailable': 'Изображение недоступно.'
 }
 
 export default ru

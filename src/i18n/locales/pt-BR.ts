@@ -42,13 +42,25 @@ const ptBR: Record<TranslationKey, string> = {
   'help.description': 'Ver a lista de comandos',
   'help.placeholder': 'Selecione uma categoria',
   'help.category.general': 'Geral',
+  'help.category.utility': 'Utilidades',
   'help.category.roleplay': 'Roleplay',
   'help.category.settings': 'Configurações do bot',
   'help.home': 'Início',
 
   'roleplay.description': 'Enviar um GIF de roleplay',
   'roleplay.option': 'Usuário para usar',
-  'roleplay.subcommand': 'Enviar um GIF de {action}'
+  'roleplay.subcommand': 'Enviar um GIF de {action}',
+
+  'avatar.description': 'Ver o avatar de um usuário',
+  'banner.description': 'Ver o banner de um usuário',
+  'guildbanner.description': 'Ver o banner do servidor',
+  'guildicon.description': 'Ver o ícone do servidor',
+  'utility.option': 'Usuário para ver',
+  'utility.userNotFound': 'Usuário não encontrado.',
+  'utility.noBanner': 'Este usuário não tem banner.',
+  'utility.noGuildBanner': 'Este servidor não tem banner.',
+  'utility.noGuildIcon': 'Este servidor não tem ícone.',
+  'utility.unavailable': 'Imagem indisponível.'
 }
 
 export default ptBR

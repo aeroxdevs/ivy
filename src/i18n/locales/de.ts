@@ -42,13 +42,25 @@ const de: Record<TranslationKey, string> = {
   'help.description': 'Befehlsliste anzeigen',
   'help.placeholder': 'Wähle eine Kategorie',
   'help.category.general': 'Allgemein',
+  'help.category.utility': 'Dienstprogramme',
   'help.category.roleplay': 'Rollenspiel',
   'help.category.settings': 'Bot-Einstellungen',
   'help.home': 'Start',
 
   'roleplay.description': 'Sende ein Rollenspiel-GIF',
   'roleplay.option': 'Benutzer, auf den es angewendet wird',
-  'roleplay.subcommand': 'Sende ein {action}-GIF'
+  'roleplay.subcommand': 'Sende ein {action}-GIF',
+
+  'avatar.description': 'Avatar eines Benutzers anzeigen',
+  'banner.description': 'Banner eines Benutzers anzeigen',
+  'guildbanner.description': 'Server-Banner anzeigen',
+  'guildicon.description': 'Server-Symbol anzeigen',
+  'utility.option': 'Anzuzeigender Benutzer',
+  'utility.userNotFound': 'Benutzer nicht gefunden.',
+  'utility.noBanner': 'Dieser Benutzer hat kein Banner.',
+  'utility.noGuildBanner': 'Dieser Server hat kein Banner.',
+  'utility.noGuildIcon': 'Dieser Server hat kein Symbol.',
+  'utility.unavailable': 'Bild nicht verfügbar.'
 }
 
 export default de
