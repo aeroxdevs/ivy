@@ -13,7 +13,7 @@ import { deployGlobal, guildId, devIds } from '@/config/env'
 import { validateCooldown } from '@/services/permissions'
 import logger from '@/utils/logger'
 
-const permissionFolders: CommandPermission[] = ['dev', 'admin', 'staff', 'member']
+const permissionValues: CommandPermission[] = ['dev', 'admin', 'staff', 'member']
 
 type CommandType = 'prefix' | 'slash' | 'contextMenu'
 
@@ -80,13 +80,10 @@ async function loadCommands(type: CommandType, rootDir: string): Promise<LoadedC
 
   const results: LoadedCommand[] = []
   const errors: LoadError[] = []
-  const folders = getFolders(baseDir).filter((f) =>
-    permissionFolders.includes(f as CommandPermission)
-  )
+  const folders = getFolders(baseDir)
   const total = folders.reduce((acc, f) => acc + getCommandFiles(path.join(baseDir, f)).length, 0)
 
   for (const folder of folders) {
-    const permission = folder as CommandPermission
     await Promise.all(
       getCommandFiles(path.join(baseDir, folder)).map(async (file) => {
         const fileName = file.replace(/\.(ts|js)$/, '')
@@ -100,6 +97,7 @@ async function loadCommands(type: CommandType, rootDir: string): Promise<LoadedC
             errors.push({ file: filePath, reason: error })
             return
           }
+          const permission = (command.permission ?? 'member') as CommandPermission
           results.push({ fileName, filePath, command, permission })
         } catch (error) {
           errors.push({
@@ -134,6 +132,12 @@ export function validate(command: any, type: CommandType, fileName: string): str
 
   const cooldownError = validateCooldown(command.cooldown)
   if (cooldownError) return cooldownError
+
+  if (
+    command.permission !== undefined &&
+    !permissionValues.includes(command.permission as CommandPermission)
+  )
+    return 'Invalid permission'
 
   if (type === 'prefix') {
     if (command.aliases !== undefined) {
