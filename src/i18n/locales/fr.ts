@@ -32,17 +32,23 @@ const fr: Record<TranslationKey, string> = {
   'prefix.set.option': 'Nouveau préfixe pour ce serveur',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) pour ce **serveur** est `{prefix}`',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) a été **changé** en `{prefix}`',
-  'prefix.mention': '{user} Mon préfixe sur {guild} est **{prefix}**\nChange-le avec `{prefix}prefix set (prefix)`',
+  'prefix.mention':
+    '{user} Mon préfixe sur {guild} est **{prefix}**\nChange-le avec `{prefix}prefix set (prefix)`',
   'prefix.support': 'Serveur de support',
   'prefix.invalid': 'Le préfixe doit faire 1 à 10 caractères sans espaces.',
-  'prefix.permission': 'Vous avez besoin de la permission Gérer le serveur pour changer le préfixe.',
+  'prefix.permission':
+    'Vous avez besoin de la permission Gérer le serveur pour changer le préfixe.',
   'prefix.usage': 'Utilisez `{prefix}prefix set (prefix)` pour changer le préfixe.',
 
   'help.description': 'Voir la liste des commandes',
   'help.placeholder': 'Choisis une catégorie',
   'help.category.general': 'Général',
   'help.category.settings': 'Paramètres du bot',
-  'help.home': 'Accueil'
+  'help.home': 'Accueil',
+
+  'roleplay.description': 'Envoyer un GIF roleplay',
+  'roleplay.option': 'Utilisateur ciblé',
+  'roleplay.subcommand': 'Envoyer un GIF de {action}'
 }
 
 export default fr

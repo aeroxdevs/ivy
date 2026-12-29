@@ -32,7 +32,8 @@ const ru: Record<TranslationKey, string> = {
   'prefix.set.option': 'Новый префикс для этого сервера',
   'prefix.current': '{user} · [**Guild Prefix**]({url}) префикс этого **сервера** — `{prefix}`',
   'prefix.changed': '{user} · [**Guild Prefix**]({url}) **изменён** на `{prefix}`',
-  'prefix.mention': '{user} Мой префикс на {guild} — **{prefix}**\nИзмените его с помощью `{prefix}prefix set (prefix)`',
+  'prefix.mention':
+    '{user} Мой префикс на {guild} — **{prefix}**\nИзмените его с помощью `{prefix}prefix set (prefix)`',
   'prefix.support': 'Сервер поддержки',
   'prefix.invalid': 'Префикс должен быть от 1 до 10 символов без пробелов.',
   'prefix.permission': 'Для изменения префикса нужно право «Управление сервером».',
@@ -42,7 +43,11 @@ const ru: Record<TranslationKey, string> = {
   'help.placeholder': 'Выберите категорию',
   'help.category.general': 'Общее',
   'help.category.settings': 'Настройки бота',
-  'help.home': 'Главная'
+  'help.home': 'Главная',
+
+  'roleplay.description': 'Отправить GIF для ролевой игры',
+  'roleplay.option': 'Пользователь, к которому применить',
+  'roleplay.subcommand': 'Отправить GIF с {action}'
 }
 
 export default ru
