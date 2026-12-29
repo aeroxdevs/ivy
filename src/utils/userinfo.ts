@@ -11,7 +11,7 @@ import {
   TextDisplayBuilder,
   ThumbnailBuilder
 } from 'discord.js'
-import { translate, type Locale, type TranslationKey } from '@/i18n'
+import { translate, type Locale } from '@/i18n'
 import type { UserInfoTarget } from '@/services/userinfo'
 
 export function buildUserInfoContainer(
@@ -49,16 +49,6 @@ export function buildUserInfoContainer(
       ? `<@&${highestRole.id}>`
       : translate(locale, 'userinfo.none')
 
-  const presenceStatus = member?.presence?.status
-  const status = !member
-    ? translate(locale, 'userinfo.none')
-    : translate(
-        locale,
-        presenceStatus === 'online' || presenceStatus === 'idle' || presenceStatus === 'dnd'
-          ? (`userinfo.status.${presenceStatus}` as TranslationKey)
-          : 'userinfo.status.offline'
-      )
-
   const boosting = member?.premiumSince
     ? translate(locale, 'userinfo.boostingSince', {
         since: `<t:${Math.floor(member.premiumSince.getTime() / 1000)}:R>`
@@ -67,12 +57,11 @@ export function buildUserInfoContainer(
 
   const information = new CollapsibleItemBuilder()
     .setLabel(translate(locale, 'userinfo.information'))
-    .setExpanded(true)
+    .setExpanded(false)
     .addTextDisplayComponents(
       new TextDisplayBuilder().setContent(
         [
           translate(locale, 'userinfo.highestRoleLine', { role }),
-          translate(locale, 'userinfo.statusLine', { status }),
           translate(locale, 'userinfo.boostingLine', { boosting }),
           translate(locale, 'userinfo.profileThemeLine', {
             color: user.hexAccentColor ?? translate(locale, 'userinfo.none')
@@ -101,6 +90,7 @@ export function buildUserInfoContainer(
 
   const general = new CollapsibleItemBuilder()
     .setLabel(translate(locale, 'userinfo.general'))
+    .setExpanded(true)
     .addSectionComponents(
       new SectionBuilder()
         .addTextDisplayComponents(
