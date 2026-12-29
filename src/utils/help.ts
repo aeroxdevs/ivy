@@ -11,12 +11,13 @@ import {
   TextDisplayBuilder
 } from 'discord.js'
 import { translate, type Locale, type TranslationKey } from '@/i18n'
+import { ROLEPLAY_CATEGORIES } from '@/utils/roleplay'
 
 export const HELP_SELECT_ID = 'help:select'
 export const HELP_BANNER_NAME = 'banner.png'
 export const HELP_BANNER_URL = `attachment://${HELP_BANNER_NAME}`
 
-export type HelpCategory = 'general' | 'settings'
+export type HelpCategory = 'general' | 'roleplay' | 'settings'
 export type HelpView = HelpCategory | 'home'
 
 interface HelpCategoryInfo {
@@ -28,6 +29,10 @@ export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
   general: {
     labelKey: 'help.category.general',
     commands: ['help', 'ping']
+  },
+  roleplay: {
+    labelKey: 'help.category.roleplay',
+    commands: [...ROLEPLAY_CATEGORIES]
   },
   settings: {
     labelKey: 'help.category.settings',
@@ -85,7 +90,9 @@ export function buildHelpHomeContainer(locale: Locale, includeBanner = true): Co
     .addActionRowComponents(buildMenu(locale, 'home'))
     .addSeparatorComponents(new SeparatorBuilder())
     .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent('-# Developed by **[shinoholic](https://shino.bond)**')
+      new TextDisplayBuilder().setContent(
+        '-# Use **`,help (command)`** for details about a specific command.'
+      )
     )
 }
 
