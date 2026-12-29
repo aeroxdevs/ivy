@@ -28,6 +28,11 @@ async function fetchMember(guild: Guild, userId: string): Promise<GuildMember | 
   return guild.members.fetch(userId).catch(() => null)
 }
 
+async function fetchUser(client: Client, userId: string, fallback?: User): Promise<User | null> {
+  const user = await client.users.fetch(userId, { force: true }).catch(() => null)
+  return user ?? fallback ?? null
+}
+
 export async function getLastMessageUrl(guildId: string, userId: string): Promise<string | null> {
   const last = await LastMessage.findOne({ guildId, userId })
     .lean()
@@ -43,7 +48,9 @@ export async function resolveUser(
   query: string | User
 ): Promise<{ user: User; member: GuildMember | null } | null> {
   if (typeof query !== 'string') {
-    return { user: query, member: await fetchMember(guild, query.id) }
+    const user = await fetchUser(client, query.id, query)
+    if (!user) return null
+    return { user, member: await fetchMember(guild, user.id) }
   }
 
   const text = query.trim()
@@ -51,7 +58,7 @@ export async function resolveUser(
 
   const id = text.match(MENTION_OR_ID)?.[1]
   if (id) {
-    const user = await client.users.fetch(id).catch(() => null)
+    const user = await fetchUser(client, id)
     if (!user) return null
     return { user, member: await fetchMember(guild, user.id) }
   }
@@ -65,13 +72,17 @@ export async function resolveUser(
     guild.members.cache.find((candidate) => matches(candidate, name)) ??
     null
 
-  if (member) return { user: member.user, member }
+  if (member) {
+    const user = await fetchUser(client, member.user.id, member.user)
+    return { user: user ?? member.user, member }
+  }
 
-  const user = client.users.cache.find(
+  const cached = client.users.cache.find(
     (candidate) =>
       candidate.username.toLowerCase() === name || candidate.globalName?.toLowerCase() === name
   )
-  if (!user) return null
+  if (!cached) return null
 
+  const user = (await fetchUser(client, cached.id, cached)) ?? cached
   return { user, member: await fetchMember(guild, user.id) }
 }
