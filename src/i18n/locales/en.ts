@@ -64,7 +64,7 @@ const en = {
   'userinfo.statusLine': '**Status:** {status}',
   'userinfo.boostingLine': '**Boosting:** {boosting}',
   'userinfo.boostingSince': 'Since {since}',
-  'userinfo.profileThemeLine': '**Profile Theme:** {color}',
+  'userinfo.joinedLine': '**Joined** {joined}',
   'userinfo.createdLine': '**Account Created** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': 'Avatar',

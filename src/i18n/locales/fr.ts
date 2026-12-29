@@ -67,7 +67,7 @@ const fr: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**Statut :** {status}',
   'userinfo.boostingLine': '**Boost :** {boosting}',
   'userinfo.boostingSince': 'Depuis {since}',
-  'userinfo.profileThemeLine': '**Thème du profil :** {color}',
+  'userinfo.joinedLine': '**A rejoint** {joined}',
   'userinfo.createdLine': '**Compte créé** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': 'Avatar',

@@ -55,6 +55,10 @@ export function buildUserInfoContainer(
       })
     : translate(locale, 'userinfo.none')
 
+  const joined = member?.joinedTimestamp
+    ? `<t:${Math.floor(member.joinedTimestamp / 1000)}:R>`
+    : translate(locale, 'userinfo.none')
+
   const information = new CollapsibleItemBuilder()
     .setLabel(translate(locale, 'userinfo.information'))
     .setExpanded(false)
@@ -63,9 +67,7 @@ export function buildUserInfoContainer(
         [
           translate(locale, 'userinfo.highestRoleLine', { role }),
           translate(locale, 'userinfo.boostingLine', { boosting }),
-          translate(locale, 'userinfo.profileThemeLine', {
-            color: user.hexAccentColor ?? translate(locale, 'userinfo.none')
-          })
+          translate(locale, 'userinfo.joinedLine', { joined })
         ]
           .map((line) => `> -# ${line}`)
           .join('\n')

@@ -66,7 +66,7 @@ const hi: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**स्थिति:** {status}',
   'userinfo.boostingLine': '**बूस्ट कर रहे हैं:** {boosting}',
   'userinfo.boostingSince': '{since} से',
-  'userinfo.profileThemeLine': '**प्रोफ़ाइल थीम:** {color}',
+  'userinfo.joinedLine': '**शामिल हुए** {joined}',
   'userinfo.createdLine': '**खाता बनाया गया** {created}',
   'userinfo.idLine': '**आईडी**: {id}',
   'userinfo.avatar': 'अवतार',

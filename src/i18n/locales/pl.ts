@@ -66,7 +66,7 @@ const pl: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**Status:** {status}',
   'userinfo.boostingLine': '**Ulepsza serwer:** {boosting}',
   'userinfo.boostingSince': 'Od {since}',
-  'userinfo.profileThemeLine': '**Motyw profilu:** {color}',
+  'userinfo.joinedLine': '**Dołączył** {joined}',
   'userinfo.createdLine': '**Konto utworzono** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': 'Awatar',
