@@ -41,7 +41,6 @@ const en = {
 
   'help.description': 'View the command list',
   'help.placeholder': 'Select a category',
-  'help.category.general': 'General',
   'help.category.utility': 'Utility',
   'help.category.roleplay': 'Roleplay',
   'help.category.settings': 'Bot Settings',

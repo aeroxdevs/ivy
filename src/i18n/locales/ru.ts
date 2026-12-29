@@ -43,7 +43,6 @@ const ru: Record<TranslationKey, string> = {
 
   'help.description': 'Посмотреть список команд',
   'help.placeholder': 'Выберите категорию',
-  'help.category.general': 'Общее',
   'help.category.utility': 'Утилиты',
   'help.category.roleplay': 'Ролевые игры',
   'help.category.settings': 'Настройки бота',

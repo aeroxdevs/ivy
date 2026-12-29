@@ -43,7 +43,6 @@ const ko: Record<TranslationKey, string> = {
 
   'help.description': '명령어 목록 보기',
   'help.placeholder': '카테고리 선택',
-  'help.category.general': '일반',
   'help.category.utility': '유틸리티',
   'help.category.roleplay': '역할극',
   'help.category.settings': '봇 설정',
