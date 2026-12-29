@@ -34,6 +34,17 @@ function mockGuild() {
   } as unknown as Guild
 }
 
+type GeneralItem = {
+  components: {
+    components: { content: string }[]
+    accessory: {
+      type: number
+      groups: { components: { label: string; style: number; url: string }[] }[]
+    }
+  }[]
+  expanded?: boolean
+}
+
 test('serverinfo shows avatar beside name and description', () => {
   const json = buildServerInfoContainer(mockGuild(), 'en-US').toJSON()
   assert.equal(json.type, ComponentType.Container)
@@ -54,33 +65,46 @@ test('serverinfo collapsibles use the expected markdown', () => {
   )
   assert.ok(collapsible)
 
-  const items = collapsible.items as { label: string; components: { content?: string }[] }[]
+  const items = collapsible.items as {
+    label: string
+    expanded?: boolean
+    components: { content?: string }[]
+  }[]
   assert.deepEqual(
     items.map((item) => item.label),
     ['Information', 'General']
   )
+  assert.equal(items[0].expanded, true)
+  assert.notEqual(items[1].expanded, true)
 
   assert.equal(
     items[0].components[0].content,
     '> -# **Owner:** <@251128991589728266>\n> -# **25 members · 2 roles**\n> -# **Text Channels:** 1 · **Voice Channels:** 1'
   )
+
+  const general = items[1] as unknown as GeneralItem
   assert.equal(
-    items[1].components[0].content,
+    general.components[0].components[0].content,
     `-# **Created** <t:${Math.floor(Date.UTC(2026, 8, 25) / 1000)}:D> · <t:${Math.floor(Date.UTC(2026, 8, 25) / 1000)}:R>\n-# **ID**: 1553010874850087024`
   )
 })
 
-test('serverinfo overflow menu links to icon, banner and server link', () => {
+test('serverinfo keeps overflow menu inside general and drops the trailing separator', () => {
   const json = buildServerInfoContainer(mockGuild(), 'en-US').toJSON()
-  const row = json.components.find((component) => component.type === ComponentType.ActionRow)
-  assert.ok(row)
+  const topLevel = json.components
+  assert.equal(topLevel[topLevel.length - 1].type, ComponentType.Collapsible)
+  assert.equal(topLevel.filter((component) => component.type === ComponentType.Separator).length, 1)
+  assert.equal(topLevel.filter((component) => component.type === ComponentType.ActionRow).length, 0)
 
-  const menu = row.components[0] as { type: number; groups: { components: unknown[] }[] }
+  const collapsible = topLevel.find((component) => component.type === ComponentType.Collapsible)
+  assert.ok(collapsible)
+  const items = collapsible.items as unknown as GeneralItem[]
+  const menu = items[1].components[0].accessory
   assert.equal(menu.type, ComponentType.OverflowMenu)
 
-  const items = menu.groups[0].components as { label: string; style: number; url: string }[]
+  const menuItems = menu.groups[0].components
   assert.deepEqual(
-    items.map((item) => [item.label, item.style, item.url]),
+    menuItems.map((item) => [item.label, item.style, item.url]),
     [
       ['Icon', 3, 'https://cdn.discordapp.com/icons/1/icon.png'],
       ['Banner', 3, 'https://cdn.discordapp.com/banners/1/banner.png'],
@@ -103,12 +127,14 @@ test('serverinfo handles missing description, icon and banner', () => {
     ['## Ivy Test Server', '> A community with 25 members, 1 text channels, and 1 voice channels.']
   )
 
-  const row = json.components.find((component) => component.type === ComponentType.ActionRow)
-  assert.ok(row)
-  const menu = row.components[0] as { type: number; groups: { components: unknown[] }[] }
-  const items = menu.groups[0].components as { label: string; url: string }[]
+  const collapsible = json.components.find(
+    (component) => component.type === ComponentType.Collapsible
+  )
+  assert.ok(collapsible)
+  const items = collapsible.items as unknown as GeneralItem[]
+  const menuItems = items[1].components[0].accessory.groups[0].components
   assert.deepEqual(
-    items.map((item) => [item.label, item.url]),
+    menuItems.map((item) => [item.label, item.url]),
     [
       ['Banner', 'https://discord.com/channels/1553010874850087024'],
       ['Server Link', 'https://discord.com/channels/1553010874850087024']

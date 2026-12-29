@@ -1,5 +1,4 @@
 import {
-  ActionRowBuilder,
   ChannelType,
   CollapsibleBuilder,
   CollapsibleItemBuilder,
@@ -58,6 +57,7 @@ export function buildServerInfoContainer(guild: Guild, locale: Locale): Containe
 
   const information = new CollapsibleItemBuilder()
     .setLabel(translate(locale, 'serverinfo.information'))
+    .setExpanded(true)
     .addTextDisplayComponents(
       new TextDisplayBuilder().setContent(
         [
@@ -75,25 +75,6 @@ export function buildServerInfoContainer(guild: Guild, locale: Locale): Containe
           .join('\n')
       )
     )
-
-  const general = new CollapsibleItemBuilder()
-    .setLabel(translate(locale, 'serverinfo.general'))
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(
-        [
-          translate(locale, 'serverinfo.createdLine', {
-            created: `<t:${created}:D> · <t:${created}:R>`
-          }),
-          translate(locale, 'serverinfo.idLine', { id: guild.id })
-        ]
-          .map((line) => `-# ${line}`)
-          .join('\n')
-      )
-    )
-
-  container
-    .addSeparatorComponents(new SeparatorBuilder())
-    .addCollapsibleComponents(new CollapsibleBuilder().addItems(information, general))
 
   const link = guild.vanityURLCode
     ? `https://discord.com/invite/${guild.vanityURLCode}`
@@ -125,11 +106,28 @@ export function buildServerInfoContainer(guild: Guild, locale: Locale): Containe
       .setURL(link)
   )
 
+  const general = new CollapsibleItemBuilder()
+    .setLabel(translate(locale, 'serverinfo.general'))
+    .addSectionComponents(
+      new SectionBuilder()
+        .addTextDisplayComponents(
+          new TextDisplayBuilder().setContent(
+            [
+              translate(locale, 'serverinfo.createdLine', {
+                created: `<t:${created}:D> · <t:${created}:R>`
+              }),
+              translate(locale, 'serverinfo.idLine', { id: guild.id })
+            ]
+              .map((line) => `-# ${line}`)
+              .join('\n')
+          )
+        )
+        .setOverflowMenuAccessory(
+          new OverflowMenuBuilder().addGroups((group) => group.addComponents(...menuItems))
+        )
+    )
+
   return container
     .addSeparatorComponents(new SeparatorBuilder())
-    .addActionRowComponents(
-      new ActionRowBuilder<OverflowMenuBuilder>().addComponents(
-        new OverflowMenuBuilder().addGroups((group) => group.addComponents(...menuItems))
-      )
-    )
+    .addCollapsibleComponents(new CollapsibleBuilder().addItems(information, general))
 }

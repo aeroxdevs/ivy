@@ -89,7 +89,7 @@ export function buildHelpHomeContainer(locale: Locale, includeBanner = true): Co
     .addActionRowComponents(buildMenu(locale, 'home'))
     .addSeparatorComponents(new SeparatorBuilder())
     .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent('-# Developed by **[shinoholic](https://shino.bond)**')
+      new TextDisplayBuilder().setContent('-# Use **`help (command)`** for more info.')
     )
 }
 
