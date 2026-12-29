@@ -9,6 +9,8 @@ const hi: Record<TranslationKey, string> = {
   'ping.websocket': 'मेरी **वेबसॉकेट** लेटेंसी **{latency}** ms है।',
   'ping.refresh': 'रीफ़्रेश',
 
+  'botinfo.description': 'बॉट की जानकारी देखें',
+
   'language.description': 'बॉट की भाषा बदलें',
   'language.option': 'इस्तेमाल करने की भाषा',
   'language.invalid': 'यह भाषा समर्थित नहीं है।',

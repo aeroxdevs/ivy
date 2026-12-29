@@ -7,6 +7,8 @@ const en = {
   'ping.websocket': 'My **websocket** latency is **{latency}** ms.',
   'ping.refresh': 'Refresh',
 
+  'botinfo.description': 'View information about the bot',
+
   'language.description': 'Change the bot language',
   'language.option': 'Language to use',
   'language.invalid': 'That language is not supported.',

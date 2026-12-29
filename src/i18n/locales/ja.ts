@@ -9,6 +9,8 @@ const ja: Record<TranslationKey, string> = {
   'ping.websocket': '**WebSocket** のレイテンシは **{latency}** ms です。',
   'ping.refresh': '更新',
 
+  'botinfo.description': 'ボットの情報を表示します',
+
   'language.description': 'ボットの言語を変更します',
   'language.option': '使用する言語',
   'language.invalid': 'その言語はサポートされていません。',

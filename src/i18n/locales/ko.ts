@@ -9,6 +9,8 @@ const ko: Record<TranslationKey, string> = {
   'ping.websocket': '**웹소켓** 지연 시간은 **{latency}** ms입니다.',
   'ping.refresh': '새로고침',
 
+  'botinfo.description': '봇 정보를 봅니다',
+
   'language.description': '봇 언어를 변경합니다',
   'language.option': '사용할 언어',
   'language.invalid': '지원하지 않는 언어입니다.',
