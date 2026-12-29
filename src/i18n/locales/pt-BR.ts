@@ -66,7 +66,7 @@ const ptBR: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**Status:** {status}',
   'userinfo.boostingLine': '**Impulsionando:** {boosting}',
   'userinfo.boostingSince': 'Desde {since}',
-  'userinfo.profileThemeLine': '**Tema do perfil:** {color}',
+  'userinfo.joinedLine': '**Entrou** {joined}',
   'userinfo.createdLine': '**Conta criada** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': 'Avatar',

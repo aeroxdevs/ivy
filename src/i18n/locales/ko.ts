@@ -66,7 +66,7 @@ const ko: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**상태:** {status}',
   'userinfo.boostingLine': '**부스트 중:** {boosting}',
   'userinfo.boostingSince': '{since}부터',
-  'userinfo.profileThemeLine': '**프로필 테마:** {color}',
+  'userinfo.joinedLine': '**참여일** {joined}',
   'userinfo.createdLine': '**계정 생성일** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': '아바타',

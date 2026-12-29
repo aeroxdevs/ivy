@@ -67,7 +67,7 @@ const ja: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**ステータス:** {status}',
   'userinfo.boostingLine': '**ブースト中:** {boosting}',
   'userinfo.boostingSince': '{since} から',
-  'userinfo.profileThemeLine': '**プロフィールテーマ:** {color}',
+  'userinfo.joinedLine': '**参加日** {joined}',
   'userinfo.createdLine': '**アカウント作成日** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': 'アバター',
