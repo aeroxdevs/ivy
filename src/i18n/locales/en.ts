@@ -40,6 +40,7 @@ const en = {
   'help.description': 'View the command list',
   'help.placeholder': 'Select a category',
   'help.category.general': 'General',
+  'help.category.roleplay': 'Roleplay',
   'help.category.settings': 'Bot Settings',
   'help.home': 'Home',
 
