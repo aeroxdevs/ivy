@@ -43,7 +43,6 @@ const es: Record<TranslationKey, string> = {
 
   'help.description': 'Ver la lista de comandos',
   'help.placeholder': 'Selecciona una categoría',
-  'help.category.general': 'General',
   'help.category.utility': 'Utilidades',
   'help.category.roleplay': 'Juegos de rol',
   'help.category.settings': 'Ajustes del bot',

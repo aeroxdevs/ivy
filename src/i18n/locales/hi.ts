@@ -43,7 +43,6 @@ const hi: Record<TranslationKey, string> = {
 
   'help.description': 'कमांड सूची देखें',
   'help.placeholder': 'एक श्रेणी चुनें',
-  'help.category.general': 'सामान्य',
   'help.category.utility': 'उपयोगिता',
   'help.category.roleplay': 'रोलप्ले',
   'help.category.settings': 'बॉट सेटिंग्स',

@@ -21,7 +21,7 @@ export const SOURCE_CODE_URL = 'https://github.com/shinoholic/ivy'
 export const HELP_BANNER_NAME = 'banner.png'
 export const HELP_BANNER_URL = `attachment://${HELP_BANNER_NAME}`
 
-export type HelpCategory = 'general' | 'utility' | 'roleplay' | 'settings'
+export type HelpCategory = 'utility' | 'roleplay' | 'settings'
 export type HelpView = HelpCategory | 'home'
 
 interface HelpCategoryInfo {
@@ -30,13 +30,9 @@ interface HelpCategoryInfo {
 }
 
 export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
-  general: {
-    labelKey: 'help.category.general',
-    commands: ['help', 'ping', 'botinfo']
-  },
   utility: {
     labelKey: 'help.category.utility',
-    commands: ['avatar', 'banner', 'guildbanner', 'guildicon']
+    commands: ['help', 'ping', 'botinfo', 'avatar', 'banner', 'guildbanner', 'guildicon']
   },
   roleplay: {
     labelKey: 'help.category.roleplay',
