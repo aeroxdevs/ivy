@@ -31,7 +31,7 @@ export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
   },
   utility: {
     labelKey: 'help.category.utility',
-    commands: ['serverinfo']
+    commands: ['serverinfo', 'userinfo']
   },
   settings: {
     labelKey: 'help.category.settings',
