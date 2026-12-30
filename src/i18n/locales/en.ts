@@ -85,7 +85,7 @@ const en = {
   'unmute.description': 'Remove a timeout from a member',
   'moderation.banned': '-# **{user}** (`{id}`) has been banned.',
   'moderation.unbanned': '-# **{user}** (`{id}`) has been unbanned.',
-  'moderation.muted': '-# **{user}** (`{id}`) has been muted.',
+  'moderation.muted': '-# **{user}** (`{id}`) has been muted for **{time}**.',
   'moderation.unmuted': '-# **{user}** (`{id}`) has been unmuted.',
   'moderation.userNotFound': 'User not found.',
   'moderation.memberNotFound': 'Member not found in this server.',
@@ -102,6 +102,9 @@ const en = {
   'softban.description': 'Ban and unban a member to delete their messages',
   'moderation.kicked': '-# **{user}** (`{id}`) has been kicked.',
   'moderation.softbanned': '-# **{user}** (`{id}`) has been softbanned.',
+
+  'moderation.reasonOption': 'Reason (optional)',
+  'moderation.reasonLine': '-# **Reason:** {reason}',
 
   'help.description': 'View the command list',
   'help.placeholder': 'Select a category',

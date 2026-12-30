@@ -72,19 +72,32 @@ export function parseTimeout(input: string): number | null {
   return total > 0 && total <= MAX_TIMEOUT ? total : null
 }
 
+interface ModerationMessageOptions {
+  time?: string
+  reason?: string
+}
+
 function buildModerationContainer(
   action: ModerationAction,
   user: User,
-  locale: Locale
+  locale: Locale,
+  options: ModerationMessageOptions = {}
 ): ContainerBuilder {
-  const text = translate(locale, SUCCESS_KEYS[action], {
-    user: escapeMarkdown(user.username),
-    id: user.id
-  })
+  const lines = [
+    translate(locale, SUCCESS_KEYS[action], {
+      user: escapeMarkdown(user.username),
+      id: user.id,
+      time: options.time ?? ''
+    })
+  ]
+
+  if (options.reason) {
+    lines.push(translate(locale, 'moderation.reasonLine', { reason: options.reason }))
+  }
 
   return new ContainerBuilder()
     .setAccentColor(UTILITY_COLOR)
-    .addTextDisplayComponents(new TextDisplayBuilder().setContent(text))
+    .addTextDisplayComponents(new TextDisplayBuilder().setContent(lines.join('\n')))
 }
 
 async function fetchMember(guild: Guild, userId: string): Promise<GuildMember | null> {
@@ -114,9 +127,12 @@ async function performModeration(
   actor: GuildMember | null,
   action: ModerationAction,
   target: ModerationTarget,
-  timeoutInput?: string
+  timeoutInput?: string,
+  reason?: string
 ): Promise<ModerationResult> {
   if (!actor) return { ok: false, key: 'moderation.permission' }
+
+  const cleanReason = reason?.trim() || undefined
 
   const flag = PERMISSION_FLAGS[action]
   if (!actor.permissions.has(flag)) return { ok: false, key: 'moderation.permission' }
@@ -152,8 +168,9 @@ async function performModeration(
     const duration = timeoutInput ? parseTimeout(timeoutInput) : null
     if (!duration) return { ok: false, key: 'moderation.invalidTime' }
 
+    const auditReason = `Muted by ${actor.user.username} (${actor.id}) for ${timeoutInput?.trim() ?? ''} | Reason: ${cleanReason ?? 'None'}`
     const muted = await member
-      .timeout(duration)
+      .timeout(duration, auditReason)
       .then(() => true)
       .catch(() => false)
     return muted ? { ok: true, user } : { ok: false, key: 'moderation.failed' }
@@ -190,8 +207,9 @@ async function performModeration(
     return removed ? { ok: true, user } : { ok: false, key: 'moderation.failed' }
   }
 
+  const auditReason = `Banned by ${actor.user.username} (${actor.id}) | Reason: ${cleanReason ?? 'None'}`
   const banned = await guild.members
-    .ban(user.id)
+    .ban(user.id, { reason: auditReason })
     .then(() => true)
     .catch(() => false)
   return banned ? { ok: true, user } : { ok: false, key: 'moderation.failed' }
@@ -212,12 +230,21 @@ export async function runModerationPrefix(
     return
   }
 
+  const timeoutInput = action === 'mute' ? args[1]?.trim() : undefined
+  const reason =
+    action === 'ban'
+      ? args.slice(1).join(' ').trim()
+      : action === 'mute'
+        ? args.slice(2).join(' ').trim()
+        : ''
+
   const result = await performModeration(
     message.guild,
     message.member,
     action,
     target,
-    action === 'mute' ? args[1] : undefined
+    timeoutInput,
+    reason
   )
 
   if (!result.ok) {
@@ -226,7 +253,9 @@ export async function runModerationPrefix(
   }
 
   await message.reply({
-    components: [buildModerationContainer(action, result.user, locale)],
+    components: [
+      buildModerationContainer(action, result.user, locale, { time: timeoutInput, reason })
+    ],
     flags: MessageFlags.IsComponentsV2
   })
 }
@@ -253,13 +282,21 @@ export async function runModerationSlash(
     return
   }
 
+  const timeoutInput =
+    action === 'mute' ? interaction.options.getString('time', true).trim() : undefined
+  const reason =
+    action === 'ban' || action === 'mute'
+      ? (interaction.options.getString('reason') ?? '').trim()
+      : ''
+
   const actor = await fetchMember(interaction.guild, interaction.user.id)
   const result = await performModeration(
     interaction.guild,
     actor,
     action,
     target,
-    action === 'mute' ? interaction.options.getString('time', true) : undefined
+    timeoutInput,
+    reason
   )
 
   if (!result.ok) {
@@ -268,7 +305,9 @@ export async function runModerationSlash(
   }
 
   await interaction.reply({
-    components: [buildModerationContainer(action, result.user, locale)],
+    components: [
+      buildModerationContainer(action, result.user, locale, { time: timeoutInput, reason })
+    ],
     flags: MessageFlags.IsComponentsV2
   })
 }

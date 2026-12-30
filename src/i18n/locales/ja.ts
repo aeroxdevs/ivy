@@ -88,7 +88,7 @@ const ja: Record<TranslationKey, string> = {
   'unmute.description': 'メンバーのタイムアウトを解除します',
   'moderation.banned': '-# **{user}** (`{id}`) はBANされました。',
   'moderation.unbanned': '-# **{user}** (`{id}`) のBANが解除されました。',
-  'moderation.muted': '-# **{user}** (`{id}`) はミュートされました。',
+  'moderation.muted': '-# **{user}** (`{id}`) は **{time}** ミュートされました。',
   'moderation.unmuted': '-# **{user}** (`{id}`) のミュートが解除されました。',
   'moderation.userNotFound': 'ユーザーが見つかりません。',
   'moderation.memberNotFound': 'このサーバーにメンバーが見つかりません。',
@@ -105,6 +105,9 @@ const ja: Record<TranslationKey, string> = {
   'softban.description': 'メッセージを削除するため、メンバーをBANしてBAN解除します',
   'moderation.kicked': '-# **{user}** (`{id}`) はキックされました。',
   'moderation.softbanned': '-# **{user}** (`{id}`) はソフトBANされました。',
+
+  'moderation.reasonOption': '理由（任意）',
+  'moderation.reasonLine': '-# **理由:** {reason}',
 
   'help.description': 'コマンド一覧を表示',
   'help.placeholder': 'カテゴリを選択',

@@ -87,7 +87,7 @@ const pl: Record<TranslationKey, string> = {
   'unmute.description': 'Zdejmuje wyciszenie z członka',
   'moderation.banned': '-# **{user}** (`{id}`) został zbanowany.',
   'moderation.unbanned': '-# **{user}** (`{id}`) został odbanowany.',
-  'moderation.muted': '-# **{user}** (`{id}`) został wyciszony.',
+  'moderation.muted': '-# **{user}** (`{id}`) został wyciszony na **{time}**.',
   'moderation.unmuted': '-# **{user}** (`{id}`) nie jest już wyciszony.',
   'moderation.userNotFound': 'Nie znaleziono użytkownika.',
   'moderation.memberNotFound': 'Nie znaleziono członka na tym serwerze.',
@@ -104,6 +104,9 @@ const pl: Record<TranslationKey, string> = {
   'softban.description': 'Banuje i odbanowuje członka, aby usunąć jego wiadomości',
   'moderation.kicked': '-# **{user}** (`{id}`) został wyrzucony.',
   'moderation.softbanned': '-# **{user}** (`{id}`) został softbanowany.',
+
+  'moderation.reasonOption': 'Powód (opcjonalnie)',
+  'moderation.reasonLine': '-# **Powód:** {reason}',
 
   'help.description': 'Zobacz listę komend',
   'help.placeholder': 'Wybierz kategorię',

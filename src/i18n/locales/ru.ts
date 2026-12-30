@@ -87,7 +87,7 @@ const ru: Record<TranslationKey, string> = {
   'unmute.description': 'Снимает тайм-аут с участника',
   'moderation.banned': '-# **{user}** (`{id}`) был забанен.',
   'moderation.unbanned': '-# **{user}** (`{id}`) был разбанен.',
-  'moderation.muted': '-# **{user}** (`{id}`) получил мут.',
+  'moderation.muted': '-# **{user}** (`{id}`) получил мут на **{time}**.',
   'moderation.unmuted': '-# **{user}** (`{id}`) был размучен.',
   'moderation.userNotFound': 'Пользователь не найден.',
   'moderation.memberNotFound': 'Участник не найден на этом сервере.',
@@ -104,6 +104,9 @@ const ru: Record<TranslationKey, string> = {
   'softban.description': 'Банит и разбанивает участника, чтобы удалить его сообщения',
   'moderation.kicked': '-# **{user}** (`{id}`) был кикнут.',
   'moderation.softbanned': '-# **{user}** (`{id}`) был softban.',
+
+  'moderation.reasonOption': 'Причина (необязательно)',
+  'moderation.reasonLine': '-# **Причина:** {reason}',
 
   'help.description': 'Посмотреть список команд',
   'help.placeholder': 'Выберите категорию',
