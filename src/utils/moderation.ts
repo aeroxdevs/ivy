@@ -782,15 +782,18 @@ async function performChannelToggle(
 	if (!isRestricting && priorEveryoneAllows.has(cacheKey)) {
 		nextValue = true;
 	}
+	const reason = `${action} by ${perms.actor.user.username} (${perms.actor.id})`;
+
+	if (isRestricting) {
+		const botUpdated = await overwrites
+			.edit(perms.me.id, { [cfg.overwrite]: true }, { reason })
+			.then(() => true)
+			.catch(() => false);
+		if (!botUpdated) return { ok: false, key: "moderation.failed" };
+	}
 
 	const updated = await overwrites
-		.edit(
-			guild.roles.everyone.id,
-			{ [cfg.overwrite]: nextValue },
-			{
-				reason: `${action} by ${perms.actor.user.username} (${perms.actor.id})`,
-			},
-		)
+		.edit(guild.roles.everyone.id, { [cfg.overwrite]: nextValue }, { reason })
 		.then(() => true)
 		.catch(() => false);
 	if (!updated) return { ok: false, key: "moderation.failed" };
