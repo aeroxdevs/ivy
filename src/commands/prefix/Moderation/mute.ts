@@ -1,8 +1,8 @@
-import { EmbedBuilder, type ColorResolvable } from 'discord.js'
+import { EmbedBuilder, MessageFlags, type ColorResolvable } from 'discord.js'
 import type { PrefixCommand } from '@/types/commands'
 import { translate, type TranslationKey } from '@/i18n'
 import { resolveLocale } from '@/services/locale'
-import { resolvePrefix } from '@/services/prefix'
+import { buildCommandHelpContainer } from '@/utils/help'
 import { muteMember, parseMemberId, resolveMember, validateMute } from '@/services/moderation'
 
 export default {
@@ -20,7 +20,18 @@ export default {
 
     const id = parseMemberId(args[0])
     if (!id) {
-      return reply('Red', 'mute.usage', { prefix: await resolvePrefix(message.guildId) })
+      return message.reply({
+        components: [
+          buildCommandHelpContainer(locale, {
+            name: 'mute',
+            description: translate(locale, 'mute.helpDescription'),
+            aliases: ['mute'],
+            permissions: translate(locale, 'mute.permissionName'),
+            syntax: 'mute <@user> [reason]'
+          })
+        ],
+        flags: MessageFlags.IsComponentsV2
+      })
     }
 
     const target = await resolveMember(message.guild, id)

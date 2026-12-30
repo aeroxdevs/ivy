@@ -1,7 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { ComponentType } from 'discord.js'
-import { HELP_CATEGORIES, buildHelpCategoryContainer, buildHelpHomeContainer } from '@/utils/help'
+import {
+  HELP_CATEGORIES,
+  buildCommandHelpContainer,
+  buildHelpCategoryContainer,
+  buildHelpHomeContainer
+} from '@/utils/help'
 
 type MenuOption = { label: string; value: string; default?: boolean }
 type Row = { components: ({ options: MenuOption[] } | { label: string })[] }
@@ -40,4 +45,31 @@ test('help home menu includes the moderation category', () => {
   assert.ok(option)
   assert.equal(option.label, 'Moderation')
   assert.equal(option.default, false)
+})
+
+test('command help container shows collapsible mute details', () => {
+  const json = buildCommandHelpContainer('en-US', {
+    name: 'mute',
+    description: 'Restrict a user from speaking for a duration with an optional reason text.',
+    aliases: ['mute'],
+    permissions: 'Moderate Members',
+    syntax: 'mute <@user> [reason]'
+  }).toJSON()
+
+  const collapsible = json.components.find(
+    (component) => component.type === ComponentType.Collapsible
+  ) as { items: { label: string; description?: string; components: { content?: string }[] }[] }
+  assert.ok(collapsible)
+
+  const item = collapsible.items[0]
+  assert.equal(item.label, 'Command: mute')
+  assert.equal(item.description, 'Expand to reveal additional content.')
+  assert.deepEqual(item.components.map((component) => component.content).filter(Boolean), [
+    '> Restrict a user from speaking for a duration with an optional reason text.',
+    '**Aliases:** `mute`',
+    '**Permissions:** Moderate Members'
+  ])
+
+  const syntax = json.components[json.components.length - 1] as { content: string }
+  assert.equal(syntax.content, '```\nSyntax: mute <@user> [reason]\n```')
 })

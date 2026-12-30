@@ -5,6 +5,8 @@ import {
   ActionRowBuilder,
   ButtonBuilder,
   ButtonStyle,
+  CollapsibleBuilder,
+  CollapsibleItemBuilder,
   Colors,
   ContainerBuilder,
   MediaGalleryBuilder,
@@ -143,4 +145,45 @@ export function buildHelpCategoryContainer(
     )
     .addSeparatorComponents(new SeparatorBuilder())
     .addActionRowComponents(buildMenu(locale, category))
+}
+
+export interface CommandHelpOptions {
+  name: string
+  description: string
+  aliases: string[]
+  permissions: string
+  syntax: string
+}
+
+export function buildCommandHelpContainer(
+  locale: Locale,
+  options: CommandHelpOptions
+): ContainerBuilder {
+  const item = new CollapsibleItemBuilder()
+    .setLabel(translate(locale, 'help.command.title', { command: options.name }))
+    .setDescription(translate(locale, 'help.command.expand'))
+    .addTextDisplayComponents(new TextDisplayBuilder().setContent(`> ${options.description}`))
+    .addSeparatorComponents(new SeparatorBuilder())
+    .addTextDisplayComponents(
+      new TextDisplayBuilder().setContent(
+        `**${translate(locale, 'help.command.aliases')}:** ${options.aliases
+          .map((alias) => `\`${alias}\``)
+          .join(', ')}`
+      )
+    )
+    .addTextDisplayComponents(
+      new TextDisplayBuilder().setContent(
+        `**${translate(locale, 'help.command.permissions')}:** ${options.permissions}`
+      )
+    )
+
+  return new ContainerBuilder()
+    .setAccentColor(Colors.White)
+    .addCollapsibleComponents(new CollapsibleBuilder().addItems(item))
+    .addSeparatorComponents(new SeparatorBuilder())
+    .addTextDisplayComponents(
+      new TextDisplayBuilder().setContent(
+        `\`\`\`\n${translate(locale, 'help.command.syntax', { syntax: options.syntax })}\n\`\`\``
+      )
+    )
 }
