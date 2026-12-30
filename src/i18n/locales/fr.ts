@@ -4,7 +4,7 @@ const fr: Record<TranslationKey, string> = {
   'ping.description': 'Vérifie la latence du bot',
   'ping.calculating': 'Calcul de la latence...',
   'ping.title': '🏓 Pong !',
-  'ping.latency': 'Latency',
+  'ping.latency': 'Latence',
   'ping.api': 'API',
   'ping.websocket': 'Ma latence **websocket** est de **{latency}** ms.',
   'ping.refresh': 'Actualiser',
