@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://shinoholic.bond"><img src="https://img.shields.io/badge/shinoholic-000000?style=flat-square" alt="shinoholic" /></a>
+  <a href="https://shino.bond"><img src="https://img.shields.io/badge/shinoholic-000000?style=flat-square" alt="shinoholic" /></a>
   <a href="https://aeroxdevs.in"><img src="https://img.shields.io/badge/AeroX-ff69b4?style=flat-square" alt="AeroX" /></a>
   <img src="https://img.shields.io/badge/open%20source-yes-brightgreen?style=flat-square" alt="Open source" />
 </p>
@@ -28,7 +28,7 @@
 
 ## About
 
-Ivy is a multipurpose Discord bot written in TypeScript with discord.js. It is an open source project by [shinoholic](https://shinoholic.bond), developed under [AeroX](https://aeroxdevs.in).
+Ivy is a multipurpose Discord bot written in TypeScript with discord.js. It is an open source project by [shinoholic](https://shino.bond), developed under [AeroX](https://aeroxdevs.in).
 
 The goal is simple: one bot that covers the everyday needs of a Discord server. Moderation, utility, and community features will all live in one place, with a clean command system, server settings, and multi-language support behind them.
 
@@ -137,5 +137,5 @@ Ivy is free software under the GNU General Public License v3.0 or later. See the
 ---
 
 <p align="center">
-  Built with care by <a href="https://shinoholic.bond">shinoholic</a> under <a href="https://aeroxdevs.in"><strong>AeroX</strong></a>
+  Built with care by <a href="https://shino.bond">shinoholic</a> under <a href="https://aeroxdevs.in"><strong>AeroX</strong></a>
 </p>

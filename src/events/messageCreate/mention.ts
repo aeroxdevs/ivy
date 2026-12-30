@@ -9,7 +9,10 @@ export default {
     if (message.author.bot || !message.guild) return
 
     const botId = client.user?.id
-    if (!botId || !message.mentions.users.has(botId)) return
+    if (!botId || message.reference) return
+
+    const content = message.content.trim()
+    if (content !== `<@${botId}>` && content !== `<@!${botId}>`) return
 
     const prefix = await resolvePrefix(message.guildId)
     if (message.content.startsWith(prefix)) return
@@ -18,12 +21,7 @@ export default {
 
     await message.reply({
       components: [
-        buildPrefixMentionContainer(
-          message.author.id,
-          message.guild.name,
-          prefix,
-          locale
-        )
+        buildPrefixMentionContainer(message.author.id, message.guild.name, prefix, locale)
       ],
       flags: MessageFlags.IsComponentsV2
     })

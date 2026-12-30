@@ -16,11 +16,15 @@ export default {
         .addChoices(...LOCALES.map((locale) => ({ name: LOCALE_NAMES[locale], value: locale })))
     ),
 
+  permission: 'admin',
+
   async execute(interaction) {
     const current = await resolveLocale(interaction.guildId)
 
     const reply = (color: ColorResolvable, description: string) =>
-      interaction.reply({ embeds: [new EmbedBuilder().setColor(color).setDescription(description)] })
+      interaction.reply({
+        embeds: [new EmbedBuilder().setColor(color).setDescription(description)]
+      })
 
     if (!interaction.guildId) {
       return reply('Red', translate(current, 'error.guildOnly'))
