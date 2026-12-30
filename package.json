@@ -10,9 +10,11 @@
     "build": "tsup",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src",
-    "format": "prettier --write src",
-    "format:check": "prettier --check src"
+    "lint": "biome lint src",
+    "format": "biome format --write src",
+    "format:check": "biome format src",
+    "check": "biome check --write src",
+    "check:ci": "biome check src"
   },
   "keywords": [
     "discord",
@@ -24,20 +26,17 @@
   "license": "GPL-3.0-or-later",
   "dependencies": {
     "discord.js": "^14.29.0",
-    "dokdo": "0.6.2",
-    "dotenv": "^16.4.5",
-    "mongoose": "^8.8.3",
-    "zod": "^4.6.2"
+    "dokdo": "^1.1.0",
+    "dotenv": "^18.0.10",
+    "mongoose": "^9.14.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^20.11.0",
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
     "cross-env": "^10.1.0",
-    "eslint": "^10.10.0",
-    "eslint-config-prettier": "^10.1.8",
-    "prettier": "^3.9.6",
-    "tsup": "^8.5.1",
-    "tsx": "^4.21.0",
-    "typescript": "^5.3.3",
-    "typescript-eslint": "^8.70.0"
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
   }
 }

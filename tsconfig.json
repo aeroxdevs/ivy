@@ -22,5 +22,5 @@
     "skipLibCheck": true,
     "sourceMap": true
   },
-  "include": ["src", "tsup.config.ts", "eslint.config.js"]
+  "include": ["src", "tsup.config.ts"]
 }
