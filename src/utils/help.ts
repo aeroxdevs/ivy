@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Colors, type ContainerBuilder } from "discord.js";
-import { type Locale, type TranslationKey, translate } from "@/i18n";
 import {
 	ActionRow,
 	baseContainer,
@@ -25,13 +24,13 @@ export type HelpCategory = "moderation" | "utility" | "roleplay" | "settings";
 export type HelpView = HelpCategory | "home";
 
 interface HelpCategoryInfo {
-	labelKey: TranslationKey;
+	label: string;
 	commands: string[];
 }
 
 export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
 	moderation: {
-		labelKey: "help.category.moderation",
+		label: "Moderation",
 		commands: [
 			"ban",
 			"unban",
@@ -50,7 +49,7 @@ export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
 		],
 	},
 	utility: {
-		labelKey: "help.category.utility",
+		label: "Utility",
 		commands: [
 			"help",
 			"ping",
@@ -64,12 +63,12 @@ export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
 		],
 	},
 	roleplay: {
-		labelKey: "help.category.roleplay",
+		label: "Roleplay",
 		commands: [...ROLEPLAY_CATEGORIES],
 	},
 	settings: {
-		labelKey: "help.category.settings",
-		commands: ["prefix", "language"],
+		label: "Bot Settings",
+		commands: ["prefix"],
 	},
 };
 
@@ -80,12 +79,12 @@ export function helpBannerFiles(): { attachment: string; name: string }[] {
 		: [];
 }
 
-function buildMenu(locale: Locale, view: HelpView) {
+function buildMenu(view: HelpView) {
 	const options: SelectOption[] = [];
 
 	if (view !== "home") {
 		options.push({
-			label: translate(locale, "help.home"),
+			label: "Home",
 			value: "home",
 		});
 	}
@@ -95,21 +94,16 @@ function buildMenu(locale: Locale, view: HelpView) {
 		HelpCategoryInfo,
 	][]) {
 		options.push({
-			label: translate(locale, info.labelKey),
+			label: info.label,
 			value,
 			default: view === value,
 		});
 	}
 
-	return ActionRow([
-		SelectMenu(translate(locale, "help.placeholder"), options, HELP_SELECT_ID),
-	]);
+	return ActionRow([SelectMenu("Select a category", options, HELP_SELECT_ID)]);
 }
 
-export function buildHelpHomeContainer(
-	locale: Locale,
-	includeBanner = true,
-): ContainerBuilder {
+export function buildHelpHomeContainer(includeBanner = true): ContainerBuilder {
 	const children: ContainerChild[] = [];
 
 	if (includeBanner) {
@@ -125,7 +119,7 @@ export function buildHelpHomeContainer(
 			linkButton("Support", SUPPORT_SERVER_URL),
 		]),
 		Separator(),
-		buildMenu(locale, "home"),
+		buildMenu("home"),
 		Separator(),
 		TextDisplay(
 			"-# Use **`,help (command)`** for details about a specific command.",
@@ -137,16 +131,15 @@ export function buildHelpHomeContainer(
 
 export function buildHelpCategoryContainer(
 	category: HelpCategory,
-	locale: Locale,
 ): ContainerBuilder {
 	const info = HELP_CATEGORIES[category];
 
 	return baseContainer(
 		[
-			TextDisplay(`### ${translate(locale, info.labelKey)}`),
+			TextDisplay(`### ${info.label}`),
 			TextDisplay(info.commands.map((name) => `\`${name}\``).join(" ")),
 			Separator(),
-			buildMenu(locale, category),
+			buildMenu(category),
 		],
 		Colors.White,
 	);

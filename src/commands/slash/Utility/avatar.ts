@@ -1,18 +1,13 @@
 import { SlashCommandBuilder } from "discord.js";
-import { localize, translate } from "@/i18n";
 import type { SlashCommand } from "@/types/commands";
 import { runUserImageSlash } from "@/utils/utility";
 
 export default {
 	data: new SlashCommandBuilder()
 		.setName("avatar")
-		.setDescription(translate("en-US", "avatar.description"))
-		.setDescriptionLocalizations(localize("avatar.description"))
+		.setDescription("View a user's avatar")
 		.addUserOption((option) =>
-			option
-				.setName("user")
-				.setDescription(translate("en-US", "utility.option"))
-				.setDescriptionLocalizations(localize("utility.option")),
+			option.setName("user").setDescription("User to view"),
 		),
 
 	async execute(interaction) {

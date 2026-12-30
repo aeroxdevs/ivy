@@ -30,7 +30,7 @@
 
 Ivy is a multipurpose Discord bot written in TypeScript with discord.js. It is an open source project by [shinoholic](https://shino.bond), developed under [AeroX](https://aeroxdevs.in).
 
-The goal is simple: one bot that covers the everyday needs of a Discord server. Moderation, utility, and community features will all live in one place, with a clean command system, server settings, and multi-language support behind them.
+The goal is simple: one bot that covers the everyday needs of a Discord server. Moderation, utility, and community features will all live in one place, with a clean command system and server settings behind them.
 
 ---
 
@@ -52,7 +52,6 @@ What is stable today:
 - Permission levels by folder: developer, admin, staff, and member.
 - Cooldowns per user, per server, or global.
 - Per-server settings stored in MongoDB.
-- Localization with ten languages and a per-server language setting.
 - Environment validation at startup.
 - Automatic command deploy and sync on startup.
 - Interaction handlers for buttons, modals, and select menus.
@@ -119,14 +118,6 @@ pnpm start
 | tsup and tsx | Build and dev runner |
 | ESLint and Prettier | Lint and formatting |
 | pnpm | Package manager |
-
----
-
-## Languages
-
-Ivy speaks ten languages. Each server can pick its own with the `/language` command.
-
-`de`, `en`, `es`, `fr`, `hi`, `ja`, `ko`, `pl`, `pt-BR`, `ru`
 
 ---
 

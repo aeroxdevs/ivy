@@ -41,7 +41,6 @@ A clear issue or pull request saves time for everyone. It helps us understand th
 - Feature improvements.
 - New features that are useful to many servers, not only your own.
 - Documentation fixes.
-- Translation fixes for any of the supported languages.
 
 ---
 
@@ -53,7 +52,7 @@ A clear issue or pull request saves time for everyone. It helps us understand th
 4. Open an issue before you start a large feature. Explain why it is useful to many servers.
 5. Do not add commands, events, or services without approval in an issue.
 6. Keep the bot free of global pings unless the command needs them.
-7. When you add user-facing text, add the translation keys to all ten locales under `src/i18n/locales`.
+7. When you add user-facing text, keep it in plain English in the file that uses it.
 8. Be respectful and welcoming to new contributors from all backgrounds.
 
 ---

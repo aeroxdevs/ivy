@@ -4,7 +4,6 @@ import {
 	type ContainerBuilder,
 	type Guild,
 } from "discord.js";
-import { type Locale, translate } from "@/i18n";
 import {
 	baseContainer,
 	baseSection,
@@ -18,10 +17,7 @@ import {
 	Thumbnail,
 } from "@/utils/components";
 
-export function buildServerInfoContainer(
-	guild: Guild,
-	locale: Locale,
-): ContainerBuilder {
+export function buildServerInfoContainer(guild: Guild): ContainerBuilder {
 	const icon = guild.iconURL({ extension: "png", size: 4096 });
 	const banner = guild.bannerURL({ extension: "png", size: 4096 });
 
@@ -34,11 +30,7 @@ export function buildServerInfoContainer(
 	const created = Math.floor(guild.createdTimestamp / 1000);
 	const description =
 		guild.description ??
-		translate(locale, "serverinfo.defaultDescription", {
-			members: guild.memberCount,
-			text: textChannels,
-			voice: voiceChannels,
-		});
+		`A community with ${guild.memberCount} members, ${textChannels} text channels, and ${voiceChannels} voice channels.`;
 
 	const headerTexts = [
 		TextDisplay(`## ${guild.name}`),
@@ -62,7 +54,7 @@ export function buildServerInfoContainer(
 
 	if (icon) {
 		menuItems.push(
-			MenuActionItem(translate(locale, "serverinfo.icon"), {
+			MenuActionItem("Icon", {
 				style: MenuActionItemStyle.Link,
 				url: icon,
 			}),
@@ -71,11 +63,11 @@ export function buildServerInfoContainer(
 
 	// shortcut: a server without a banner links to its icon or link; upgrade when Discord gives a default banner URL
 	menuItems.push(
-		MenuActionItem(translate(locale, "serverinfo.banner"), {
+		MenuActionItem("Banner", {
 			style: MenuActionItemStyle.Link,
 			url: banner ?? icon ?? link,
 		}),
-		MenuActionItem(translate(locale, "serverinfo.link"), {
+		MenuActionItem("Server Link", {
 			style: MenuActionItemStyle.Link,
 			url: link,
 		}),
@@ -85,22 +77,14 @@ export function buildServerInfoContainer(
 		Separator(),
 		Collapsible([
 			{
-				label: translate(locale, "serverinfo.information"),
+				label: "Information",
 				expanded: true,
 				components: [
 					TextDisplay(
 						[
-							translate(locale, "serverinfo.ownerLine", {
-								owner: `<@${guild.ownerId}>`,
-							}),
-							translate(locale, "serverinfo.membersLine", {
-								members: guild.memberCount,
-								roles: guild.roles.cache.size,
-							}),
-							translate(locale, "serverinfo.channelsLine", {
-								text: textChannels,
-								voice: voiceChannels,
-							}),
+							`**Owner:** <@${guild.ownerId}>`,
+							`**${guild.memberCount} members · ${guild.roles.cache.size} roles**`,
+							`**Text Channels:** ${textChannels} · **Voice Channels:** ${voiceChannels}`,
 						]
 							.map((line) => `> -# ${line}`)
 							.join("\n"),
@@ -108,16 +92,14 @@ export function buildServerInfoContainer(
 				],
 			},
 			{
-				label: translate(locale, "serverinfo.general"),
+				label: "General",
 				components: [
 					baseSection(
 						[
 							TextDisplay(
 								[
-									translate(locale, "serverinfo.createdLine", {
-										created: `<t:${created}:D> · <t:${created}:R>`,
-									}),
-									translate(locale, "serverinfo.idLine", { id: guild.id }),
+									`**Created** <t:${created}:D> · <t:${created}:R>`,
+									`**ID**: ${guild.id}`,
 								]
 									.map((line) => `-# ${line}`)
 									.join("\n"),

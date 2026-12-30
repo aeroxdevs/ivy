@@ -1,31 +1,22 @@
 import { SlashCommandBuilder } from "discord.js";
-import { localize, translate } from "@/i18n";
 import type { SlashCommand } from "@/types/commands";
 import {
 	type RoleplayCategory,
-	roleplaySubcommandLocalizations,
 	runRoleplaySlash,
 	SLASH_ROLEPLAY_CATEGORIES,
 } from "@/utils/roleplay";
 
 const data = new SlashCommandBuilder()
 	.setName("roleplay")
-	.setDescription(translate("en-US", "roleplay.description"))
-	.setDescriptionLocalizations(localize("roleplay.description"));
+	.setDescription("Send a roleplay GIF");
 
 for (const category of SLASH_ROLEPLAY_CATEGORIES) {
 	data.addSubcommand((sub) =>
 		sub
 			.setName(category)
-			.setDescription(
-				translate("en-US", "roleplay.subcommand", { action: category }),
-			)
-			.setDescriptionLocalizations(roleplaySubcommandLocalizations(category))
+			.setDescription(`Send a ${category} GIF`)
 			.addUserOption((option) =>
-				option
-					.setName("user")
-					.setDescription(translate("en-US", "roleplay.option"))
-					.setDescriptionLocalizations(localize("roleplay.option")),
+				option.setName("user").setDescription("User to use it on"),
 			),
 	);
 }

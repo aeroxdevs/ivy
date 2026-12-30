@@ -1,8 +1,6 @@
 import { EmbedBuilder, MessageFlags, PermissionFlagsBits } from "discord.js";
-import type { PrefixCommand } from "@/types/commands";
-import { translate } from "@/i18n";
-import { resolveLocale } from "@/services/locale";
 import { changePrefix, resolvePrefix } from "@/services/prefix";
+import type { PrefixCommand } from "@/types/commands";
 import {
 	buildPrefixChangedContainer,
 	buildPrefixInfoContainer,
@@ -13,32 +11,27 @@ export default {
 	async execute(message, args) {
 		if (!message.guildId) return;
 
-		const locale = await resolveLocale(message.guildId);
 		const current = await resolvePrefix(message.guildId);
 
-		const replyError = (
-			key: "prefix.permission" | "prefix.invalid" | "prefix.usage",
-		) =>
+		const replyError = (description: string) =>
 			message.reply({
 				embeds: [
-					new EmbedBuilder()
-						.setColor("Red")
-						.setDescription(translate(locale, key)),
+					new EmbedBuilder().setColor("Red").setDescription(description),
 				],
 			});
 
 		if (args[0]?.toLowerCase() !== "set") {
 			await message.reply({
-				components: [
-					buildPrefixInfoContainer(message.author.id, current, locale),
-				],
+				components: [buildPrefixInfoContainer(message.author.id, current)],
 				flags: MessageFlags.IsComponentsV2,
 			});
 			return;
 		}
 
 		if (!message.member?.permissions.has(PermissionFlagsBits.ManageGuild)) {
-			await replyError("prefix.permission");
+			await replyError(
+				"You need the Manage Server permission to change the prefix.",
+			);
 			return;
 		}
 
@@ -49,7 +42,7 @@ export default {
 					new EmbedBuilder()
 						.setColor("Red")
 						.setDescription(
-							translate(locale, "prefix.usage", { prefix: current }),
+							`Use \`${current}prefix set (prefix)\` to change the prefix.`,
 						),
 				],
 			});
@@ -57,15 +50,13 @@ export default {
 		}
 
 		if (!PREFIX_PATTERN.test(value)) {
-			await replyError("prefix.invalid");
+			await replyError("Prefix must be 1-10 characters with no spaces.");
 			return;
 		}
 
 		await changePrefix(value, message.guildId);
 		await message.reply({
-			components: [
-				buildPrefixChangedContainer(message.author.id, value, locale),
-			],
+			components: [buildPrefixChangedContainer(message.author.id, value)],
 			flags: MessageFlags.IsComponentsV2,
 		});
 	},

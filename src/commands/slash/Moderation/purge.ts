@@ -1,27 +1,21 @@
 import { SlashCommandBuilder } from "discord.js";
-import { localize, translate } from "@/i18n";
 import type { SlashCommand } from "@/types/commands";
 import { runPurgeSlash } from "@/utils/moderation";
 
 export default {
 	data: new SlashCommandBuilder()
 		.setName("purge")
-		.setDescription(translate("en-US", "purge.description"))
-		.setDescriptionLocalizations(localize("purge.description"))
+		.setDescription("Delete up to 100 recent messages")
 		.addIntegerOption((option) =>
 			option
 				.setName("amount")
-				.setDescription(translate("en-US", "purge.amountOption"))
-				.setDescriptionLocalizations(localize("purge.amountOption"))
+				.setDescription("Number of messages to delete (1-100)")
 				.setMinValue(1)
 				.setMaxValue(100)
 				.setRequired(true),
 		)
 		.addUserOption((option) =>
-			option
-				.setName("user")
-				.setDescription(translate("en-US", "moderation.userOption"))
-				.setDescriptionLocalizations(localize("moderation.userOption")),
+			option.setName("user").setDescription("User to moderate"),
 		),
 
 	permission: "staff",

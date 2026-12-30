@@ -1,25 +1,19 @@
 import { SlashCommandBuilder } from "discord.js";
-import { localize, translate } from "@/i18n";
 import type { SlashCommand } from "@/types/commands";
 import { runModerationSlash } from "@/utils/moderation";
 
 export default {
 	data: new SlashCommandBuilder()
 		.setName("ban")
-		.setDescription(translate("en-US", "ban.description"))
-		.setDescriptionLocalizations(localize("ban.description"))
+		.setDescription("Ban a user from the server")
 		.addUserOption((option) =>
 			option
 				.setName("user")
-				.setDescription(translate("en-US", "moderation.userOption"))
-				.setDescriptionLocalizations(localize("moderation.userOption"))
+				.setDescription("User to moderate")
 				.setRequired(true),
 		)
 		.addStringOption((option) =>
-			option
-				.setName("reason")
-				.setDescription(translate("en-US", "moderation.reasonOption"))
-				.setDescriptionLocalizations(localize("moderation.reasonOption")),
+			option.setName("reason").setDescription("Reason (optional)"),
 		),
 
 	permission: "staff",

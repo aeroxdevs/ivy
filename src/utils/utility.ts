@@ -9,8 +9,6 @@ import {
 	MessageFlags,
 	type User,
 } from "discord.js";
-import { type Locale, type TranslationKey, translate } from "@/i18n";
-import { resolveLocale } from "@/services/locale";
 import {
 	ActionRow,
 	baseContainer,
@@ -50,10 +48,8 @@ function getDisplayName(entity: Nameable | null | undefined): string | null {
 	return name ? escapeMarkdown(name) : null;
 }
 
-function errorEmbed(locale: Locale, key: TranslationKey): EmbedBuilder {
-	return new EmbedBuilder()
-		.setColor("Red")
-		.setDescription(translate(locale, key));
+function errorEmbed(description: string): EmbedBuilder {
+	return new EmbedBuilder().setColor("Red").setDescription(description);
 }
 
 function asGuildMember(value: unknown): GuildMember | null {
@@ -164,12 +160,11 @@ export async function runUserImagePrefix(
 	message: Message,
 	args: string[],
 ): Promise<void> {
-	const locale = await resolveLocale(message.guildId);
 	let target = await resolvePrefixTarget(message, args[0]);
 
 	if (!target) {
 		await message.reply({
-			embeds: [errorEmbed(locale, "utility.userNotFound")],
+			embeds: [errorEmbed("User not found.")],
 		});
 		return;
 	}
@@ -191,8 +186,9 @@ export async function runUserImagePrefix(
 		await message.reply({
 			embeds: [
 				errorEmbed(
-					locale,
-					kind === "banner" ? "utility.noBanner" : "utility.unavailable",
+					kind === "banner"
+						? "This user has no banner."
+						: "Image not available.",
 				),
 			],
 		});
@@ -209,7 +205,6 @@ export async function runUserImageSlash(
 	kind: UserImageKind,
 	interaction: ChatInputCommandInteraction,
 ): Promise<void> {
-	const locale = await resolveLocale(interaction.guildId);
 	let target = resolveSlashTarget(interaction);
 
 	if (kind === "banner") {
@@ -229,8 +224,9 @@ export async function runUserImageSlash(
 		await interaction.reply({
 			embeds: [
 				errorEmbed(
-					locale,
-					kind === "banner" ? "utility.noBanner" : "utility.unavailable",
+					kind === "banner"
+						? "This user has no banner."
+						: "Image not available.",
 				),
 			],
 		});
@@ -247,10 +243,10 @@ export async function runGuildImagePrefix(
 	kind: GuildImageKind,
 	message: Message,
 ): Promise<void> {
-	const locale = await resolveLocale(message.guildId);
-
 	if (!message.guild) {
-		await message.reply({ embeds: [errorEmbed(locale, "error.guildOnly")] });
+		await message.reply({
+			embeds: [errorEmbed("This command can only be used in servers.")],
+		});
 		return;
 	}
 
@@ -261,9 +257,15 @@ export async function runGuildImagePrefix(
 	);
 
 	if (!container) {
-		const key =
-			kind === "guildbanner" ? "utility.noGuildBanner" : "utility.noGuildIcon";
-		await message.reply({ embeds: [errorEmbed(locale, key)] });
+		await message.reply({
+			embeds: [
+				errorEmbed(
+					kind === "guildbanner"
+						? "This server has no banner."
+						: "This server has no icon.",
+				),
+			],
+		});
 		return;
 	}
 
@@ -277,11 +279,9 @@ export async function runGuildImageSlash(
 	kind: GuildImageKind,
 	interaction: ChatInputCommandInteraction,
 ): Promise<void> {
-	const locale = await resolveLocale(interaction.guildId);
-
 	if (!interaction.guild) {
 		await interaction.reply({
-			embeds: [errorEmbed(locale, "error.guildOnly")],
+			embeds: [errorEmbed("This command can only be used in servers.")],
 		});
 		return;
 	}
@@ -293,9 +293,15 @@ export async function runGuildImageSlash(
 	);
 
 	if (!container) {
-		const key =
-			kind === "guildbanner" ? "utility.noGuildBanner" : "utility.noGuildIcon";
-		await interaction.reply({ embeds: [errorEmbed(locale, key)] });
+		await interaction.reply({
+			embeds: [
+				errorEmbed(
+					kind === "guildbanner"
+						? "This server has no banner."
+						: "This server has no icon.",
+				),
+			],
+		});
 		return;
 	}
 

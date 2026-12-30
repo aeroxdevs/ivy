@@ -1,5 +1,4 @@
 import { Colors, type ContainerBuilder } from "discord.js";
-import { type Locale, translate } from "@/i18n";
 import type { UserInfoTarget } from "@/services/userinfo";
 import {
 	baseContainer,
@@ -13,10 +12,11 @@ import {
 	Thumbnail,
 } from "@/utils/components";
 
-export function buildUserInfoContainer(
-	{ user, member, lastMessageUrl }: UserInfoTarget,
-	locale: Locale,
-): ContainerBuilder {
+export function buildUserInfoContainer({
+	user,
+	member,
+	lastMessageUrl,
+}: UserInfoTarget): ContainerBuilder {
 	const avatar = user.displayAvatarURL({ extension: "png", size: 4096 });
 	const banner = user.bannerURL({ extension: "png", size: 4096 });
 
@@ -32,9 +32,7 @@ export function buildUserInfoContainer(
 	];
 	if (lastMessageUrl) {
 		header.push(
-			TextDisplay(
-				`> ${translate(locale, "userinfo.lastSeen", { link: lastMessageUrl })}`,
-			),
+			TextDisplay(`> Last seen at [This Message](${lastMessageUrl})`),
 		);
 	}
 
@@ -42,29 +40,27 @@ export function buildUserInfoContainer(
 	const role =
 		highestRole && highestRole.id !== member?.guild.id
 			? `<@&${highestRole.id}>`
-			: translate(locale, "userinfo.none");
+			: "None";
 
 	const boosting = member?.premiumSince
-		? translate(locale, "userinfo.boostingSince", {
-				since: `<t:${Math.floor(member.premiumSince.getTime() / 1000)}:R>`,
-			})
-		: translate(locale, "userinfo.none");
+		? `Since <t:${Math.floor(member.premiumSince.getTime() / 1000)}:R>`
+		: "None";
 
 	const joined = member?.joinedTimestamp
 		? `<t:${Math.floor(member.joinedTimestamp / 1000)}:R>`
-		: translate(locale, "userinfo.none");
+		: "None";
 
 	const menuItems = [
-		MenuActionItem(translate(locale, "userinfo.avatar"), {
+		MenuActionItem("Avatar", {
 			style: MenuActionItemStyle.Link,
 			url: avatar,
 		}),
 		// shortcut: a user without a profile banner links to their avatar; upgrade when Discord gives a default banner URL
-		MenuActionItem(translate(locale, "userinfo.banner"), {
+		MenuActionItem("Banner", {
 			style: MenuActionItemStyle.Link,
 			url: banner ?? avatar,
 		}),
-		MenuActionItem(translate(locale, "userinfo.profile"), {
+		MenuActionItem("Profile Link", {
 			style: MenuActionItemStyle.Link,
 			url: profileUrl,
 		}),
@@ -76,14 +72,14 @@ export function buildUserInfoContainer(
 			Separator(),
 			Collapsible([
 				{
-					label: translate(locale, "userinfo.information"),
+					label: "Information",
 					expanded: false,
 					components: [
 						TextDisplay(
 							[
-								translate(locale, "userinfo.highestRoleLine", { role }),
-								translate(locale, "userinfo.boostingLine", { boosting }),
-								translate(locale, "userinfo.joinedLine", { joined }),
+								`**Highest Role:** ${role}`,
+								`**Boosting:** ${boosting}`,
+								`**Joined** ${joined}`,
 							]
 								.map((line) => `> -# ${line}`)
 								.join("\n"),
@@ -91,17 +87,15 @@ export function buildUserInfoContainer(
 					],
 				},
 				{
-					label: translate(locale, "userinfo.general"),
+					label: "General",
 					expanded: true,
 					components: [
 						baseSection(
 							[
 								TextDisplay(
 									[
-										translate(locale, "userinfo.createdLine", {
-											created: `<t:${created}:D> · <t:${created}:R>`,
-										}),
-										translate(locale, "userinfo.idLine", { id: user.id }),
+										`**Account Created** <t:${created}:D> · <t:${created}:R>`,
+										`**ID**: ${user.id}`,
 									]
 										.map((line) => `-# ${line}`)
 										.join("\n"),

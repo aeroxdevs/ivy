@@ -57,7 +57,7 @@ export function invalidateGuildCache(guildId?: string): void {
 }
 
 export async function updateGuildConfig(
-	update: Partial<Pick<GuildDocument, "staffRoleIds" | "locale" | "prefix">>,
+	update: Partial<Pick<GuildDocument, "staffRoleIds" | "prefix">>,
 	guildId?: string,
 ): Promise<GuildDocument> {
 	const target = resolveGuildId(guildId);
@@ -80,22 +80,6 @@ export async function addStaffRole(
 		{ guildId: target },
 		{ $addToSet: { staffRoleIds: roleId } },
 		{ returnDocument: "after", upsert: true },
-	).lean();
-
-	invalidateGuildCache(target);
-	if (!config) throw new Error(`Could not load guild config for ${target}`);
-	return config;
-}
-
-export async function setGuildLocale(
-	locale: string,
-	guildId?: string,
-): Promise<GuildDocument> {
-	const target = resolveGuildId(guildId);
-	const config = await Guild.findOneAndUpdate(
-		{ guildId: target },
-		{ $set: { locale } },
-		{ returnDocument: "after", upsert: true, setDefaultsOnInsert: true },
 	).lean();
 
 	invalidateGuildCache(target);

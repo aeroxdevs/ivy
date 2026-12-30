@@ -4,8 +4,6 @@ import {
 	PermissionFlagsBits,
 	SlashCommandBuilder,
 } from "discord.js";
-import { localize, translate } from "@/i18n";
-import { resolveLocale } from "@/services/locale";
 import { changePrefix, resolvePrefix } from "@/services/prefix";
 import type { SlashCommand } from "@/types/commands";
 import {
@@ -17,31 +15,26 @@ import { PREFIX_PATTERN } from "@/utils/prefixValidation";
 export default {
 	data: new SlashCommandBuilder()
 		.setName("prefix")
-		.setDescription(translate("en-US", "prefix.description"))
-		.setDescriptionLocalizations(localize("prefix.description"))
+		.setDescription("View or change the server prefix")
 		.addSubcommand((sub) =>
 			sub
 				.setName("set")
-				.setDescription(translate("en-US", "prefix.set.description"))
-				.setDescriptionLocalizations(localize("prefix.set.description"))
+				.setDescription("Change the server prefix")
 				.addStringOption((opt) =>
 					opt
 						.setName("prefix")
-						.setDescription(translate("en-US", "prefix.set.option"))
-						.setDescriptionLocalizations(localize("prefix.set.option"))
+						.setDescription("New prefix for this server")
 						.setRequired(true),
 				),
 		),
 
 	async execute(interaction) {
-		const locale = await resolveLocale(interaction.guildId);
-
 		if (!interaction.guildId) {
 			await interaction.reply({
 				embeds: [
 					new EmbedBuilder()
 						.setColor("Red")
-						.setDescription(translate(locale, "error.guildOnly")),
+						.setDescription("This command can only be used in servers."),
 				],
 			});
 			return;
@@ -55,7 +48,9 @@ export default {
 					embeds: [
 						new EmbedBuilder()
 							.setColor("Red")
-							.setDescription(translate(locale, "prefix.permission")),
+							.setDescription(
+								"You need the Manage Server permission to change the prefix.",
+							),
 					],
 				});
 				return;
@@ -68,7 +63,7 @@ export default {
 					embeds: [
 						new EmbedBuilder()
 							.setColor("Red")
-							.setDescription(translate(locale, "prefix.invalid")),
+							.setDescription("Prefix must be 1-10 characters with no spaces."),
 					],
 				});
 				return;
@@ -76,9 +71,7 @@ export default {
 
 			await changePrefix(value, interaction.guildId);
 			await interaction.reply({
-				components: [
-					buildPrefixChangedContainer(interaction.user.id, value, locale),
-				],
+				components: [buildPrefixChangedContainer(interaction.user.id, value)],
 				flags: MessageFlags.IsComponentsV2,
 			});
 			return;
@@ -86,9 +79,7 @@ export default {
 
 		const current = await resolvePrefix(interaction.guildId);
 		await interaction.reply({
-			components: [
-				buildPrefixInfoContainer(interaction.user.id, current, locale),
-			],
+			components: [buildPrefixInfoContainer(interaction.user.id, current)],
 			flags: MessageFlags.IsComponentsV2,
 		});
 	},

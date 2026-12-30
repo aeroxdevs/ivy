@@ -1,6 +1,4 @@
 import { EmbedBuilder, MessageFlags, SlashCommandBuilder } from "discord.js";
-import { localize, translate } from "@/i18n";
-import { resolveLocale } from "@/services/locale";
 import { getLastMessageUrl, resolveUser } from "@/services/userinfo";
 import type { SlashCommand } from "@/types/commands";
 import { buildUserInfoContainer } from "@/utils/userinfo";
@@ -8,30 +6,21 @@ import { buildUserInfoContainer } from "@/utils/userinfo";
 export default {
 	data: new SlashCommandBuilder()
 		.setName("userinfo")
-		.setDescription(translate("en-US", "userinfo.description"))
-		.setDescriptionLocalizations(localize("userinfo.description"))
+		.setDescription("View information about this user")
 		.addUserOption((option) =>
-			option
-				.setName("user")
-				.setDescription(translate("en-US", "userinfo.optionUser"))
-				.setDescriptionLocalizations(localize("userinfo.optionUser")),
+			option.setName("user").setDescription("User to view"),
 		)
 		.addStringOption((option) =>
-			option
-				.setName("query")
-				.setDescription(translate("en-US", "userinfo.optionQuery"))
-				.setDescriptionLocalizations(localize("userinfo.optionQuery")),
+			option.setName("query").setDescription("User ID or username"),
 		),
 
 	async execute(interaction, client) {
-		const locale = await resolveLocale(interaction.guildId);
-
 		if (!interaction.guild) {
 			await interaction.reply({
 				embeds: [
 					new EmbedBuilder()
 						.setColor("Red")
-						.setDescription(translate(locale, "error.guildOnly")),
+						.setDescription("This command can only be used in servers."),
 				],
 			});
 			return;
@@ -46,9 +35,7 @@ export default {
 		if (!resolved) {
 			await interaction.reply({
 				embeds: [
-					new EmbedBuilder()
-						.setColor("Red")
-						.setDescription(translate(locale, "userinfo.notFound")),
+					new EmbedBuilder().setColor("Red").setDescription("User not found"),
 				],
 			});
 			return;
@@ -59,9 +46,7 @@ export default {
 			: null;
 
 		await interaction.reply({
-			components: [
-				buildUserInfoContainer({ ...resolved, lastMessageUrl }, locale),
-			],
+			components: [buildUserInfoContainer({ ...resolved, lastMessageUrl })],
 			flags: MessageFlags.IsComponentsV2,
 		});
 	},

@@ -1,5 +1,4 @@
 import { MessageFlags } from "discord.js";
-import { resolveLocale } from "@/services/locale";
 import type { StringSelectMenuHandler } from "@/types/interactions";
 import {
 	buildHelpCategoryContainer,
@@ -15,14 +14,13 @@ export default {
 
 		await interaction.deferUpdate();
 
-		const locale = await resolveLocale(interaction.guildId);
 		const value = interaction.values[0];
 		const isCategory = value in HELP_CATEGORIES;
 		const files = isCategory ? [] : helpBannerFiles();
 
 		const container = isCategory
-			? buildHelpCategoryContainer(value as HelpCategory, locale)
-			: buildHelpHomeContainer(locale, files.length > 0);
+			? buildHelpCategoryContainer(value as HelpCategory)
+			: buildHelpHomeContainer(files.length > 0);
 
 		await interaction.editReply({
 			components: [container],

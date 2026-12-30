@@ -1,7 +1,5 @@
 import { type Client, EmbedBuilder } from "discord.js";
 import { resolveHandler } from "@/handlers/interactions";
-import { translate } from "@/i18n";
-import { resolveLocale } from "@/services/locale";
 import { checkCooldown } from "@/services/permissions";
 import type { Event } from "@/types/events";
 import { type InteractionParams, parseCustomId } from "@/types/interactions";
@@ -50,12 +48,9 @@ export default {
 			});
 
 			if (remaining) {
-				const locale = await resolveLocale(component.guildId);
 				const embed = new EmbedBuilder()
 					.setColor("Yellow")
-					.setDescription(
-						translate(locale, "cooldown.interaction", { seconds: remaining }),
-					);
+					.setDescription(`Wait **${remaining}s** before using this again`);
 				await component.reply({ embeds: [embed], ephemeral: true });
 				return;
 			}
@@ -80,10 +75,9 @@ export default {
 						: "unknown",
 			});
 
-			const locale = await resolveLocale(component.guildId);
 			const embed = new EmbedBuilder()
 				.setColor("Red")
-				.setDescription(translate(locale, "error.interaction"));
+				.setDescription("An error occurred while processing the interaction");
 
 			const reply = { embeds: [embed] };
 

@@ -1,5 +1,4 @@
 import { Colors, type ContainerBuilder } from "discord.js";
-import { type Locale, translate } from "@/i18n";
 import {
 	baseContainer,
 	baseSection,
@@ -9,19 +8,16 @@ import {
 
 export const PING_REFRESH_ID = "ping:refresh";
 
-export function buildPingContainer(
-	websocketLatency: number,
-	locale: Locale,
-): ContainerBuilder {
+export function buildPingContainer(websocketLatency: number): ContainerBuilder {
 	return baseContainer(
 		[
 			baseSection(
 				[
 					TextDisplay(
-						translate(locale, "ping.websocket", { latency: websocketLatency }),
+						`My **websocket** latency is **${websocketLatency}** ms.`,
 					),
 				],
-				secondaryButton(translate(locale, "ping.refresh"), PING_REFRESH_ID),
+				secondaryButton("Refresh", PING_REFRESH_ID),
 			),
 		],
 		Colors.White,

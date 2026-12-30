@@ -13,8 +13,6 @@ import {
 	type Role,
 	type User,
 } from "discord.js";
-import { type Locale, type TranslationKey, translate } from "@/i18n";
-import { resolveLocale } from "@/services/locale";
 import { baseContainer, TextDisplay } from "@/utils/components";
 import { UTILITY_COLOR } from "@/utils/utility";
 
@@ -26,16 +24,46 @@ interface ModerationTarget {
 	member: GuildMember | null;
 }
 
-type ModerationResult =
-	{ ok: true; user: User } | { ok: false; key: TranslationKey };
+const ERROR_MESSAGES = {
+	guildOnly: "This command can only be used in servers.",
+	userNotFound: "User not found.",
+	memberNotFound: "Member not found in this server.",
+	permission: "You do not have permission to moderate members.",
+	botPermission: "I do not have permission to moderate members.",
+	hierarchy: "I cannot moderate this member because of role hierarchy.",
+	self: "You cannot moderate yourself.",
+	owner: "I cannot moderate the server owner.",
+	invalidTime: "Use a time like `10m`, `1h`, or `1d`. Maximum is 28 days.",
+	notBanned: "This user is not banned.",
+	failed: "Could not moderate this user.",
+	invalidAmount: "Enter a number between `1` and `100`.",
+	noMessages:
+		"No deletable messages found (messages older than 14 days cannot be bulk deleted).",
+	invalidSlowmode:
+		"Use `0`, `off`, or a time like `10s`, `5m`, or `1h`. Maximum is 6 hours.",
+	channelUnsupported: "This command cannot be used in this channel type.",
+	nickTooLong: "Nickname must be 32 characters or fewer.",
+	roleNotFound: "Role not found.",
+	roleEveryone: "You cannot modify the `@everyone` role.",
+	roleManaged: "I cannot assign or remove a managed integration role.",
+	roleHierarchy: "I cannot manage this role because of role hierarchy.",
+} as const;
 
-const SUCCESS_KEYS: Record<ModerationAction, TranslationKey> = {
-	ban: "moderation.banned",
-	unban: "moderation.unbanned",
-	kick: "moderation.kicked",
-	softban: "moderation.softbanned",
-	mute: "moderation.muted",
-	unmute: "moderation.unmuted",
+type ErrorKey = keyof typeof ERROR_MESSAGES;
+
+type ModerationResult = { ok: true; user: User } | { ok: false; key: ErrorKey };
+
+const SUCCESS_MESSAGES: Record<
+	ModerationAction,
+	(user: string, id: string, time: string) => string
+> = {
+	ban: (user, id) => `-# **${user}** (\`${id}\`) has been banned.`,
+	unban: (user, id) => `-# **${user}** (\`${id}\`) has been unbanned.`,
+	kick: (user, id) => `-# **${user}** (\`${id}\`) has been kicked.`,
+	softban: (user, id) => `-# **${user}** (\`${id}\`) has been softbanned.`,
+	mute: (user, id, time) =>
+		`-# **${user}** (\`${id}\`) has been muted for **${time}**.`,
+	unmute: (user, id) => `-# **${user}** (\`${id}\`) has been unmuted.`,
 };
 
 const PERMISSION_FLAGS: Record<ModerationAction, bigint> = {
@@ -69,20 +97,20 @@ function checkMemberHierarchy(
 	actor: GuildMember,
 	me: GuildMember,
 	member: GuildMember,
-): TranslationKey | null {
-	if (member.id === guild.ownerId) return "moderation.owner";
-	if (member.id === actor.id) return "moderation.self";
+): ErrorKey | null {
+	if (member.id === guild.ownerId) return "owner";
+	if (member.id === actor.id) return "self";
 	if (
 		member.id === me.id ||
 		member.roles.highest.position >= me.roles.highest.position
 	) {
-		return "moderation.hierarchy";
+		return "hierarchy";
 	}
 	if (
 		actor.id !== guild.ownerId &&
 		member.roles.highest.position >= actor.roles.highest.position
 	) {
-		return "moderation.hierarchy";
+		return "hierarchy";
 	}
 	return null;
 }
@@ -92,17 +120,17 @@ function checkRoleHierarchy(
 	actor: GuildMember,
 	me: GuildMember,
 	role: Role,
-): TranslationKey | null {
-	if (role.id === guild.id) return "moderation.roleEveryone";
-	if (role.managed) return "moderation.roleManaged";
+): ErrorKey | null {
+	if (role.id === guild.id) return "roleEveryone";
+	if (role.managed) return "roleManaged";
 	if (role.position >= me.roles.highest.position) {
-		return "moderation.roleHierarchy";
+		return "roleHierarchy";
 	}
 	if (
 		actor.id !== guild.ownerId &&
 		role.position >= actor.roles.highest.position
 	) {
-		return "moderation.roleHierarchy";
+		return "roleHierarchy";
 	}
 	return null;
 }
@@ -114,9 +142,9 @@ async function checkActorAndBotInChannel(
 	flag: bigint,
 ): Promise<
 	| { ok: true; actor: GuildMember; me: GuildMember }
-	| { ok: false; key: TranslationKey }
+	| { ok: false; key: ErrorKey }
 > {
-	if (!actor) return { ok: false, key: "moderation.permission" };
+	if (!actor) return { ok: false, key: "permission" };
 
 	const permissionsFor =
 		channel &&
@@ -132,18 +160,18 @@ async function checkActorAndBotInChannel(
 		? permissionsFor.call(channel, actor)
 		: actor.permissions;
 	if (!actorPerms?.has(flag)) {
-		return { ok: false, key: "moderation.permission" };
+		return { ok: false, key: "permission" };
 	}
 
 	const me =
 		guild.members.me ?? (await guild.members.fetchMe().catch(() => null));
-	if (!me) return { ok: false, key: "moderation.botPermission" };
+	if (!me) return { ok: false, key: "botPermission" };
 
 	const botPerms = permissionsFor
 		? permissionsFor.call(channel, me)
 		: me.permissions;
 	if (!botPerms?.has(flag)) {
-		return { ok: false, key: "moderation.botPermission" };
+		return { ok: false, key: "botPermission" };
 	}
 
 	return { ok: true, actor, me };
@@ -162,15 +190,15 @@ async function checkActorAndBot(
 	flag: bigint,
 ): Promise<
 	| { ok: true; actor: GuildMember; me: GuildMember }
-	| { ok: false; key: TranslationKey }
+	| { ok: false; key: ErrorKey }
 > {
 	if (!actor?.permissions.has(flag)) {
-		return { ok: false, key: "moderation.permission" };
+		return { ok: false, key: "permission" };
 	}
 	const me =
 		guild.members.me ?? (await guild.members.fetchMe().catch(() => null));
 	if (!me?.permissions.has(flag)) {
-		return { ok: false, key: "moderation.botPermission" };
+		return { ok: false, key: "botPermission" };
 	}
 	return { ok: true, actor, me };
 }
@@ -186,10 +214,8 @@ export function parseSlowmode(input: string): number | null {
 	return seconds >= 0 && seconds <= MAX_SLOWMODE_SECONDS ? seconds : null;
 }
 
-function errorEmbed(locale: Locale, key: TranslationKey): EmbedBuilder {
-	return new EmbedBuilder()
-		.setColor("Red")
-		.setDescription(translate(locale, key));
+function errorEmbed(key: ErrorKey): EmbedBuilder {
+	return new EmbedBuilder().setColor("Red").setDescription(ERROR_MESSAGES[key]);
 }
 
 export function parseTimeout(input: string): number | null {
@@ -223,21 +249,18 @@ interface ModerationMessageOptions {
 function buildModerationContainer(
 	action: ModerationAction,
 	user: User,
-	locale: Locale,
 	options: ModerationMessageOptions = {},
 ): ContainerBuilder {
 	const lines = [
-		translate(locale, SUCCESS_KEYS[action], {
-			user: escapeMarkdown(user.username),
-			id: user.id,
-			time: options.time ?? "",
-		}),
+		SUCCESS_MESSAGES[action](
+			escapeMarkdown(user.username),
+			user.id,
+			options.time ?? "",
+		),
 	];
 
 	if (options.reason) {
-		lines.push(
-			translate(locale, "moderation.reasonLine", { reason: options.reason }),
-		);
+		lines.push(`-# **Reason:** ${options.reason}`);
 	}
 
 	return baseContainer([TextDisplay(lines.join("\n"))], UTILITY_COLOR);
@@ -276,7 +299,7 @@ async function performModeration(
 	timeoutInput?: string,
 	reason?: string,
 ): Promise<ModerationResult> {
-	if (!actor) return { ok: false, key: "moderation.permission" };
+	if (!actor) return { ok: false, key: "permission" };
 
 	const cleanReason = reason?.trim() || undefined;
 
@@ -289,32 +312,30 @@ async function performModeration(
 
 	if (action === "unban") {
 		const banned = await guild.bans.fetch(user.id).catch(() => null);
-		if (!banned) return { ok: false, key: "moderation.notBanned" };
+		if (!banned) return { ok: false, key: "notBanned" };
 
 		const removed = await guild.bans
 			.remove(user.id)
 			.then(() => true)
 			.catch(() => false);
-		return removed
-			? { ok: true, user }
-			: { ok: false, key: "moderation.failed" };
+		return removed ? { ok: true, user } : { ok: false, key: "failed" };
 	}
 
-	if (!member) return { ok: false, key: "moderation.memberNotFound" };
+	if (!member) return { ok: false, key: "memberNotFound" };
 
 	const hierarchyError = checkMemberHierarchy(guild, perms.actor, me, member);
 	if (hierarchyError) return { ok: false, key: hierarchyError };
 
 	if (action === "mute") {
 		const duration = timeoutInput ? parseTimeout(timeoutInput) : null;
-		if (!duration) return { ok: false, key: "moderation.invalidTime" };
+		if (!duration) return { ok: false, key: "invalidTime" };
 
 		const auditReason = `Muted by ${actor.user.username} (${actor.id}) for ${timeoutInput?.trim() ?? ""} | Reason: ${cleanReason ?? "None"}`;
 		const muted = await member
 			.timeout(duration, auditReason)
 			.then(() => true)
 			.catch(() => false);
-		return muted ? { ok: true, user } : { ok: false, key: "moderation.failed" };
+		return muted ? { ok: true, user } : { ok: false, key: "failed" };
 	}
 
 	if (action === "unmute") {
@@ -322,9 +343,7 @@ async function performModeration(
 			.timeout(null)
 			.then(() => true)
 			.catch(() => false);
-		return unmuted
-			? { ok: true, user }
-			: { ok: false, key: "moderation.failed" };
+		return unmuted ? { ok: true, user } : { ok: false, key: "failed" };
 	}
 
 	if (action === "kick") {
@@ -332,9 +351,7 @@ async function performModeration(
 			.kick()
 			.then(() => true)
 			.catch(() => false);
-		return kicked
-			? { ok: true, user }
-			: { ok: false, key: "moderation.failed" };
+		return kicked ? { ok: true, user } : { ok: false, key: "failed" };
 	}
 
 	if (action === "softban") {
@@ -343,15 +360,13 @@ async function performModeration(
 			.ban(user.id, { deleteMessageSeconds: 604800 })
 			.then(() => true)
 			.catch(() => false);
-		if (!softbanned) return { ok: false, key: "moderation.failed" };
+		if (!softbanned) return { ok: false, key: "failed" };
 
 		const removed = await guild.bans
 			.remove(user.id)
 			.then(() => true)
 			.catch(() => false);
-		return removed
-			? { ok: true, user }
-			: { ok: false, key: "moderation.failed" };
+		return removed ? { ok: true, user } : { ok: false, key: "failed" };
 	}
 
 	const auditReason = `Banned by ${actor.user.username} (${actor.id}) | Reason: ${cleanReason ?? "None"}`;
@@ -359,7 +374,7 @@ async function performModeration(
 		.ban(user.id, { reason: auditReason })
 		.then(() => true)
 		.catch(() => false);
-	return banned ? { ok: true, user } : { ok: false, key: "moderation.failed" };
+	return banned ? { ok: true, user } : { ok: false, key: "failed" };
 }
 
 export async function runModerationPrefix(
@@ -369,7 +384,6 @@ export async function runModerationPrefix(
 ): Promise<void> {
 	if (!message.guild) return;
 
-	const locale = await resolveLocale(message.guildId);
 	const target = await resolveTarget(
 		message.client,
 		message.guild,
@@ -378,7 +392,7 @@ export async function runModerationPrefix(
 
 	if (!target) {
 		await message.reply({
-			embeds: [errorEmbed(locale, "moderation.userNotFound")],
+			embeds: [errorEmbed("userNotFound")],
 		});
 		return;
 	}
@@ -401,13 +415,13 @@ export async function runModerationPrefix(
 	);
 
 	if (!result.ok) {
-		await message.reply({ embeds: [errorEmbed(locale, result.key)] });
+		await message.reply({ embeds: [errorEmbed(result.key)] });
 		return;
 	}
 
 	await message.reply({
 		components: [
-			buildModerationContainer(action, result.user, locale, {
+			buildModerationContainer(action, result.user, {
 				time: timeoutInput,
 				reason,
 			}),
@@ -420,11 +434,9 @@ export async function runModerationSlash(
 	action: ModerationAction,
 	interaction: ChatInputCommandInteraction,
 ): Promise<void> {
-	const locale = await resolveLocale(interaction.guildId);
-
 	if (!interaction.guild) {
 		await interaction.reply({
-			embeds: [errorEmbed(locale, "error.guildOnly")],
+			embeds: [errorEmbed("guildOnly")],
 		});
 		return;
 	}
@@ -441,7 +453,7 @@ export async function runModerationSlash(
 
 	if (!target) {
 		await interaction.reply({
-			embeds: [errorEmbed(locale, "moderation.userNotFound")],
+			embeds: [errorEmbed("userNotFound")],
 		});
 		return;
 	}
@@ -466,13 +478,13 @@ export async function runModerationSlash(
 	);
 
 	if (!result.ok) {
-		await interaction.reply({ embeds: [errorEmbed(locale, result.key)] });
+		await interaction.reply({ embeds: [errorEmbed(result.key)] });
 		return;
 	}
 
 	await interaction.reply({
 		components: [
-			buildModerationContainer(action, result.user, locale, {
+			buildModerationContainer(action, result.user, {
 				time: timeoutInput,
 				reason,
 			}),
@@ -486,17 +498,29 @@ const CHANNEL_TOGGLE_CONFIG: Record<
 	{
 		overwrite: "SendMessages" | "ViewChannel";
 		value: false | null;
-		key: TranslationKey;
+		text: string;
 	}
 > = {
-	lock: { overwrite: "SendMessages", value: false, key: "moderation.locked" },
+	lock: {
+		overwrite: "SendMessages",
+		value: false,
+		text: "-# Channel locked for `@everyone`.",
+	},
 	unlock: {
 		overwrite: "SendMessages",
 		value: null,
-		key: "moderation.unlocked",
+		text: "-# Channel unlocked for `@everyone`.",
 	},
-	hide: { overwrite: "ViewChannel", value: false, key: "moderation.hidden" },
-	unhide: { overwrite: "ViewChannel", value: null, key: "moderation.unhidden" },
+	hide: {
+		overwrite: "ViewChannel",
+		value: false,
+		text: "-# Channel hidden from `@everyone`.",
+	},
+	unhide: {
+		overwrite: "ViewChannel",
+		value: null,
+		text: "-# Channel unhidden for `@everyone`.",
+	},
 };
 
 async function performPurge(
@@ -506,7 +530,7 @@ async function performPurge(
 	amount: number,
 	targetUserId?: string,
 	beforeMessageId?: string,
-): Promise<{ ok: true; count: number } | { ok: false; key: TranslationKey }> {
+): Promise<{ ok: true; count: number } | { ok: false; key: ErrorKey }> {
 	const perms = await checkActorAndBotInChannel(
 		guild,
 		actor,
@@ -516,7 +540,7 @@ async function performPurge(
 	if (!perms.ok) return perms;
 
 	if (!Number.isInteger(amount) || amount < 1 || amount > 100) {
-		return { ok: false, key: "moderation.invalidAmount" };
+		return { ok: false, key: "invalidAmount" };
 	}
 
 	const fetched = await channel.messages
@@ -525,18 +549,18 @@ async function performPurge(
 			...(beforeMessageId ? { before: beforeMessageId } : {}),
 		})
 		.catch(() => null);
-	if (!fetched) return { ok: false, key: "moderation.failed" };
+	if (!fetched) return { ok: false, key: "failed" };
 
 	const candidates = targetUserId
 		? fetched.filter((msg) => msg.author.id === targetUserId).first(amount)
 		: [...fetched.values()];
 	if (candidates.length === 0) {
-		return { ok: false, key: "moderation.noMessages" };
+		return { ok: false, key: "noMessages" };
 	}
 
 	const deleted = await channel.bulkDelete(candidates, true).catch(() => null);
-	if (!deleted) return { ok: false, key: "moderation.failed" };
-	if (deleted.size === 0) return { ok: false, key: "moderation.noMessages" };
+	if (!deleted) return { ok: false, key: "failed" };
+	if (deleted.size === 0) return { ok: false, key: "noMessages" };
 
 	return { ok: true, count: deleted.size };
 }
@@ -546,7 +570,6 @@ export async function runPurgePrefix(
 	args: string[],
 ): Promise<void> {
 	if (!message.guild || !message.channel.isTextBased()) return;
-	const locale = await resolveLocale(message.guildId);
 	const amount = Number(args[0]);
 	const rawFilter = args[1]?.trim();
 	const targetUserId = rawFilter
@@ -554,7 +577,7 @@ export async function runPurgePrefix(
 		: undefined;
 	if (rawFilter && !targetUserId) {
 		await message.reply({
-			embeds: [errorEmbed(locale, "moderation.userNotFound")],
+			embeds: [errorEmbed("userNotFound")],
 		});
 		return;
 	}
@@ -568,16 +591,12 @@ export async function runPurgePrefix(
 		message.id,
 	);
 	if (!result.ok) {
-		await message.reply({ embeds: [errorEmbed(locale, result.key)] });
+		await message.reply({ embeds: [errorEmbed(result.key)] });
 		return;
 	}
 
 	await message.reply({
-		components: [
-			okContainer(
-				translate(locale, "moderation.purged", { count: result.count }),
-			),
-		],
+		components: [okContainer(`-# Deleted **${result.count}** message(s).`)],
 		flags: MessageFlags.IsComponentsV2,
 	});
 }
@@ -585,10 +604,9 @@ export async function runPurgePrefix(
 export async function runPurgeSlash(
 	interaction: ChatInputCommandInteraction,
 ): Promise<void> {
-	const locale = await resolveLocale(interaction.guildId);
 	if (!interaction.guild || !interaction.channel?.isTextBased()) {
 		await interaction.editReply({
-			embeds: [errorEmbed(locale, "error.guildOnly")],
+			embeds: [errorEmbed("guildOnly")],
 		});
 		return;
 	}
@@ -606,17 +624,13 @@ export async function runPurgeSlash(
 	);
 	if (!result.ok) {
 		await interaction.editReply({
-			embeds: [errorEmbed(locale, result.key)],
+			embeds: [errorEmbed(result.key)],
 		});
 		return;
 	}
 
 	await interaction.editReply({
-		components: [
-			okContainer(
-				translate(locale, "moderation.purged", { count: result.count }),
-			),
-		],
+		components: [okContainer(`-# Deleted **${result.count}** message(s).`)],
 		flags: MessageFlags.IsComponentsV2,
 	});
 }
@@ -626,7 +640,7 @@ async function performSlowmode(
 	actor: GuildMember | null,
 	channel: unknown,
 	input: string,
-): Promise<{ ok: true; seconds: number } | { ok: false; key: TranslationKey }> {
+): Promise<{ ok: true; seconds: number } | { ok: false; key: ErrorKey }> {
 	const perms = await checkActorAndBotInChannel(
 		guild,
 		actor,
@@ -641,12 +655,12 @@ async function performSlowmode(
 		!("setRateLimitPerUser" in channel) ||
 		typeof channel.setRateLimitPerUser !== "function"
 	) {
-		return { ok: false, key: "moderation.channelUnsupported" };
+		return { ok: false, key: "channelUnsupported" };
 	}
 
 	const seconds = parseSlowmode(input);
 	if (seconds === null) {
-		return { ok: false, key: "moderation.invalidSlowmode" };
+		return { ok: false, key: "invalidSlowmode" };
 	}
 
 	const updated = await (
@@ -660,9 +674,7 @@ async function performSlowmode(
 		)
 		.then(() => true)
 		.catch(() => false);
-	return updated
-		? { ok: true, seconds }
-		: { ok: false, key: "moderation.failed" };
+	return updated ? { ok: true, seconds } : { ok: false, key: "failed" };
 }
 
 export async function runSlowmodePrefix(
@@ -670,7 +682,6 @@ export async function runSlowmodePrefix(
 	args: string[],
 ): Promise<void> {
 	if (!message.guild) return;
-	const locale = await resolveLocale(message.guildId);
 	const raw = args[0] ?? "";
 
 	const result = await performSlowmode(
@@ -680,14 +691,14 @@ export async function runSlowmodePrefix(
 		raw,
 	);
 	if (!result.ok) {
-		await message.reply({ embeds: [errorEmbed(locale, result.key)] });
+		await message.reply({ embeds: [errorEmbed(result.key)] });
 		return;
 	}
 
 	const text =
 		result.seconds === 0
-			? translate(locale, "moderation.slowmodeOff")
-			: translate(locale, "moderation.slowmodeSet", { time: raw.trim() });
+			? "-# Slowmode disabled."
+			: `-# Slowmode set to **${raw.trim()}**.`;
 	await message.reply({
 		components: [okContainer(text)],
 		flags: MessageFlags.IsComponentsV2,
@@ -697,10 +708,9 @@ export async function runSlowmodePrefix(
 export async function runSlowmodeSlash(
 	interaction: ChatInputCommandInteraction,
 ): Promise<void> {
-	const locale = await resolveLocale(interaction.guildId);
 	if (!interaction.guild) {
 		await interaction.editReply({
-			embeds: [errorEmbed(locale, "error.guildOnly")],
+			embeds: [errorEmbed("guildOnly")],
 		});
 		return;
 	}
@@ -714,14 +724,14 @@ export async function runSlowmodeSlash(
 		raw,
 	);
 	if (!result.ok) {
-		await interaction.editReply({ embeds: [errorEmbed(locale, result.key)] });
+		await interaction.editReply({ embeds: [errorEmbed(result.key)] });
 		return;
 	}
 
 	const text =
 		result.seconds === 0
-			? translate(locale, "moderation.slowmodeOff")
-			: translate(locale, "moderation.slowmodeSet", { time: raw });
+			? "-# Slowmode disabled."
+			: `-# Slowmode set to **${raw}**.`;
 	await interaction.editReply({
 		components: [okContainer(text)],
 		flags: MessageFlags.IsComponentsV2,
@@ -733,7 +743,7 @@ async function performChannelToggle(
 	actor: GuildMember | null,
 	channel: unknown,
 	action: ChannelToggleAction,
-): Promise<{ ok: true } | { ok: false; key: TranslationKey }> {
+): Promise<{ ok: true } | { ok: false; key: ErrorKey }> {
 	const perms = await checkActorAndBotInChannel(
 		guild,
 		actor,
@@ -750,7 +760,7 @@ async function performChannelToggle(
 		typeof (channel.permissionOverwrites as { edit?: unknown }).edit !==
 			"function"
 	) {
-		return { ok: false, key: "moderation.channelUnsupported" };
+		return { ok: false, key: "channelUnsupported" };
 	}
 
 	const cfg = CHANNEL_TOGGLE_CONFIG[action];
@@ -789,14 +799,14 @@ async function performChannelToggle(
 			.edit(perms.me.id, { [cfg.overwrite]: true }, { reason })
 			.then(() => true)
 			.catch(() => false);
-		if (!botUpdated) return { ok: false, key: "moderation.failed" };
+		if (!botUpdated) return { ok: false, key: "failed" };
 	}
 
 	const updated = await overwrites
 		.edit(guild.roles.everyone.id, { [cfg.overwrite]: nextValue }, { reason })
 		.then(() => true)
 		.catch(() => false);
-	if (!updated) return { ok: false, key: "moderation.failed" };
+	if (!updated) return { ok: false, key: "failed" };
 
 	if (isRestricting && hadExplicitAllow && channelId) {
 		priorEveryoneAllows.set(cacheKey, true);
@@ -811,7 +821,6 @@ export async function runChannelTogglePrefix(
 	message: Message,
 ): Promise<void> {
 	if (!message.guild) return;
-	const locale = await resolveLocale(message.guildId);
 	const result = await performChannelToggle(
 		message.guild,
 		message.member,
@@ -819,14 +828,12 @@ export async function runChannelTogglePrefix(
 		action,
 	);
 	if (!result.ok) {
-		await message.reply({ embeds: [errorEmbed(locale, result.key)] });
+		await message.reply({ embeds: [errorEmbed(result.key)] });
 		return;
 	}
 
 	await message.reply({
-		components: [
-			okContainer(translate(locale, CHANNEL_TOGGLE_CONFIG[action].key)),
-		],
+		components: [okContainer(CHANNEL_TOGGLE_CONFIG[action].text)],
 		flags: MessageFlags.IsComponentsV2,
 	});
 }
@@ -835,10 +842,9 @@ export async function runChannelToggleSlash(
 	action: ChannelToggleAction,
 	interaction: ChatInputCommandInteraction,
 ): Promise<void> {
-	const locale = await resolveLocale(interaction.guildId);
 	if (!interaction.guild) {
 		await interaction.editReply({
-			embeds: [errorEmbed(locale, "error.guildOnly")],
+			embeds: [errorEmbed("guildOnly")],
 		});
 		return;
 	}
@@ -851,14 +857,12 @@ export async function runChannelToggleSlash(
 		action,
 	);
 	if (!result.ok) {
-		await interaction.editReply({ embeds: [errorEmbed(locale, result.key)] });
+		await interaction.editReply({ embeds: [errorEmbed(result.key)] });
 		return;
 	}
 
 	await interaction.editReply({
-		components: [
-			okContainer(translate(locale, CHANNEL_TOGGLE_CONFIG[action].key)),
-		],
+		components: [okContainer(CHANNEL_TOGGLE_CONFIG[action].text)],
 		flags: MessageFlags.IsComponentsV2,
 	});
 }
@@ -869,8 +873,7 @@ async function performNick(
 	target: ModerationTarget,
 	rawNick: string,
 ): Promise<
-	| { ok: true; user: User; nick: string | null }
-	| { ok: false; key: TranslationKey }
+	{ ok: true; user: User; nick: string | null } | { ok: false; key: ErrorKey }
 > {
 	const perms = await checkActorAndBot(
 		guild,
@@ -879,7 +882,7 @@ async function performNick(
 	);
 	if (!perms.ok) return perms;
 
-	if (!target.member) return { ok: false, key: "moderation.memberNotFound" };
+	if (!target.member) return { ok: false, key: "memberNotFound" };
 
 	const hierarchyError = checkMemberHierarchy(
 		guild,
@@ -897,7 +900,7 @@ async function performNick(
 			? null
 			: cleaned;
 	if (nick && nick.length > 32) {
-		return { ok: false, key: "moderation.nickTooLong" };
+		return { ok: false, key: "nickTooLong" };
 	}
 
 	const updated = await target.member
@@ -909,7 +912,7 @@ async function performNick(
 		.catch(() => false);
 	return updated
 		? { ok: true, user: target.user, nick }
-		: { ok: false, key: "moderation.failed" };
+		: { ok: false, key: "failed" };
 }
 
 export async function runNickPrefix(
@@ -917,7 +920,6 @@ export async function runNickPrefix(
 	args: string[],
 ): Promise<void> {
 	if (!message.guild) return;
-	const locale = await resolveLocale(message.guildId);
 	const target = await resolveTarget(
 		message.client,
 		message.guild,
@@ -925,7 +927,7 @@ export async function runNickPrefix(
 	);
 	if (!target) {
 		await message.reply({
-			embeds: [errorEmbed(locale, "moderation.userNotFound")],
+			embeds: [errorEmbed("userNotFound")],
 		});
 		return;
 	}
@@ -937,18 +939,14 @@ export async function runNickPrefix(
 		args.slice(1).join(" "),
 	);
 	if (!result.ok) {
-		await message.reply({ embeds: [errorEmbed(locale, result.key)] });
+		await message.reply({ embeds: [errorEmbed(result.key)] });
 		return;
 	}
 
+	const user = escapeMarkdown(result.user.username);
 	const text = result.nick
-		? translate(locale, "moderation.nickChanged", {
-				user: escapeMarkdown(result.user.username),
-				nick: escapeMarkdown(result.nick),
-			})
-		: translate(locale, "moderation.nickCleared", {
-				user: escapeMarkdown(result.user.username),
-			});
+		? `-# Changed **${user}**'s nickname to **${escapeMarkdown(result.nick)}**.`
+		: `-# Reset **${user}**'s nickname.`;
 	await message.reply({
 		components: [okContainer(text)],
 		flags: MessageFlags.IsComponentsV2,
@@ -958,10 +956,9 @@ export async function runNickPrefix(
 export async function runNickSlash(
 	interaction: ChatInputCommandInteraction,
 ): Promise<void> {
-	const locale = await resolveLocale(interaction.guildId);
 	if (!interaction.guild) {
 		await interaction.editReply({
-			embeds: [errorEmbed(locale, "error.guildOnly")],
+			embeds: [errorEmbed("guildOnly")],
 		});
 		return;
 	}
@@ -974,7 +971,7 @@ export async function runNickSlash(
 	);
 	if (!target) {
 		await interaction.editReply({
-			embeds: [errorEmbed(locale, "moderation.userNotFound")],
+			embeds: [errorEmbed("userNotFound")],
 		});
 		return;
 	}
@@ -983,18 +980,14 @@ export async function runNickSlash(
 	const nick = interaction.options.getString("nickname") ?? "";
 	const result = await performNick(interaction.guild, actor, target, nick);
 	if (!result.ok) {
-		await interaction.editReply({ embeds: [errorEmbed(locale, result.key)] });
+		await interaction.editReply({ embeds: [errorEmbed(result.key)] });
 		return;
 	}
 
+	const username = escapeMarkdown(result.user.username);
 	const text = result.nick
-		? translate(locale, "moderation.nickChanged", {
-				user: escapeMarkdown(result.user.username),
-				nick: escapeMarkdown(result.nick),
-			})
-		: translate(locale, "moderation.nickCleared", {
-				user: escapeMarkdown(result.user.username),
-			});
+		? `-# Changed **${username}**'s nickname to **${escapeMarkdown(result.nick)}**.`
+		: `-# Reset **${username}**'s nickname.`;
 	await interaction.editReply({
 		components: [okContainer(text)],
 		flags: MessageFlags.IsComponentsV2,
@@ -1019,7 +1012,7 @@ async function performRoleToggle(
 	role: Role,
 ): Promise<
 	| { ok: true; user: User; role: Role; added: boolean }
-	| { ok: false; key: TranslationKey }
+	| { ok: false; key: ErrorKey }
 > {
 	const perms = await checkActorAndBot(
 		guild,
@@ -1031,7 +1024,7 @@ async function performRoleToggle(
 	const freshMember = await guild.members
 		.fetch({ user: target.user.id, force: true })
 		.catch(() => null);
-	if (!freshMember) return { ok: false, key: "moderation.memberNotFound" };
+	if (!freshMember) return { ok: false, key: "memberNotFound" };
 
 	const memberError = checkMemberHierarchy(
 		guild,
@@ -1054,7 +1047,19 @@ async function performRoleToggle(
 		.catch(() => false);
 	return updated
 		? { ok: true, user: target.user, role, added: !hasRole }
-		: { ok: false, key: "moderation.failed" };
+		: { ok: false, key: "failed" };
+}
+
+function roleToggleText(result: {
+	user: User;
+	role: Role;
+	added: boolean;
+}): string {
+	const user = escapeMarkdown(result.user.username);
+	const role = `<@&${result.role.id}>`;
+	return result.added
+		? `-# Added ${role} to **${user}**.`
+		: `-# Removed ${role} from **${user}**.`;
 }
 
 export async function runRolePrefix(
@@ -1062,7 +1067,6 @@ export async function runRolePrefix(
 	args: string[],
 ): Promise<void> {
 	if (!message.guild) return;
-	const locale = await resolveLocale(message.guildId);
 	const target = await resolveTarget(
 		message.client,
 		message.guild,
@@ -1070,7 +1074,7 @@ export async function runRolePrefix(
 	);
 	if (!target) {
 		await message.reply({
-			embeds: [errorEmbed(locale, "moderation.userNotFound")],
+			embeds: [errorEmbed("userNotFound")],
 		});
 		return;
 	}
@@ -1078,7 +1082,7 @@ export async function runRolePrefix(
 	const role = await resolveRole(message.guild, args.slice(1).join(" "));
 	if (!role) {
 		await message.reply({
-			embeds: [errorEmbed(locale, "moderation.roleNotFound")],
+			embeds: [errorEmbed("roleNotFound")],
 		});
 		return;
 	}
@@ -1090,20 +1094,12 @@ export async function runRolePrefix(
 		role,
 	);
 	if (!result.ok) {
-		await message.reply({ embeds: [errorEmbed(locale, result.key)] });
+		await message.reply({ embeds: [errorEmbed(result.key)] });
 		return;
 	}
 
-	const text = translate(
-		locale,
-		result.added ? "moderation.roleAdded" : "moderation.roleRemoved",
-		{
-			user: escapeMarkdown(result.user.username),
-			role: `<@&${result.role.id}>`,
-		},
-	);
 	await message.reply({
-		components: [okContainer(text)],
+		components: [okContainer(roleToggleText(result))],
 		flags: MessageFlags.IsComponentsV2,
 	});
 }
@@ -1111,10 +1107,9 @@ export async function runRolePrefix(
 export async function runRoleSlash(
 	interaction: ChatInputCommandInteraction,
 ): Promise<void> {
-	const locale = await resolveLocale(interaction.guildId);
 	if (!interaction.guild) {
 		await interaction.editReply({
-			embeds: [errorEmbed(locale, "error.guildOnly")],
+			embeds: [errorEmbed("guildOnly")],
 		});
 		return;
 	}
@@ -1127,7 +1122,7 @@ export async function runRoleSlash(
 	);
 	if (!target) {
 		await interaction.editReply({
-			embeds: [errorEmbed(locale, "moderation.userNotFound")],
+			embeds: [errorEmbed("userNotFound")],
 		});
 		return;
 	}
@@ -1138,7 +1133,7 @@ export async function runRoleSlash(
 		.catch(() => null);
 	if (!role) {
 		await interaction.editReply({
-			embeds: [errorEmbed(locale, "moderation.roleNotFound")],
+			embeds: [errorEmbed("roleNotFound")],
 		});
 		return;
 	}
@@ -1151,20 +1146,12 @@ export async function runRoleSlash(
 		role,
 	);
 	if (!result.ok) {
-		await interaction.editReply({ embeds: [errorEmbed(locale, result.key)] });
+		await interaction.editReply({ embeds: [errorEmbed(result.key)] });
 		return;
 	}
 
-	const text = translate(
-		locale,
-		result.added ? "moderation.roleAdded" : "moderation.roleRemoved",
-		{
-			user: escapeMarkdown(result.user.username),
-			role: `<@&${result.role.id}>`,
-		},
-	);
 	await interaction.editReply({
-		components: [okContainer(text)],
+		components: [okContainer(roleToggleText(result))],
 		flags: MessageFlags.IsComponentsV2,
 	});
 }

@@ -1,5 +1,4 @@
 import { Colors, type ContainerBuilder } from "discord.js";
-import { type Locale, translate } from "@/i18n";
 import {
 	ActionRow,
 	baseContainer,
@@ -13,16 +12,11 @@ export const SUPPORT_SERVER_URL = "https://discord.gg/aerox";
 export function buildPrefixChangedContainer(
 	userId: string,
 	prefix: string,
-	locale: Locale,
 ): ContainerBuilder {
 	return baseContainer(
 		[
 			TextDisplay(
-				translate(locale, "prefix.changed", {
-					user: `<@${userId}>`,
-					url: SUPPORT_SERVER_URL,
-					prefix,
-				}),
+				`<@${userId}> · [**Guild Prefix**](${SUPPORT_SERVER_URL}) has been **changed** to \`${prefix}\``,
 			),
 		],
 		Colors.White,
@@ -32,16 +26,11 @@ export function buildPrefixChangedContainer(
 export function buildPrefixInfoContainer(
 	userId: string,
 	prefix: string,
-	locale: Locale,
 ): ContainerBuilder {
 	return baseContainer(
 		[
 			TextDisplay(
-				translate(locale, "prefix.current", {
-					user: `<@${userId}>`,
-					url: SUPPORT_SERVER_URL,
-					prefix,
-				}),
+				`<@${userId}> · [**Guild Prefix**](${SUPPORT_SERVER_URL}) for this **server** is \`${prefix}\``,
 			),
 		],
 		Colors.White,
@@ -52,21 +41,14 @@ export function buildPrefixMentionContainer(
 	userId: string,
 	guildName: string,
 	prefix: string,
-	locale: Locale,
 ): ContainerBuilder {
 	return baseContainer(
 		[
 			TextDisplay(
-				translate(locale, "prefix.mention", {
-					user: `<@${userId}>`,
-					guild: guildName,
-					prefix,
-				}),
+				`<@${userId}> My prefix in ${guildName} is **${prefix}**\nChange it with \`${prefix}prefix set (prefix)\``,
 			),
 			Separator(),
-			ActionRow([
-				linkButton(translate(locale, "prefix.support"), SUPPORT_SERVER_URL),
-			]),
+			ActionRow([linkButton("Support Server", SUPPORT_SERVER_URL)]),
 		],
 		Colors.White,
 	);

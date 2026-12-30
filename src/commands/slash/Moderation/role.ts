@@ -1,26 +1,19 @@
 import { SlashCommandBuilder } from "discord.js";
-import { localize, translate } from "@/i18n";
 import type { SlashCommand } from "@/types/commands";
 import { runRoleSlash } from "@/utils/moderation";
 
 export default {
 	data: new SlashCommandBuilder()
 		.setName("role")
-		.setDescription(translate("en-US", "role.description"))
-		.setDescriptionLocalizations(localize("role.description"))
+		.setDescription("Add or remove a role from a member")
 		.addUserOption((option) =>
 			option
 				.setName("user")
-				.setDescription(translate("en-US", "moderation.userOption"))
-				.setDescriptionLocalizations(localize("moderation.userOption"))
+				.setDescription("User to moderate")
 				.setRequired(true),
 		)
 		.addRoleOption((option) =>
-			option
-				.setName("role")
-				.setDescription(translate("en-US", "role.roleOption"))
-				.setDescriptionLocalizations(localize("role.roleOption"))
-				.setRequired(true),
+			option.setName("role").setDescription("Role to toggle").setRequired(true),
 		),
 
 	permission: "staff",

@@ -1,15 +1,12 @@
 import { EmbedBuilder } from "discord.js";
-import { type TranslationKey, translate } from "@/i18n";
-import { resolveLocale } from "@/services/locale";
 import { checkCooldown, hasPermission } from "@/services/permissions";
 import type { Event } from "@/types/events";
 import logger from "@/utils/logger";
 
-const PERMISSION_KEYS: Record<string, TranslationKey | null> = {
-	dev: "permission.dev",
-	admin: "permission.admin",
-	staff: "permission.staff",
-	member: null,
+const PERMISSION_MESSAGES: Record<string, string> = {
+	dev: "This command is restricted to developers",
+	admin: "This command requires Administrator permissions",
+	staff: "This command requires a staff role",
 };
 
 export default {
@@ -19,17 +16,13 @@ export default {
 		const command = client.contextMenuCommands.get(interaction.commandName);
 		if (!command) return;
 
-		const locale = await resolveLocale(interaction.guildId);
-
 		const allowed = await hasPermission(interaction, command.permission);
 		if (!allowed) {
 			const embed = new EmbedBuilder()
 				.setColor("Red")
 				.setDescription(
-					translate(
-						locale,
-						PERMISSION_KEYS[command.permission] ?? "permission.denied",
-					),
+					PERMISSION_MESSAGES[command.permission ?? ""] ??
+						"You do not have permission to use this command",
 				);
 			await interaction.reply({ embeds: [embed] });
 			return;
@@ -45,7 +38,7 @@ export default {
 			const embed = new EmbedBuilder()
 				.setColor("Yellow")
 				.setDescription(
-					translate(locale, "cooldown.command", { seconds: remaining }),
+					`Wait **${remaining}s** before using this command again`,
 				);
 			await interaction.reply({ embeds: [embed] });
 			return;
@@ -67,7 +60,7 @@ export default {
 
 			const embed = new EmbedBuilder()
 				.setColor("Red")
-				.setDescription(translate(locale, "error.command"));
+				.setDescription("An error occurred while executing the command");
 
 			const reply = { embeds: [embed] };
 			if (interaction.replied || interaction.deferred) {

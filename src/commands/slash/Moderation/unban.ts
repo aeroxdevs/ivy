@@ -1,18 +1,15 @@
 import { SlashCommandBuilder } from "discord.js";
-import { localize, translate } from "@/i18n";
 import type { SlashCommand } from "@/types/commands";
 import { runModerationSlash } from "@/utils/moderation";
 
 export default {
 	data: new SlashCommandBuilder()
 		.setName("unban")
-		.setDescription(translate("en-US", "unban.description"))
-		.setDescriptionLocalizations(localize("unban.description"))
+		.setDescription("Unban a user from the server")
 		.addStringOption((option) =>
 			option
 				.setName("user")
-				.setDescription(translate("en-US", "moderation.userIdOption"))
-				.setDescriptionLocalizations(localize("moderation.userIdOption"))
+				.setDescription("User ID or mention")
 				.setRequired(true),
 		),
 

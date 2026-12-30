@@ -1,32 +1,25 @@
 import { SlashCommandBuilder } from "discord.js";
-import { localize, translate } from "@/i18n";
 import type { SlashCommand } from "@/types/commands";
 import { runModerationSlash } from "@/utils/moderation";
 
 export default {
 	data: new SlashCommandBuilder()
 		.setName("mute")
-		.setDescription(translate("en-US", "mute.description"))
-		.setDescriptionLocalizations(localize("mute.description"))
+		.setDescription("Timeout a member in the server")
 		.addUserOption((option) =>
 			option
 				.setName("user")
-				.setDescription(translate("en-US", "moderation.userOption"))
-				.setDescriptionLocalizations(localize("moderation.userOption"))
+				.setDescription("User to moderate")
 				.setRequired(true),
 		)
 		.addStringOption((option) =>
 			option
 				.setName("time")
-				.setDescription(translate("en-US", "moderation.timeOption"))
-				.setDescriptionLocalizations(localize("moderation.timeOption"))
+				.setDescription("Timeout duration, for example 10m, 1h, or 1d")
 				.setRequired(true),
 		)
 		.addStringOption((option) =>
-			option
-				.setName("reason")
-				.setDescription(translate("en-US", "moderation.reasonOption"))
-				.setDescriptionLocalizations(localize("moderation.reasonOption")),
+			option.setName("reason").setDescription("Reason (optional)"),
 		),
 
 	permission: "staff",

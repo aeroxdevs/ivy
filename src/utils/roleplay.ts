@@ -5,9 +5,6 @@ import {
 	type Message,
 	MessageFlags,
 } from "discord.js";
-import { LOCALES, type Locale, translate } from "@/i18n";
-import { roleplaySentence } from "@/i18n/roleplay";
-import { resolveLocale } from "@/services/locale";
 import {
 	baseContainer,
 	type ContainerChild,
@@ -128,6 +125,79 @@ export const SLASH_ROLEPLAY_CATEGORIES: RoleplayCategory[] = [
 	"thumbsup",
 ];
 
+const ROLEPLAY_ACTIONS: Record<RoleplayCategory, string> = {
+	airkiss: "blew a kiss to",
+	angrystare: "glared at",
+	bite: "bit",
+	bleh: "stuck out their tongue at",
+	blush: "blushed at",
+	brofist: "brofisted",
+	celebrate: "celebrated with",
+	cheers: "cheered with",
+	clap: "clapped for",
+	confused: "looked confused at",
+	cool: "acted cool with",
+	cry: "cried with",
+	cuddle: "cuddled",
+	dance: "danced with",
+	drool: "drooled over",
+	evillaugh: "laughed evilly at",
+	facepalm: "facepalmed at",
+	handhold: "held hands with",
+	happy: "was happy with",
+	headbang: "headbanged with",
+	hug: "hugged",
+	huh: "looked puzzled at",
+	kiss: "kissed",
+	laugh: "laughed at",
+	lick: "licked",
+	love: "loved",
+	mad: "got mad at",
+	nervous: "got nervous around",
+	no: "said no to",
+	nom: "nommed",
+	nosebleed: "got a nosebleed over",
+	nuzzle: "nuzzled",
+	nyah: "teased",
+	pat: "patted",
+	peek: "peeked at",
+	pinch: "pinched",
+	poke: "poked",
+	pout: "pouted at",
+	punch: "punched",
+	roll: "rolled their eyes at",
+	run: "ran from",
+	sad: "felt sad with",
+	scared: "got scared by",
+	shout: "shouted at",
+	shrug: "shrugged at",
+	shy: "got shy around",
+	sigh: "sighed at",
+	sing: "sang with",
+	sip: "sipped with",
+	slap: "slapped",
+	sleep: "slept with",
+	slowclap: "slow clapped for",
+	smack: "smacked",
+	smile: "smiled at",
+	smug: "gave a smug look to",
+	sneeze: "sneezed on",
+	sorry: "apologized to",
+	stare: "stared at",
+	stop: "stopped",
+	surprised: "was surprised by",
+	sweat: "sweated at",
+	thumbsup: "gave a thumbs up to",
+	tickle: "tickled",
+	tired: "felt tired with",
+	wave: "waved at",
+	wink: "winked at",
+	woah: "was amazed by",
+	yawn: "yawned at",
+	yay: "cheered for",
+	yes: "agreed with",
+};
+
 interface GifIndexCache {
 	categories: Record<string, number>;
 	expiresAt: number;
@@ -198,16 +268,23 @@ export function buildRoleplayContainer(
 	return baseContainer(children, ROLEPLAY_COLOR);
 }
 
+export function roleplaySentence(
+	category: RoleplayCategory,
+	source: string,
+	target: string,
+): string {
+	return `-# **${source}** ${ROLEPLAY_ACTIONS[category]} **${target}**`;
+}
+
 export async function buildRoleplayPayloadContainer(
 	category: RoleplayCategory,
-	locale: Locale,
 	sourceName: string | null,
 	targetName: string | null,
 ): Promise<ContainerBuilder> {
 	const gifUrl = await pickRoleplayGif(category);
 	const text =
 		sourceName && targetName
-			? roleplaySentence(locale, category, sourceName, targetName)
+			? roleplaySentence(category, sourceName, targetName)
 			: undefined;
 
 	return buildRoleplayContainer(gifUrl, text);
@@ -238,13 +315,11 @@ export async function runRoleplayPrefix(
 	message: Message,
 	args: string[],
 ): Promise<void> {
-	const locale = await resolveLocale(message.guildId);
 	const sourceName = getDisplayName(message.member ?? message.author);
 	const targetName = await resolveTargetName(message, args);
 
 	const container = await buildRoleplayPayloadContainer(
 		category,
-		locale,
 		sourceName,
 		targetName,
 	);
@@ -269,11 +344,9 @@ export async function runRoleplaySlash(
 		targetMember && "displayName" in targetMember
 			? getDisplayName(targetMember)
 			: getDisplayName(interaction.options.getUser("user"));
-	const locale = await resolveLocale(interaction.guildId);
 
 	const container = await buildRoleplayPayloadContainer(
 		category,
-		locale,
 		sourceName,
 		targetName,
 	);
@@ -281,15 +354,4 @@ export async function runRoleplaySlash(
 		components: [container],
 		flags: MessageFlags.IsComponentsV2,
 	});
-}
-
-export function roleplaySubcommandLocalizations(
-	category: RoleplayCategory,
-): Record<Locale, string> {
-	return Object.fromEntries(
-		LOCALES.map((locale) => [
-			locale,
-			translate(locale, "roleplay.subcommand", { action: category }),
-		]),
-	) as Record<Locale, string>;
 }

@@ -1,31 +1,26 @@
 import { EmbedBuilder, MessageFlags, SlashCommandBuilder } from "discord.js";
-import { localize, translate } from "@/i18n";
-import { resolveLocale } from "@/services/locale";
 import type { SlashCommand } from "@/types/commands";
 import { buildServerInfoContainer } from "@/utils/serverinfo";
 
 export default {
 	data: new SlashCommandBuilder()
 		.setName("serverinfo")
-		.setDescription(translate("en-US", "serverinfo.description"))
-		.setDescriptionLocalizations(localize("serverinfo.description")),
+		.setDescription("View information about this server"),
 
 	async execute(interaction) {
-		const locale = await resolveLocale(interaction.guildId);
-
 		if (!interaction.guild) {
 			await interaction.reply({
 				embeds: [
 					new EmbedBuilder()
 						.setColor("Red")
-						.setDescription(translate(locale, "error.guildOnly")),
+						.setDescription("This command can only be used in servers."),
 				],
 			});
 			return;
 		}
 
 		await interaction.reply({
-			components: [buildServerInfoContainer(interaction.guild, locale)],
+			components: [buildServerInfoContainer(interaction.guild)],
 			flags: MessageFlags.IsComponentsV2,
 		});
 	},

@@ -1,8 +1,6 @@
 import { EmbedBuilder, MessageFlags } from "discord.js";
+import { getLastMessageUrl, resolveUser } from "@/services/userinfo";
 import type { PrefixCommand } from "@/types/commands";
-import { translate } from "@/i18n";
-import { resolveLocale } from "@/services/locale";
-import { resolveUser, getLastMessageUrl } from "@/services/userinfo";
 import { buildUserInfoContainer } from "@/utils/userinfo";
 
 export default {
@@ -11,16 +9,13 @@ export default {
 	async execute(message, args, client) {
 		if (!message.guild) return;
 
-		const locale = await resolveLocale(message.guildId);
 		const query = args.join(" ").trim() || message.author;
 		const resolved = await resolveUser(client, message.guild, query);
 
 		if (!resolved) {
 			await message.reply({
 				embeds: [
-					new EmbedBuilder()
-						.setColor("Red")
-						.setDescription(translate(locale, "userinfo.notFound")),
+					new EmbedBuilder().setColor("Red").setDescription("User not found"),
 				],
 			});
 			return;
@@ -31,9 +26,7 @@ export default {
 			: null;
 
 		await message.reply({
-			components: [
-				buildUserInfoContainer({ ...resolved, lastMessageUrl }, locale),
-			],
+			components: [buildUserInfoContainer({ ...resolved, lastMessageUrl })],
 			flags: MessageFlags.IsComponentsV2,
 		});
 	},
