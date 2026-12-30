@@ -80,6 +80,17 @@ const ja: Record<TranslationKey, string> = {
   'userinfo.status.dnd': '取り込み中',
   'userinfo.status.offline': 'オフライン',
 
+  'mute.description': 'メンバーをミュートします',
+  'mute.usage': '`{prefix}mute @ユーザー または ユーザーID (理由)` を使用してください',
+  'mute.optionUser': 'ミュートするメンバー',
+  'mute.optionReason': 'ミュートの理由',
+  'mute.memberNotFound': 'メンバーが見つかりません。',
+  'mute.noPermission': 'メンバーをミュートするには「メンバーをミュート」権限が必要です。',
+  'mute.cannotMuteSelf': '自分自身をミュートすることはできません。',
+  'mute.cannotMuteHigher': 'このメンバーをミュートすることはできません。',
+  'mute.success': '{user} を 28 日間ミュートしました。',
+  'mute.successReason': '{user} を 28 日間ミュートしました。理由: {reason}',
+
   'help.description': 'コマンド一覧を表示',
   'help.placeholder': 'カテゴリを選択',
   'help.category.utility': 'ユーティリティ',

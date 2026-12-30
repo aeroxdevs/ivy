@@ -79,6 +79,17 @@ const hi: Record<TranslationKey, string> = {
   'userinfo.status.dnd': 'परेशान न करें',
   'userinfo.status.offline': 'ऑफ़लाइन',
 
+  'mute.description': 'किसी सदस्य को म्यूट करें',
+  'mute.usage': '`{prefix}mute @उपयोगकर्ता या उपयोगकर्ता आईडी (कारण)` इस्तेमाल करें',
+  'mute.optionUser': 'म्यूट करने के लिए सदस्य',
+  'mute.optionReason': 'म्यूट करने का कारण',
+  'mute.memberNotFound': 'सदस्य नहीं मिला।',
+  'mute.noPermission': 'सदस्यों को म्यूट करने के लिए आपको सदस्यों को म्यूट करें अनुमति चाहिए।',
+  'mute.cannotMuteSelf': 'आप खुद को म्यूट नहीं कर सकते।',
+  'mute.cannotMuteHigher': 'आप इस सदस्य को म्यूट नहीं कर सकते।',
+  'mute.success': '{user} को 28 दिनों के लिए म्यूट कर दिया गया।',
+  'mute.successReason': '{user} को 28 दिनों के लिए म्यूट कर दिया गया। कारण: {reason}',
+
   'help.description': 'कमांड सूची देखें',
   'help.placeholder': 'एक श्रेणी चुनें',
   'help.category.utility': 'उपयोगिता',

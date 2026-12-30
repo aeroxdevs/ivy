@@ -79,6 +79,17 @@ const ru: Record<TranslationKey, string> = {
   'userinfo.status.dnd': 'Не беспокоить',
   'userinfo.status.offline': 'Не в сети',
 
+  'mute.description': 'Заглушить участника',
+  'mute.usage': 'Используйте `{prefix}mute @пользователь или ID пользователя (причина)`',
+  'mute.optionUser': 'Участник для заглушения',
+  'mute.optionReason': 'Причина заглушения',
+  'mute.memberNotFound': 'Участник не найден.',
+  'mute.noPermission': 'Для заглушения участников нужно право «Заглушать участников».',
+  'mute.cannotMuteSelf': 'Вы не можете заглушить себя.',
+  'mute.cannotMuteHigher': 'Вы не можете заглушить этого участника.',
+  'mute.success': '{user} заглушен на 28 дней.',
+  'mute.successReason': '{user} заглушен на 28 дней. Причина: {reason}',
+
   'help.description': 'Посмотреть список команд',
   'help.placeholder': 'Выберите категорию',
   'help.category.utility': 'Утилиты',

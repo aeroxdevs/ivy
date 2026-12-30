@@ -79,6 +79,17 @@ const pl: Record<TranslationKey, string> = {
   'userinfo.status.dnd': 'Nie przeszkadzać',
   'userinfo.status.offline': 'Offline',
 
+  'mute.description': 'Wycisza członka',
+  'mute.usage': 'Użyj `{prefix}mute @użytkownik lub ID użytkownika (powód)`',
+  'mute.optionUser': 'Członek do wyciszenia',
+  'mute.optionReason': 'Powód wyciszenia',
+  'mute.memberNotFound': 'Nie znaleziono członka.',
+  'mute.noPermission': 'Do wyciszania członków potrzebujesz uprawnienia Wyciszanie członków.',
+  'mute.cannotMuteSelf': 'Nie możesz wyciszyć samego siebie.',
+  'mute.cannotMuteHigher': 'Nie możesz wyciszyć tego członka.',
+  'mute.success': '{user} został wyciszony na 28 dni.',
+  'mute.successReason': '{user} został wyciszony na 28 dni. Powód: {reason}',
+
   'help.description': 'Zobacz listę komend',
   'help.placeholder': 'Wybierz kategorię',
   'help.category.utility': 'Narzędzia',

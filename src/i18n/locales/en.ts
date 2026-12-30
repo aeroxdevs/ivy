@@ -77,6 +77,17 @@ const en = {
   'userinfo.status.dnd': 'Do Not Disturb',
   'userinfo.status.offline': 'Offline',
 
+  'mute.description': 'Mute a member',
+  'mute.usage': 'Use `{prefix}mute @user or user id (reason)`',
+  'mute.optionUser': 'Member to mute',
+  'mute.optionReason': 'Reason for the mute',
+  'mute.memberNotFound': 'Member not found.',
+  'mute.noPermission': 'You need the Moderate Members permission to mute members.',
+  'mute.cannotMuteSelf': 'You cannot mute yourself.',
+  'mute.cannotMuteHigher': 'You cannot mute this member.',
+  'mute.success': 'Muted {user} for 28 days.',
+  'mute.successReason': 'Muted {user} for 28 days. Reason: {reason}',
+
   'help.description': 'View the command list',
   'help.placeholder': 'Select a category',
   'help.category.utility': 'Utility',

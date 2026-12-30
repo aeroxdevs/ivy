@@ -79,6 +79,17 @@ const es: Record<TranslationKey, string> = {
   'userinfo.status.dnd': 'No molestar',
   'userinfo.status.offline': 'Desconectado',
 
+  'mute.description': 'Silenciar a un miembro',
+  'mute.usage': 'Usa `{prefix}mute @usuario o ID de usuario (motivo)`',
+  'mute.optionUser': 'Miembro a silenciar',
+  'mute.optionReason': 'Motivo del silencio',
+  'mute.memberNotFound': 'Miembro no encontrado.',
+  'mute.noPermission': 'Necesitas el permiso Silenciar miembros para silenciar miembros.',
+  'mute.cannotMuteSelf': 'No puedes silenciarte a ti mismo.',
+  'mute.cannotMuteHigher': 'No puedes silenciar a este miembro.',
+  'mute.success': '{user} ha sido silenciado durante 28 días.',
+  'mute.successReason': '{user} ha sido silenciado durante 28 días. Motivo: {reason}',
+
   'help.description': 'Ver la lista de comandos',
   'help.placeholder': 'Selecciona una categoría',
   'help.category.utility': 'Utilidades',

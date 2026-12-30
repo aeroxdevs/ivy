@@ -79,6 +79,18 @@ const de: Record<TranslationKey, string> = {
   'userinfo.status.dnd': 'Bitte nicht stören',
   'userinfo.status.offline': 'Offline',
 
+  'mute.description': 'Ein Mitglied stummschalten',
+  'mute.usage': 'Nutze `{prefix}mute @Benutzer oder Benutzer-ID (Grund)`',
+  'mute.optionUser': 'Mitglied, das stummgeschaltet wird',
+  'mute.optionReason': 'Grund für die Stummschaltung',
+  'mute.memberNotFound': 'Mitglied nicht gefunden.',
+  'mute.noPermission':
+    'Du brauchst die Berechtigung „Mitglieder stummschalten“, um Mitglieder stummzuschalten.',
+  'mute.cannotMuteSelf': 'Du kannst dich nicht selbst stummschalten.',
+  'mute.cannotMuteHigher': 'Du kannst dieses Mitglied nicht stummschalten.',
+  'mute.success': '{user} wurde für 28 Tage stummgeschaltet.',
+  'mute.successReason': '{user} wurde für 28 Tage stummgeschaltet. Grund: {reason}',
+
   'help.description': 'Befehlsliste anzeigen',
   'help.placeholder': 'Wähle eine Kategorie',
   'help.category.utility': 'Dienstprogramme',

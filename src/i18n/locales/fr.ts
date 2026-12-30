@@ -80,6 +80,18 @@ const fr: Record<TranslationKey, string> = {
   'userinfo.status.dnd': 'Ne pas déranger',
   'userinfo.status.offline': 'Hors ligne',
 
+  'mute.description': 'Rendre un membre muet',
+  'mute.usage': 'Utilise `{prefix}mute @utilisateur ou ID utilisateur (raison)`',
+  'mute.optionUser': 'Membre à rendre muet',
+  'mute.optionReason': 'Raison du mute',
+  'mute.memberNotFound': 'Membre introuvable.',
+  'mute.noPermission':
+    'Vous avez besoin de la permission Rendre les membres muets pour rendre des membres muets.',
+  'mute.cannotMuteSelf': 'Vous ne pouvez pas vous rendre muet vous-même.',
+  'mute.cannotMuteHigher': 'Vous ne pouvez pas rendre ce membre muet.',
+  'mute.success': '{user} a été rendu muet pendant 28 jours.',
+  'mute.successReason': '{user} a été rendu muet pendant 28 jours. Raison : {reason}',
+
   'help.description': 'Voir la liste des commandes',
   'help.placeholder': 'Choisis une catégorie',
   'help.category.utility': 'Utilitaires',

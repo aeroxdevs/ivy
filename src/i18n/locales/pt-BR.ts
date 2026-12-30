@@ -79,6 +79,17 @@ const ptBR: Record<TranslationKey, string> = {
   'userinfo.status.dnd': 'Não perturbe',
   'userinfo.status.offline': 'Offline',
 
+  'mute.description': 'Silenciar um membro',
+  'mute.usage': 'Use `{prefix}mute @usuário ou ID do usuário (motivo)`',
+  'mute.optionUser': 'Membro para silenciar',
+  'mute.optionReason': 'Motivo do silenciamento',
+  'mute.memberNotFound': 'Membro não encontrado.',
+  'mute.noPermission': 'Você precisa da permissão Silenciar membros para silenciar membros.',
+  'mute.cannotMuteSelf': 'Você não pode silenciar a si mesmo.',
+  'mute.cannotMuteHigher': 'Você não pode silenciar este membro.',
+  'mute.success': '{user} foi silenciado por 28 dias.',
+  'mute.successReason': '{user} foi silenciado por 28 dias. Motivo: {reason}',
+
   'help.description': 'Ver a lista de comandos',
   'help.placeholder': 'Selecione uma categoria',
   'help.category.utility': 'Utilidades',

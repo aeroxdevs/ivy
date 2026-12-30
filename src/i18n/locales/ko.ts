@@ -79,6 +79,17 @@ const ko: Record<TranslationKey, string> = {
   'userinfo.status.dnd': '방해 금지',
   'userinfo.status.offline': '오프라인',
 
+  'mute.description': '멤버를 음소거합니다',
+  'mute.usage': '`{prefix}mute @사용자 또는 사용자 ID (사유)`를 사용하세요',
+  'mute.optionUser': '음소거할 멤버',
+  'mute.optionReason': '음소거 사유',
+  'mute.memberNotFound': '멤버를 찾을 수 없습니다.',
+  'mute.noPermission': '멤버를 음소거하려면 멤버 음소거 권한이 필요합니다.',
+  'mute.cannotMuteSelf': '자기 자신을 음소거할 수 없습니다.',
+  'mute.cannotMuteHigher': '이 멤버를 음소거할 수 없습니다.',
+  'mute.success': '{user} 님을 28일 동안 음소거했습니다.',
+  'mute.successReason': '{user} 님을 28일 동안 음소거했습니다. 사유: {reason}',
+
   'help.description': '명령어 목록 보기',
   'help.placeholder': '카테고리 선택',
   'help.category.utility': '유틸리티',
