@@ -92,6 +92,7 @@ const pl: Record<TranslationKey, string> = {
 
   'help.description': 'Zobacz listę komend',
   'help.placeholder': 'Wybierz kategorię',
+  'help.category.moderation': 'Moderacja',
   'help.category.utility': 'Narzędzia',
   'help.category.roleplay': 'Roleplay',
   'help.category.settings': 'Ustawienia bota',
