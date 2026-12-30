@@ -93,6 +93,7 @@ const ja: Record<TranslationKey, string> = {
 
   'help.description': 'コマンド一覧を表示',
   'help.placeholder': 'カテゴリを選択',
+  'help.category.moderation': 'モデレーション',
   'help.category.utility': 'ユーティリティ',
   'help.category.roleplay': 'ロールプレイ',
   'help.category.settings': 'ボット設定',

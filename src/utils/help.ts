@@ -1,3 +1,4 @@
+// Help menu categories and containers
 import fs from 'fs'
 import path from 'path'
 import {
@@ -21,7 +22,7 @@ export const SOURCE_CODE_URL = 'https://github.com/shinoholic/ivy'
 export const HELP_BANNER_NAME = 'banner.png'
 export const HELP_BANNER_URL = `attachment://${HELP_BANNER_NAME}`
 
-export type HelpCategory = 'utility' | 'roleplay' | 'settings'
+export type HelpCategory = 'utility' | 'moderation' | 'roleplay' | 'settings'
 export type HelpView = HelpCategory | 'home'
 
 interface HelpCategoryInfo {
@@ -43,6 +44,10 @@ export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
       'guildbanner',
       'guildicon'
     ]
+  },
+  moderation: {
+    labelKey: 'help.category.moderation',
+    commands: ['mute']
   },
   roleplay: {
     labelKey: 'help.category.roleplay',

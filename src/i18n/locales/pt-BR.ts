@@ -92,6 +92,7 @@ const ptBR: Record<TranslationKey, string> = {
 
   'help.description': 'Ver a lista de comandos',
   'help.placeholder': 'Selecione uma categoria',
+  'help.category.moderation': 'Moderação',
   'help.category.utility': 'Utilidades',
   'help.category.roleplay': 'Roleplay',
   'help.category.settings': 'Configurações do bot',
