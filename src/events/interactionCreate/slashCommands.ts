@@ -1,4 +1,4 @@
-import { EmbedBuilder } from "discord.js";
+import { EmbedBuilder, MessageFlags } from "discord.js";
 import { type TranslationKey, translate } from "@/i18n";
 import { resolveLocale } from "@/services/locale";
 import { checkCooldown, hasPermission } from "@/services/permissions";
@@ -12,12 +12,32 @@ const PERMISSION_KEYS: Record<string, TranslationKey | null> = {
 	member: null,
 };
 
+const DEFER_MODES: Record<string, "public" | "ephemeral"> = {
+	purge: "ephemeral",
+	slowmode: "public",
+	lock: "public",
+	unlock: "public",
+	hide: "public",
+	unhide: "public",
+	nick: "public",
+	role: "public",
+};
+
 export default {
 	async execute(interaction, client) {
 		if (!interaction.isChatInputCommand()) return;
 
 		const command = client.slashCommands.get(interaction.commandName);
 		if (!command) return;
+
+		const deferMode = DEFER_MODES[interaction.commandName];
+		if (deferMode) {
+			await interaction.deferReply(
+				deferMode === "ephemeral"
+					? { flags: MessageFlags.Ephemeral }
+					: undefined,
+			);
+		}
 
 		const locale = await resolveLocale(interaction.guildId);
 
@@ -31,7 +51,11 @@ export default {
 						PERMISSION_KEYS[command.permission] ?? "permission.denied",
 					),
 				);
-			await interaction.reply({ embeds: [embed] });
+			if (interaction.deferred) {
+				await interaction.editReply({ embeds: [embed] });
+			} else {
+				await interaction.reply({ embeds: [embed] });
+			}
 			return;
 		}
 
@@ -47,7 +71,11 @@ export default {
 				.setDescription(
 					translate(locale, "cooldown.command", { seconds: remaining }),
 				);
-			await interaction.reply({ embeds: [embed] });
+			if (interaction.deferred) {
+				await interaction.editReply({ embeds: [embed] });
+			} else {
+				await interaction.reply({ embeds: [embed] });
+			}
 			return;
 		}
 
@@ -70,7 +98,9 @@ export default {
 				.setDescription(translate(locale, "error.command"));
 
 			const reply = { embeds: [embed] };
-			if (interaction.replied || interaction.deferred) {
+			if (interaction.deferred) {
+				await interaction.editReply(reply);
+			} else if (interaction.replied) {
 				await interaction.followUp(reply);
 			} else {
 				await interaction.reply(reply);
