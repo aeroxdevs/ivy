@@ -2,9 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Client } from "discord.js";
+import { validateCooldown } from "@/services/permissions";
 import type { InteractionHandlerKind } from "@/types/interactions";
 import { parseCustomId } from "@/types/interactions";
-import { validateCooldown } from "@/services/permissions";
 import logger from "@/utils/logger";
 
 const HANDLER_FOLDERS: InteractionHandlerKind[] = [

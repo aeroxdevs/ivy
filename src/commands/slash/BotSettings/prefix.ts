@@ -4,10 +4,10 @@ import {
 	PermissionFlagsBits,
 	SlashCommandBuilder,
 } from "discord.js";
-import type { SlashCommand } from "@/types/commands";
 import { localize, translate } from "@/i18n";
 import { resolveLocale } from "@/services/locale";
 import { changePrefix, resolvePrefix } from "@/services/prefix";
+import type { SlashCommand } from "@/types/commands";
 import {
 	buildPrefixChangedContainer,
 	buildPrefixInfoContainer,

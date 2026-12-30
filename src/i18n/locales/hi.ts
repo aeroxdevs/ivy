@@ -109,6 +109,43 @@ const hi: Record<TranslationKey, string> = {
 	"moderation.kicked": "-# **{user}** (`{id}`) को किक कर दिया गया है।",
 	"moderation.softbanned": "-# **{user}** (`{id}`) को सॉफ्टबैन कर दिया गया है।",
 
+	"purge.description": "हाल के 100 तक संदेश हटाएं",
+	"purge.amountOption": "हटाने के लिए संदेशों की संख्या (1-100)",
+	"slowmode.description": "चैनल का स्लोमोड समय सेट करें",
+	"slowmode.timeOption": "अवधि जैसे 0, off, 10s, 5m, या 1h (अधिकतम 6h)",
+	"lock.description": "@everyone के लिए वर्तमान चैनल लॉक करें",
+	"unlock.description": "@everyone के लिए वर्तमान चैनल अनलॉक करें",
+	"hide.description": "@everyone से वर्तमान चैनल छिपाएं",
+	"unhide.description": "@everyone के लिए वर्तमान चैनल दिखाएं",
+	"nick.description": "सदस्य का उपनाम बदलें या रीसेट करें",
+	"nick.nameOption": "नया उपनाम (रीसेट के लिए खाली छोड़ें)",
+	"role.description": "सदस्य को रोल जोड़ें या हटाएं",
+	"role.roleOption": "बदलने के लिए रोल",
+	"moderation.purged": "-# **{count}** संदेश हटाए गए।",
+	"moderation.invalidAmount": "`1` से `100` के बीच की संख्या दर्ज करें।",
+	"moderation.noMessages":
+		"हटाने योग्य कोई संदेश नहीं मिला (14 दिनों से पुराने संदेश एक साथ नहीं हटाए जा सकते)।",
+	"moderation.slowmodeSet": "-# स्लोमोड **{time}** पर सेट किया गया।",
+	"moderation.slowmodeOff": "-# स्लोमोड बंद किया गया।",
+	"moderation.invalidSlowmode":
+		"`0`, `off`, या `10s`, `5m`, `1h` जैसा समय उपयोग करें। अधिकतम 6 घंटे है।",
+	"moderation.locked": "-# `@everyone` के लिए चैनल लॉक कर दिया गया।",
+	"moderation.unlocked": "-# `@everyone` के लिए चैनल अनलॉक कर दिया गया।",
+	"moderation.hidden": "-# `@everyone` से चैनल छिपा दिया गया।",
+	"moderation.unhidden": "-# `@everyone` के लिए चैनल फिर से दिखा दिया गया।",
+	"moderation.channelUnsupported":
+		"यह कमांड इस चैनल प्रकार में उपयोग नहीं किया जा सकता।",
+	"moderation.nickChanged": "-# **{user}** का उपनाम **{nick}** में बदला गया।",
+	"moderation.nickCleared": "-# **{user}** का उपनाम रीसेट किया गया।",
+	"moderation.nickTooLong": "उपनाम 32 अक्षरों या उससे कम का होना चाहिए।",
+	"moderation.roleAdded": "-# **{user}** को {role} दिया गया।",
+	"moderation.roleRemoved": "-# **{user}** से {role} हटाया गया।",
+	"moderation.roleNotFound": "रोल नहीं मिला।",
+	"moderation.roleEveryone": "आप `@everyone` रोल को संशोधित नहीं कर सकते।",
+	"moderation.roleManaged":
+		"मैं किसी इंटीग्रेशन द्वारा प्रबंधित रोल जोड़ या हटा नहीं सकता।",
+	"moderation.roleHierarchy":
+		"रोल पदानुक्रम के कारण मैं इस रोल को प्रबंधित नहीं कर सकता।",
 	"moderation.reasonOption": "कारण (वैकल्पिक)",
 	"moderation.reasonLine": "-# **कारण:** {reason}",
 

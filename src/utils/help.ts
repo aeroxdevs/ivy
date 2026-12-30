@@ -1,6 +1,6 @@
-import { Colors, type ContainerBuilder } from "discord.js";
 import fs from "node:fs";
 import path from "node:path";
+import { Colors, type ContainerBuilder } from "discord.js";
 import { type Locale, type TranslationKey, translate } from "@/i18n";
 import {
 	ActionRow,
@@ -32,7 +32,22 @@ interface HelpCategoryInfo {
 export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
 	moderation: {
 		labelKey: "help.category.moderation",
-		commands: ["ban", "unban", "kick", "softban", "mute", "unmute"],
+		commands: [
+			"ban",
+			"unban",
+			"kick",
+			"softban",
+			"mute",
+			"unmute",
+			"purge",
+			"slowmode",
+			"lock",
+			"unlock",
+			"hide",
+			"unhide",
+			"nick",
+			"role",
+		],
 	},
 	utility: {
 		labelKey: "help.category.utility",

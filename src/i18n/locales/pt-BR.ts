@@ -113,6 +113,44 @@ const ptBR: Record<TranslationKey, string> = {
 	"moderation.kicked": "-# **{user}** (`{id}`) foi expulso.",
 	"moderation.softbanned": "-# **{user}** (`{id}`) foi softbanido.",
 
+	"purge.description": "Apagar até 100 mensagens recentes",
+	"purge.amountOption": "Número de mensagens para apagar (1-100)",
+	"slowmode.description": "Definir o modo lento do canal",
+	"slowmode.timeOption": "Duração como 0, off, 10s, 5m ou 1h (máx. 6h)",
+	"lock.description": "Trancar o canal atual para @everyone",
+	"unlock.description": "Destrancar o canal atual para @everyone",
+	"hide.description": "Ocultar o canal atual de @everyone",
+	"unhide.description": "Mostrar o canal atual para @everyone",
+	"nick.description": "Alterar ou redefinir o apelido de um membro",
+	"nick.nameOption": "Novo apelido (deixe vazio para redefinir)",
+	"role.description": "Adicionar ou remover um cargo de um membro",
+	"role.roleOption": "Cargo para alternar",
+	"moderation.purged": "-# **{count}** mensagem(ns) apagada(s).",
+	"moderation.invalidAmount": "Digite um número entre `1` e `100`.",
+	"moderation.noMessages":
+		"Nenhuma mensagem apagável encontrada (mensagens com mais de 14 dias não podem ser apagadas em massa).",
+	"moderation.slowmodeSet": "-# Modo lento definido para **{time}**.",
+	"moderation.slowmodeOff": "-# Modo lento desativado.",
+	"moderation.invalidSlowmode":
+		"Use `0`, `off` ou um tempo como `10s`, `5m` ou `1h`. O máximo é 6 horas.",
+	"moderation.locked": "-# Canal trancado para `@everyone`.",
+	"moderation.unlocked": "-# Canal destrancado para `@everyone`.",
+	"moderation.hidden": "-# Canal ocultado de `@everyone`.",
+	"moderation.unhidden": "-# Canal visível novamente para `@everyone`.",
+	"moderation.channelUnsupported":
+		"Este comando não pode ser usado neste tipo de canal.",
+	"moderation.nickChanged":
+		"-# Apelido de **{user}** alterado para **{nick}**.",
+	"moderation.nickCleared": "-# Apelido de **{user}** redefinido.",
+	"moderation.nickTooLong": "O apelido deve ter 32 caracteres ou menos.",
+	"moderation.roleAdded": "-# Adicionado {role} a **{user}**.",
+	"moderation.roleRemoved": "-# Removido {role} de **{user}**.",
+	"moderation.roleNotFound": "Cargo não encontrado.",
+	"moderation.roleEveryone": "Você não pode modificar o cargo `@everyone`.",
+	"moderation.roleManaged":
+		"Não posso atribuir ou remover um cargo gerenciado por integração.",
+	"moderation.roleHierarchy":
+		"Não posso gerenciar este cargo por causa da hierarquia de cargos.",
 	"moderation.reasonOption": "Motivo (opcional)",
 	"moderation.reasonLine": "-# **Motivo:** {reason}",
 

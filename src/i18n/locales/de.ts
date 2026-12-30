@@ -119,6 +119,44 @@ const de: Record<TranslationKey, string> = {
 	"moderation.kicked": "-# **{user}** (`{id}`) wurde gekickt.",
 	"moderation.softbanned": "-# **{user}** (`{id}`) wurde softgebannt.",
 
+	"purge.description": "Bis zu 100 aktuelle Nachrichten löschen",
+	"purge.amountOption": "Anzahl der zu löschenden Nachrichten (1-100)",
+	"slowmode.description": "Langsammodus für den Kanal festlegen",
+	"slowmode.timeOption": "Dauer wie 0, off, 10s, 5m oder 1h (max. 6h)",
+	"lock.description": "Den aktuellen Kanal für @everyone sperren",
+	"unlock.description": "Den aktuellen Kanal für @everyone entsperren",
+	"hide.description": "Den aktuellen Kanal vor @everyone verbergen",
+	"unhide.description": "Den aktuellen Kanal für @everyone sichtbar machen",
+	"nick.description": "Den Spitznamen eines Mitglieds ändern oder zurücksetzen",
+	"nick.nameOption": "Neuer Spitzname (leer lassen zum Zurücksetzen)",
+	"role.description": "Einem Mitglied eine Rolle hinzufügen oder entfernen",
+	"role.roleOption": "Rolle zum Umschalten",
+	"moderation.purged": "-# **{count}** Nachricht(en) gelöscht.",
+	"moderation.invalidAmount": "Gib eine Zahl zwischen `1` und `100` ein.",
+	"moderation.noMessages":
+		"Keine löschbaren Nachrichten gefunden (Nachrichten älter als 14 Tage können nicht per Massenlöschung entfernt werden).",
+	"moderation.slowmodeSet": "-# Langsammodus auf **{time}** gesetzt.",
+	"moderation.slowmodeOff": "-# Langsammodus deaktiviert.",
+	"moderation.invalidSlowmode":
+		"Verwende `0`, `off` oder eine Zeit wie `10s`, `5m` oder `1h`. Maximum ist 6 Stunden.",
+	"moderation.locked": "-# Kanal für `@everyone` gesperrt.",
+	"moderation.unlocked": "-# Kanal für `@everyone` entsperrt.",
+	"moderation.hidden": "-# Kanal vor `@everyone` verborgen.",
+	"moderation.unhidden": "-# Kanal für `@everyone` wieder sichtbar gemacht.",
+	"moderation.channelUnsupported":
+		"Dieser Befehl kann in diesem Kanaltyp nicht verwendet werden.",
+	"moderation.nickChanged":
+		"-# Spitzname von **{user}** zu **{nick}** geändert.",
+	"moderation.nickCleared": "-# Spitzname von **{user}** zurückgesetzt.",
+	"moderation.nickTooLong": "Der Spitzname darf maximal 32 Zeichen lang sein.",
+	"moderation.roleAdded": "-# {role} zu **{user}** hinzugefügt.",
+	"moderation.roleRemoved": "-# {role} von **{user}** entfernt.",
+	"moderation.roleNotFound": "Rolle nicht gefunden.",
+	"moderation.roleEveryone": "Du kannst die Rolle `@everyone` nicht ändern.",
+	"moderation.roleManaged":
+		"Ich kann keine verwaltete Integrationsrolle zuweisen oder entfernen.",
+	"moderation.roleHierarchy":
+		"Ich kann diese Rolle wegen der Rollenhierarchie nicht verwalten.",
 	"moderation.reasonOption": "Grund (optional)",
 	"moderation.reasonLine": "-# **Grund:** {reason}",
 

@@ -120,6 +120,43 @@ const fr: Record<TranslationKey, string> = {
 	"moderation.kicked": "-# **{user}** (`{id}`) a été expulsé.",
 	"moderation.softbanned": "-# **{user}** (`{id}`) a été softbanni.",
 
+	"purge.description": "Supprimer jusqu'à 100 messages récents",
+	"purge.amountOption": "Nombre de messages à supprimer (1-100)",
+	"slowmode.description": "Définir le mode lent du salon",
+	"slowmode.timeOption": "Durée comme 0, off, 10s, 5m ou 1h (max 6h)",
+	"lock.description": "Verrouiller le salon actuel pour @everyone",
+	"unlock.description": "Déverrouiller le salon actuel pour @everyone",
+	"hide.description": "Masquer le salon actuel à @everyone",
+	"unhide.description": "Afficher le salon actuel à @everyone",
+	"nick.description": "Modifier ou réinitialiser le pseudo d'un membre",
+	"nick.nameOption": "Nouveau pseudo (laisser vide pour réinitialiser)",
+	"role.description": "Ajouter ou retirer un rôle à un membre",
+	"role.roleOption": "Rôle à basculer",
+	"moderation.purged": "-# **{count}** message(s) supprimé(s).",
+	"moderation.invalidAmount": "Entrez un nombre entre `1` et `100`.",
+	"moderation.noMessages":
+		"Aucun message supprimable trouvé (les messages de plus de 14 jours ne peuvent pas être supprimés en masse).",
+	"moderation.slowmodeSet": "-# Mode lent défini sur **{time}**.",
+	"moderation.slowmodeOff": "-# Mode lent désactivé.",
+	"moderation.invalidSlowmode":
+		"Utilisez `0`, `off` ou une durée comme `10s`, `5m` ou `1h`. Maximum : 6 heures.",
+	"moderation.locked": "-# Salon verrouillé pour `@everyone`.",
+	"moderation.unlocked": "-# Salon déverrouillé pour `@everyone`.",
+	"moderation.hidden": "-# Salon masqué pour `@everyone`.",
+	"moderation.unhidden": "-# Salon de nouveau visible pour `@everyone`.",
+	"moderation.channelUnsupported":
+		"Cette commande ne peut pas être utilisée dans ce type de salon.",
+	"moderation.nickChanged": "-# Pseudo de **{user}** changé en **{nick}**.",
+	"moderation.nickCleared": "-# Pseudo de **{user}** réinitialisé.",
+	"moderation.nickTooLong": "Le pseudo doit contenir 32 caractères maximum.",
+	"moderation.roleAdded": "-# {role} ajouté à **{user}**.",
+	"moderation.roleRemoved": "-# {role} retiré de **{user}**.",
+	"moderation.roleNotFound": "Rôle introuvable.",
+	"moderation.roleEveryone": "Vous ne pouvez pas modifier le rôle `@everyone`.",
+	"moderation.roleManaged":
+		"Je ne peux pas attribuer ou retirer un rôle géré par une intégration.",
+	"moderation.roleHierarchy":
+		"Je ne peux pas gérer ce rôle en raison de la hiérarchie des rôles.",
 	"moderation.reasonOption": "Raison (facultatif)",
 	"moderation.reasonLine": "-# **Raison :** {reason}",
 

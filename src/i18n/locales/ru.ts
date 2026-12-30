@@ -114,6 +114,43 @@ const ru: Record<TranslationKey, string> = {
 	"moderation.kicked": "-# **{user}** (`{id}`) был кикнут.",
 	"moderation.softbanned": "-# **{user}** (`{id}`) был softban.",
 
+	"purge.description": "Удалить до 100 последних сообщений",
+	"purge.amountOption": "Количество сообщений для удаления (1-100)",
+	"slowmode.description": "Установить медленный режим канала",
+	"slowmode.timeOption":
+		"Длительность, например 0, off, 10s, 5m или 1h (макс. 6h)",
+	"lock.description": "Закрыть текущий канал для @everyone",
+	"unlock.description": "Открыть текущий канал для @everyone",
+	"hide.description": "Скрыть текущий канал от @everyone",
+	"unhide.description": "Показать текущий канал для @everyone",
+	"nick.description": "Изменить или сбросить никнейм участника",
+	"nick.nameOption": "Новый никнейм (оставьте пустым для сброса)",
+	"role.description": "Выдать или снять роль у участника",
+	"role.roleOption": "Роль для переключения",
+	"moderation.purged": "-# Удалено **{count}** сообщений.",
+	"moderation.invalidAmount": "Введите число от `1` до `100`.",
+	"moderation.noMessages":
+		"Удаляемых сообщений не найдено (сообщения старше 14 дней нельзя удалять массово).",
+	"moderation.slowmodeSet": "-# Медленный режим установлен на **{time}**.",
+	"moderation.slowmodeOff": "-# Медленный режим отключён.",
+	"moderation.invalidSlowmode":
+		"Используйте `0`, `off` или время вроде `10s`, `5m` или `1h`. Максимум — 6 часов.",
+	"moderation.locked": "-# Канал закрыт для `@everyone`.",
+	"moderation.unlocked": "-# Канал открыт для `@everyone`.",
+	"moderation.hidden": "-# Канал скрыт от `@everyone`.",
+	"moderation.unhidden": "-# Канал снова видим для `@everyone`.",
+	"moderation.channelUnsupported": "Эта команда недоступна в этом типе канала.",
+	"moderation.nickChanged": "-# Никнейм **{user}** изменён на **{nick}**.",
+	"moderation.nickCleared": "-# Никнейм **{user}** сброшен.",
+	"moderation.nickTooLong": "Никнейм должен быть не длиннее 32 символов.",
+	"moderation.roleAdded": "-# Выдана роль {role} участнику **{user}**.",
+	"moderation.roleRemoved": "-# Снята роль {role} у участника **{user}**.",
+	"moderation.roleNotFound": "Роль не найдена.",
+	"moderation.roleEveryone": "Вы не можете изменять роль `@everyone`.",
+	"moderation.roleManaged":
+		"Нельзя выдавать или снимать роль, управляемую интеграцией.",
+	"moderation.roleHierarchy":
+		"Невозможно управлять этой ролью из-за иерархии ролей.",
 	"moderation.reasonOption": "Причина (необязательно)",
 	"moderation.reasonLine": "-# **Причина:** {reason}",
 

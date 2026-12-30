@@ -114,6 +114,44 @@ const ko: Record<TranslationKey, string> = {
 	"moderation.softbanned":
 		"-# **{user}** (`{id}`) 사용자가 소프트 차단되었습니다.",
 
+	"purge.description": "최근 메시지를 최대 100개까지 삭제합니다",
+	"purge.amountOption": "삭제할 메시지 수 (1-100)",
+	"slowmode.description": "채널의 슬로우모드를 설정합니다",
+	"slowmode.timeOption": "0, off, 10s, 5m, 1h 같은 시간 (최대 6h)",
+	"lock.description": "@everyone 에 대해 현재 채널을 잠급니다",
+	"unlock.description": "@everyone 에 대해 현재 채널의 잠금을 해제합니다",
+	"hide.description": "@everyone 에게서 현재 채널을 숨깁니다",
+	"unhide.description": "@everyone 에게 현재 채널을 다시 표시합니다",
+	"nick.description": "멤버의 별명을 변경하거나 초기화합니다",
+	"nick.nameOption": "새 별명 (초기화하려면 비워 두세요)",
+	"role.description": "멤버에게 역할을 추가하거나 제거합니다",
+	"role.roleOption": "전환할 역할",
+	"moderation.purged": "-# 메시지 **{count}**개를 삭제했습니다.",
+	"moderation.invalidAmount": "`1`에서 `100` 사이의 숫자를 입력하세요.",
+	"moderation.noMessages":
+		"삭제할 수 있는 메시지가 없습니다 (14일이 지난 메시지는 일괄 삭제할 수 없습니다).",
+	"moderation.slowmodeSet": "-# 슬로우모드를 **{time}**(으)로 설정했습니다.",
+	"moderation.slowmodeOff": "-# 슬로우모드를 비활성화했습니다.",
+	"moderation.invalidSlowmode":
+		"`0`, `off` 또는 `10s`, `5m`, `1h` 같은 시간을 사용하세요. 최대 6시간입니다.",
+	"moderation.locked": "-# `@everyone`에 대해 채널을 잠갔습니다.",
+	"moderation.unlocked": "-# `@everyone`에 대해 채널 잠금을 해제했습니다.",
+	"moderation.hidden": "-# `@everyone`에게서 채널을 숨겼습니다.",
+	"moderation.unhidden": "-# `@everyone`에게 채널을 다시 표시했습니다.",
+	"moderation.channelUnsupported":
+		"이 명령어는 이 채널 유형에서 사용할 수 없습니다.",
+	"moderation.nickChanged":
+		"-# **{user}**의 별명을 **{nick}**(으)로 변경했습니다.",
+	"moderation.nickCleared": "-# **{user}**의 별명을 초기화했습니다.",
+	"moderation.nickTooLong": "별명은 32자 이하여야 합니다.",
+	"moderation.roleAdded": "-# **{user}**에게 {role} 역할을 추가했습니다.",
+	"moderation.roleRemoved": "-# **{user}**에게서 {role} 역할을 제거했습니다.",
+	"moderation.roleNotFound": "역할을 찾을 수 없습니다.",
+	"moderation.roleEveryone": "`@everyone` 역할은 수정할 수 없습니다.",
+	"moderation.roleManaged":
+		"연동 서비스에서 관리하는 역할은 추가하거나 제거할 수 없습니다.",
+	"moderation.roleHierarchy":
+		"역할 계층 구조 때문에 이 역할을 관리할 수 없습니다.",
 	"moderation.reasonOption": "사유 (선택)",
 	"moderation.reasonLine": "-# **사유:** {reason}",
 

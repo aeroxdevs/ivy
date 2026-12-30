@@ -1,16 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { type Client, PermissionFlagsBits } from "discord.js";
 import type { ApplicationCommand, Collection } from "discord.js";
+import { type Client, PermissionFlagsBits } from "discord.js";
+import { deployGlobal, devIds, guildId } from "@/config/env";
+import { validateCooldown } from "@/services/permissions";
 import type {
+	CommandPermission,
+	ContextMenuCommandInstance,
 	PrefixCommandInstance,
 	SlashCommandInstance,
-	ContextMenuCommandInstance,
-	CommandPermission,
 } from "@/types/commands";
-import { deployGlobal, guildId, devIds } from "@/config/env";
-import { validateCooldown } from "@/services/permissions";
 import logger from "@/utils/logger";
 
 const permissionValues: CommandPermission[] = [

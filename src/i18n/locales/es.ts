@@ -116,6 +116,43 @@ const es: Record<TranslationKey, string> = {
 	"moderation.kicked": "-# **{user}** (`{id}`) ha sido expulsado.",
 	"moderation.softbanned": "-# **{user}** (`{id}`) ha sido softbaneado.",
 
+	"purge.description": "Eliminar hasta 100 mensajes recientes",
+	"purge.amountOption": "Número de mensajes a eliminar (1-100)",
+	"slowmode.description": "Establecer el modo lento del canal",
+	"slowmode.timeOption": "Duración como 0, off, 10s, 5m o 1h (máx. 6h)",
+	"lock.description": "Bloquear el canal actual para @everyone",
+	"unlock.description": "Desbloquear el canal actual para @everyone",
+	"hide.description": "Ocultar el canal actual a @everyone",
+	"unhide.description": "Mostrar el canal actual a @everyone",
+	"nick.description": "Cambiar o restablecer el apodo de un miembro",
+	"nick.nameOption": "Nuevo apodo (déjalo vacío para restablecer)",
+	"role.description": "Añadir o quitar un rol a un miembro",
+	"role.roleOption": "Rol para alternar",
+	"moderation.purged": "-# Se eliminaron **{count}** mensaje(s).",
+	"moderation.invalidAmount": "Introduce un número entre `1` y `100`.",
+	"moderation.noMessages":
+		"No se encontraron mensajes eliminables (los mensajes con más de 14 días no se pueden eliminar en masa).",
+	"moderation.slowmodeSet": "-# Modo lento establecido en **{time}**.",
+	"moderation.slowmodeOff": "-# Modo lento desactivado.",
+	"moderation.invalidSlowmode":
+		"Usa `0`, `off` o un tiempo como `10s`, `5m` o `1h`. El máximo es 6 horas.",
+	"moderation.locked": "-# Canal bloqueado para `@everyone`.",
+	"moderation.unlocked": "-# Canal desbloqueado para `@everyone`.",
+	"moderation.hidden": "-# Canal ocultado a `@everyone`.",
+	"moderation.unhidden": "-# Canal visible de nuevo para `@everyone`.",
+	"moderation.channelUnsupported":
+		"Este comando no se puede usar en este tipo de canal.",
+	"moderation.nickChanged": "-# Se cambió el apodo de **{user}** a **{nick}**.",
+	"moderation.nickCleared": "-# Se restableció el apodo de **{user}**.",
+	"moderation.nickTooLong": "El apodo debe tener 32 caracteres o menos.",
+	"moderation.roleAdded": "-# Se añadió {role} a **{user}**.",
+	"moderation.roleRemoved": "-# Se quitó {role} de **{user}**.",
+	"moderation.roleNotFound": "Rol no encontrado.",
+	"moderation.roleEveryone": "No puedes modificar el rol `@everyone`.",
+	"moderation.roleManaged":
+		"No puedo asignar ni quitar un rol gestionado por una integración.",
+	"moderation.roleHierarchy":
+		"No puedo gestionar este rol debido a la jerarquía de roles.",
 	"moderation.reasonOption": "Razón (opcional)",
 	"moderation.reasonLine": "-# **Razón:** {reason}",
 

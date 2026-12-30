@@ -113,6 +113,43 @@ const pl: Record<TranslationKey, string> = {
 	"moderation.kicked": "-# **{user}** (`{id}`) został wyrzucony.",
 	"moderation.softbanned": "-# **{user}** (`{id}`) został softbanowany.",
 
+	"purge.description": "Usuń do 100 ostatnich wiadomości",
+	"purge.amountOption": "Liczba wiadomości do usunięcia (1-100)",
+	"slowmode.description": "Ustaw tryb powolny na kanale",
+	"slowmode.timeOption": "Czas jak 0, off, 10s, 5m lub 1h (maks. 6h)",
+	"lock.description": "Zablokuj bieżący kanał dla @everyone",
+	"unlock.description": "Odblokuj bieżący kanał dla @everyone",
+	"hide.description": "Ukryj bieżący kanał przed @everyone",
+	"unhide.description": "Odkryj bieżący kanał dla @everyone",
+	"nick.description": "Zmień lub zresetuj pseudonim członka",
+	"nick.nameOption": "Nowy pseudonim (zostaw puste, aby zresetować)",
+	"role.description": "Dodaj lub usuń rolę członkowi",
+	"role.roleOption": "Rola do przełączenia",
+	"moderation.purged": "-# Usunięto **{count}** wiadomości.",
+	"moderation.invalidAmount": "Podaj liczbę od `1` do `100`.",
+	"moderation.noMessages":
+		"Nie znaleziono wiadomości do usunięcia (wiadomości starszych niż 14 dni nie można usuwać masowo).",
+	"moderation.slowmodeSet": "-# Tryb powolny ustawiony na **{time}**.",
+	"moderation.slowmodeOff": "-# Tryb powolny wyłączony.",
+	"moderation.invalidSlowmode":
+		"Użyj `0`, `off` lub czasu jak `10s`, `5m` albo `1h`. Maksimum to 6 godzin.",
+	"moderation.locked": "-# Kanał zablokowany dla `@everyone`.",
+	"moderation.unlocked": "-# Kanał odblokowany dla `@everyone`.",
+	"moderation.hidden": "-# Kanał ukryty przed `@everyone`.",
+	"moderation.unhidden": "-# Kanał ponownie widoczny dla `@everyone`.",
+	"moderation.channelUnsupported":
+		"Tej komendy nie można użyć na tym typie kanału.",
+	"moderation.nickChanged": "-# Zmieniono pseudonim **{user}** na **{nick}**.",
+	"moderation.nickCleared": "-# Zresetowano pseudonim **{user}**.",
+	"moderation.nickTooLong": "Pseudonim może mieć maksymalnie 32 znaki.",
+	"moderation.roleAdded": "-# Dodano {role} do **{user}**.",
+	"moderation.roleRemoved": "-# Usunięto {role} od **{user}**.",
+	"moderation.roleNotFound": "Nie znaleziono roli.",
+	"moderation.roleEveryone": "Nie możesz modyfikować roli `@everyone`.",
+	"moderation.roleManaged":
+		"Nie mogę przypisać ani usunąć roli zarządzanej przez integrację.",
+	"moderation.roleHierarchy":
+		"Nie mogę zarządzać tą rolą ze względu na hierarchię ról.",
 	"moderation.reasonOption": "Powód (opcjonalnie)",
 	"moderation.reasonLine": "-# **Powód:** {reason}",
 

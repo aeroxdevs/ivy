@@ -1,5 +1,5 @@
-import type { Event } from "@/types/events";
 import LastMessage from "@/models/LastMessage";
+import type { Event } from "@/types/events";
 
 export default {
 	async execute(message) {

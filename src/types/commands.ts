@@ -1,12 +1,12 @@
 import type {
-	Client,
-	Message,
 	ChatInputCommandInteraction,
+	Client,
+	ContextMenuCommandBuilder,
 	ContextMenuCommandInteraction,
+	Message,
 	SlashCommandBuilder,
 	SlashCommandOptionsOnlyBuilder,
 	SlashCommandSubcommandsOnlyBuilder,
-	ContextMenuCommandBuilder,
 } from "discord.js";
 
 export type CommandPermission = "dev" | "admin" | "staff" | "member";

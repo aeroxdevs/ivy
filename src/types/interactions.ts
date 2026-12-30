@@ -1,15 +1,15 @@
-import type { CooldownConfig } from "@/types/commands";
 import type {
-	ButtonInteraction,
-	ModalSubmitInteraction,
 	AnySelectMenuInteraction,
-	StringSelectMenuInteraction,
-	UserSelectMenuInteraction,
-	RoleSelectMenuInteraction,
-	MentionableSelectMenuInteraction,
+	ButtonInteraction,
 	ChannelSelectMenuInteraction,
 	Client,
+	MentionableSelectMenuInteraction,
+	ModalSubmitInteraction,
+	RoleSelectMenuInteraction,
+	StringSelectMenuInteraction,
+	UserSelectMenuInteraction,
 } from "discord.js";
+import type { CooldownConfig } from "@/types/commands";
 
 export type InteractionParams = string[];
 

@@ -115,6 +115,46 @@ const ja: Record<TranslationKey, string> = {
 	"moderation.kicked": "-# **{user}** (`{id}`) はキックされました。",
 	"moderation.softbanned": "-# **{user}** (`{id}`) はソフトBANされました。",
 
+	"purge.description": "最近のメッセージを最大100件削除します",
+	"purge.amountOption": "削除するメッセージ数 (1-100)",
+	"slowmode.description": "チャンネルの低速モードを設定します",
+	"slowmode.timeOption": "0, off, 10s, 5m, 1h などの時間 (最大6h)",
+	"lock.description": "@everyone に対して現在のチャンネルをロックします",
+	"unlock.description":
+		"@everyone に対して現在のチャンネルのロックを解除します",
+	"hide.description": "@everyone から現在のチャンネルを非表示にします",
+	"unhide.description": "@everyone に現在のチャンネルを表示します",
+	"nick.description": "メンバーのニックネームを変更またはリセットします",
+	"nick.nameOption": "新しいニックネーム (空欄でリセット)",
+	"role.description": "メンバーにロールを付与または解除します",
+	"role.roleOption": "切り替えるロール",
+	"moderation.purged": "-# **{count}** 件のメッセージを削除しました。",
+	"moderation.invalidAmount": "`1` から `100` の間の数値を入力してください。",
+	"moderation.noMessages":
+		"削除可能なメッセージが見つかりませんでした (14日より古いメッセージは一括削除できません)。",
+	"moderation.slowmodeSet": "-# 低速モードを **{time}** に設定しました。",
+	"moderation.slowmodeOff": "-# 低速モードを無効にしました。",
+	"moderation.invalidSlowmode":
+		"`0`、`off`、または `10s`、`5m`、`1h` のような時間を指定してください。最大は6時間です。",
+	"moderation.locked": "-# `@everyone` に対してチャンネルをロックしました。",
+	"moderation.unlocked":
+		"-# `@everyone` に対してチャンネルのロックを解除しました。",
+	"moderation.hidden": "-# `@everyone` からチャンネルを非表示にしました。",
+	"moderation.unhidden": "-# `@everyone` にチャンネルを再表示しました。",
+	"moderation.channelUnsupported":
+		"このコマンドはこのチャンネルタイプでは使用できません。",
+	"moderation.nickChanged":
+		"-# **{user}** のニックネームを **{nick}** に変更しました。",
+	"moderation.nickCleared": "-# **{user}** のニックネームをリセットしました。",
+	"moderation.nickTooLong": "ニックネームは32文字以内にしてください。",
+	"moderation.roleAdded": "-# **{user}** に {role} を付与しました。",
+	"moderation.roleRemoved": "-# **{user}** から {role} を解除しました。",
+	"moderation.roleNotFound": "ロールが見つかりません。",
+	"moderation.roleEveryone": "`@everyone` ロールは変更できません。",
+	"moderation.roleManaged":
+		"連携サービスが管理するロールは付与・解除できません。",
+	"moderation.roleHierarchy":
+		"ロールの階層のため、このロールを管理できません。",
 	"moderation.reasonOption": "理由（任意）",
 	"moderation.reasonLine": "-# **理由:** {reason}",
 

@@ -1,11 +1,11 @@
 import {
-	SlashCommandBuilder,
-	EmbedBuilder,
 	type ColorResolvable,
+	EmbedBuilder,
+	SlashCommandBuilder,
 } from "discord.js";
-import type { SlashCommand } from "@/types/commands";
-import { LOCALES, LOCALE_NAMES, isLocale, localize, translate } from "@/i18n";
+import { isLocale, LOCALE_NAMES, LOCALES, localize, translate } from "@/i18n";
 import { changeLocale, resolveLocale } from "@/services/locale";
+import type { SlashCommand } from "@/types/commands";
 
 export default {
 	data: new SlashCommandBuilder()
