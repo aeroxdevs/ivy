@@ -1,12 +1,11 @@
 import {
-  ContainerBuilder,
   EmbedBuilder,
   MessageFlags,
   PermissionFlagsBits,
-  TextDisplayBuilder,
   escapeMarkdown,
   type ChatInputCommandInteraction,
   type Client,
+  type ContainerBuilder,
   type Guild,
   type GuildMember,
   type Message,
@@ -14,6 +13,7 @@ import {
 } from 'discord.js'
 import { translate, type Locale, type TranslationKey } from '@/i18n'
 import { resolveLocale } from '@/services/locale'
+import { baseContainer, TextDisplay } from '@/utils/components'
 import { UTILITY_COLOR } from '@/utils/utility'
 
 export type ModerationAction = 'ban' | 'unban' | 'kick' | 'softban' | 'mute' | 'unmute'
@@ -95,9 +95,7 @@ function buildModerationContainer(
     lines.push(translate(locale, 'moderation.reasonLine', { reason: options.reason }))
   }
 
-  return new ContainerBuilder()
-    .setAccentColor(UTILITY_COLOR)
-    .addTextDisplayComponents(new TextDisplayBuilder().setContent(lines.join('\n')))
+  return baseContainer([TextDisplay(lines.join('\n'))], UTILITY_COLOR)
 }
 
 async function fetchMember(guild: Guild, userId: string): Promise<GuildMember | null> {
@@ -138,7 +136,7 @@ async function performModeration(
   if (!actor.permissions.has(flag)) return { ok: false, key: 'moderation.permission' }
 
   const me = guild.members.me ?? (await guild.members.fetchMe().catch(() => null))
-  if (!me || !me.permissions.has(flag)) return { ok: false, key: 'moderation.botPermission' }
+  if (!me?.permissions.has(flag)) return { ok: false, key: 'moderation.botPermission' }
 
   const { user, member } = target
 

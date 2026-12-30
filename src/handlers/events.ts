@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { pathToFileURL } from 'url'
-import { Events, Client } from 'discord.js'
+import { Events, type Client } from 'discord.js'
 import logger from '@/utils/logger'
 
 interface LoadError {
