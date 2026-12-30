@@ -1,9 +1,9 @@
 import fs from 'fs'
 import path from 'path'
 import { pathToFileURL } from 'url'
-import { Client, PermissionFlagsBits } from 'discord.js'
+import { type Client, PermissionFlagsBits } from 'discord.js'
 import type { ApplicationCommand, Collection } from 'discord.js'
-import {
+import type {
   PrefixCommandInstance,
   SlashCommandInstance,
   ContextMenuCommandInstance,
@@ -111,9 +111,9 @@ async function loadCommands(type: CommandType, rootDir: string): Promise<LoadedC
 
   const unique = dedupeCommands(type, results, errors)
 
-  errors.forEach(({ file, reason }) =>
+  for (const { file, reason } of errors) {
     logger.warn(`Failed to load ${type} command`, { file, reason })
-  )
+  }
 
   const loaded = unique.length
   const label = total === 1 ? 'command' : 'commands'

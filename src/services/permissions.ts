@@ -99,9 +99,11 @@ export function checkCooldown(options: {
         ? `guild:${guildId ?? 'dm'}`
         : `user:${userId}`
 
-  if (!cooldowns.has(command)) cooldowns.set(command, new Map())
-
-  const timestamps = cooldowns.get(command)!
+  let timestamps = cooldowns.get(command)
+  if (!timestamps) {
+    timestamps = new Map()
+    cooldowns.set(command, timestamps)
+  }
   const now = Date.now()
   const expiry = timestamps.get(bucket)
 
