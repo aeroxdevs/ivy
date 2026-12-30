@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
 import type { Client } from "discord.js";
+import mongoose from "mongoose";
 import logger from "@/utils/logger";
 
 let isShuttingDown = false;

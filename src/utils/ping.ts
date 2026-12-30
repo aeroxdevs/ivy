@@ -1,5 +1,5 @@
 import { Colors, type ContainerBuilder } from "discord.js";
-import { translate, type Locale } from "@/i18n";
+import { type Locale, translate } from "@/i18n";
 import {
 	baseContainer,
 	baseSection,

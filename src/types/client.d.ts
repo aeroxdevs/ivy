@@ -1,13 +1,13 @@
-import { Collection } from "discord.js";
+import type { Collection } from "discord.js";
 import type {
+	ContextMenuCommandInstance,
 	PrefixCommandInstance,
 	SlashCommandInstance,
-	ContextMenuCommandInstance,
 } from "@/types/commands";
 import type {
+	AnySelectMenuHandler,
 	ButtonHandler,
 	ModalHandler,
-	AnySelectMenuHandler,
 } from "@/types/interactions";
 
 declare module "discord.js" {

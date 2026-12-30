@@ -1,7 +1,7 @@
 import { MessageFlags } from "discord.js";
-import type { Event } from "@/types/events";
 import { resolveLocale } from "@/services/locale";
 import { resolvePrefix } from "@/services/prefix";
+import type { Event } from "@/types/events";
 import { buildPrefixMentionContainer } from "@/utils/prefix";
 
 export default {

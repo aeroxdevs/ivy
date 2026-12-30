@@ -119,6 +119,43 @@ const de: Record<TranslationKey, string> = {
 	"moderation.kicked": "-# **{user}** (`{id}`) wurde gekickt.",
 	"moderation.softbanned": "-# **{user}** (`{id}`) wurde softgebannt.",
 
+	"purge.description": "Delete up to 100 recent messages",
+	"purge.amountOption": "Number of messages to delete (1-100)",
+	"slowmode.description": "Set channel slowmode duration",
+	"slowmode.timeOption": "Duration like 0, off, 10s, 5m, or 1h (max 6h)",
+	"lock.description": "Lock the current channel for @everyone",
+	"unlock.description": "Unlock the current channel for @everyone",
+	"hide.description": "Hide the current channel from @everyone",
+	"unhide.description": "Unhide the current channel from @everyone",
+	"nick.description": "Change or reset a member's nickname",
+	"nick.nameOption": "New nickname (leave empty to reset)",
+	"role.description": "Add or remove a role from a member",
+	"role.roleOption": "Role to toggle",
+	"moderation.purged": "-# Deleted **{count}** message(s).",
+	"moderation.invalidAmount": "Enter a number between `1` and `100`.",
+	"moderation.noMessages":
+		"No deletable messages found (messages older than 14 days cannot be bulk deleted).",
+	"moderation.slowmodeSet": "-# Slowmode set to **{time}**.",
+	"moderation.slowmodeOff": "-# Slowmode disabled.",
+	"moderation.invalidSlowmode":
+		"Use `0`, `off`, or a time like `10s`, `5m`, or `1h`. Maximum is 6 hours.",
+	"moderation.locked": "-# Channel locked for `@everyone`.",
+	"moderation.unlocked": "-# Channel unlocked for `@everyone`.",
+	"moderation.hidden": "-# Channel hidden from `@everyone`.",
+	"moderation.unhidden": "-# Channel unhidden for `@everyone`.",
+	"moderation.channelUnsupported":
+		"This command cannot be used in this channel type.",
+	"moderation.nickChanged": "-# Changed **{user}**'s nickname to **{nick}**.",
+	"moderation.nickCleared": "-# Reset **{user}**'s nickname.",
+	"moderation.nickTooLong": "Nickname must be 32 characters or fewer.",
+	"moderation.roleAdded": "-# Added {role} to **{user}**.",
+	"moderation.roleRemoved": "-# Removed {role} from **{user}**.",
+	"moderation.roleNotFound": "Role not found.",
+	"moderation.roleEveryone": "You cannot modify the `@everyone` role.",
+	"moderation.roleManaged":
+		"I cannot assign or remove a managed integration role.",
+	"moderation.roleHierarchy":
+		"I cannot manage this role because of role hierarchy.",
 	"moderation.reasonOption": "Grund (optional)",
 	"moderation.reasonLine": "-# **Grund:** {reason}",
 

@@ -1,15 +1,15 @@
-import { PermissionFlagsBits, GuildMember } from "discord.js";
 import type {
-	GuildMember as GuildMemberType,
 	ChatInputCommandInteraction,
+	GuildMember as GuildMemberType,
 } from "discord.js";
+import { GuildMember, PermissionFlagsBits } from "discord.js";
+import { devIds } from "@/config/env";
+import { getGuildConfig } from "@/services/guild";
 import type {
 	CommandPermission,
 	CooldownConfig,
 	CooldownOptions,
 } from "@/types/commands";
-import { getGuildConfig } from "@/services/guild";
-import { devIds } from "@/config/env";
 
 export interface PermissionContext {
 	member: GuildMemberType | ChatInputCommandInteraction["member"];

@@ -1,9 +1,9 @@
 import {
 	DEFAULT_LOCALE,
 	isLocale,
-	translate,
 	type Locale,
 	type TranslationKey,
+	translate,
 } from "@/i18n";
 import { getGuildConfig, setGuildLocale } from "@/services/guild";
 

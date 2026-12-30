@@ -1,8 +1,8 @@
 import { EmbedBuilder } from "discord.js";
-import type { Event } from "@/types/events";
-import { hasPermission, checkCooldown } from "@/services/permissions";
-import { translate, type TranslationKey } from "@/i18n";
+import { type TranslationKey, translate } from "@/i18n";
 import { resolveLocale } from "@/services/locale";
+import { checkCooldown, hasPermission } from "@/services/permissions";
+import type { Event } from "@/types/events";
 import logger from "@/utils/logger";
 
 const PERMISSION_KEYS: Record<string, TranslationKey | null> = {
