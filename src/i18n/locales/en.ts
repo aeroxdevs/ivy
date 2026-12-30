@@ -78,6 +78,9 @@ const en = {
   'userinfo.status.offline': 'Offline',
 
   'mute.description': 'Mute a member',
+  'mute.helpDescription':
+    'Restrict a user from speaking for a duration with an optional reason text.',
+  'mute.permissionName': 'Moderate Members',
   'mute.usage': 'Use `{prefix}mute @user or user id (reason)`',
   'mute.optionUser': 'Member to mute',
   'mute.optionReason': 'Reason for the mute',
@@ -89,6 +92,11 @@ const en = {
   'mute.successReason': 'Muted {user} for 28 days. Reason: {reason}',
 
   'help.description': 'View the command list',
+  'help.command.title': 'Command: {command}',
+  'help.command.expand': 'Expand to reveal additional content.',
+  'help.command.aliases': 'Aliases',
+  'help.command.permissions': 'Permissions',
+  'help.command.syntax': 'Syntax: {syntax}',
   'help.placeholder': 'Select a category',
   'help.category.moderation': 'Moderation',
   'help.category.utility': 'Utility',

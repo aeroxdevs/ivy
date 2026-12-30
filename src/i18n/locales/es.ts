@@ -80,6 +80,9 @@ const es: Record<TranslationKey, string> = {
   'userinfo.status.offline': 'Desconectado',
 
   'mute.description': 'Silenciar a un miembro',
+  'mute.helpDescription':
+    'Restringe a un usuario de hablar durante un tiempo con un motivo opcional.',
+  'mute.permissionName': 'Silenciar miembros',
   'mute.usage': 'Usa `{prefix}mute @usuario o ID de usuario (motivo)`',
   'mute.optionUser': 'Miembro a silenciar',
   'mute.optionReason': 'Motivo del silencio',
@@ -91,6 +94,11 @@ const es: Record<TranslationKey, string> = {
   'mute.successReason': '{user} ha sido silenciado durante 28 días. Motivo: {reason}',
 
   'help.description': 'Ver la lista de comandos',
+  'help.command.title': 'Comando: {command}',
+  'help.command.expand': 'Expande para ver contenido adicional.',
+  'help.command.aliases': 'Alias',
+  'help.command.permissions': 'Permisos',
+  'help.command.syntax': 'Sintaxis: {syntax}',
   'help.placeholder': 'Selecciona una categoría',
   'help.category.moderation': 'Moderación',
   'help.category.utility': 'Utilidades',

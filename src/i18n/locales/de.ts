@@ -80,6 +80,9 @@ const de: Record<TranslationKey, string> = {
   'userinfo.status.offline': 'Offline',
 
   'mute.description': 'Ein Mitglied stummschalten',
+  'mute.helpDescription':
+    'Beschränke einen Benutzer mit optionalem Grund für eine Dauer beim Sprechen.',
+  'mute.permissionName': 'Mitglieder stummschalten',
   'mute.usage': 'Nutze `{prefix}mute @Benutzer oder Benutzer-ID (Grund)`',
   'mute.optionUser': 'Mitglied, das stummgeschaltet wird',
   'mute.optionReason': 'Grund für die Stummschaltung',
@@ -92,6 +95,11 @@ const de: Record<TranslationKey, string> = {
   'mute.successReason': '{user} wurde für 28 Tage stummgeschaltet. Grund: {reason}',
 
   'help.description': 'Befehlsliste anzeigen',
+  'help.command.title': 'Befehl: {command}',
+  'help.command.expand': 'Erweitern, um weitere Inhalte zu sehen.',
+  'help.command.aliases': 'Aliase',
+  'help.command.permissions': 'Berechtigungen',
+  'help.command.syntax': 'Syntax: {syntax}',
   'help.placeholder': 'Wähle eine Kategorie',
   'help.category.moderation': 'Moderation',
   'help.category.utility': 'Dienstprogramme',

@@ -81,6 +81,9 @@ const fr: Record<TranslationKey, string> = {
   'userinfo.status.offline': 'Hors ligne',
 
   'mute.description': 'Rendre un membre muet',
+  'mute.helpDescription':
+    'Empêche un utilisateur de parler pendant une durée, avec un motif facultatif.',
+  'mute.permissionName': 'Rendre les membres muets',
   'mute.usage': 'Utilise `{prefix}mute @utilisateur ou ID utilisateur (raison)`',
   'mute.optionUser': 'Membre à rendre muet',
   'mute.optionReason': 'Raison du mute',
@@ -93,6 +96,11 @@ const fr: Record<TranslationKey, string> = {
   'mute.successReason': '{user} a été rendu muet pendant 28 jours. Raison : {reason}',
 
   'help.description': 'Voir la liste des commandes',
+  'help.command.title': 'Commande : {command}',
+  'help.command.expand': 'Développe pour afficher plus de contenu.',
+  'help.command.aliases': 'Alias',
+  'help.command.permissions': 'Permissions',
+  'help.command.syntax': 'Syntaxe : {syntax}',
   'help.placeholder': 'Choisis une catégorie',
   'help.category.moderation': 'Modération',
   'help.category.utility': 'Utilitaires',
