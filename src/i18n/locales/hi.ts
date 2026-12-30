@@ -87,7 +87,7 @@ const hi: Record<TranslationKey, string> = {
   'unmute.description': 'सदस्य का टाइमआउट हटाएँ',
   'moderation.banned': '-# **{user}** (`{id}`) को बैन कर दिया गया है।',
   'moderation.unbanned': '-# **{user}** (`{id}`) को अनबैन कर दिया गया है।',
-  'moderation.muted': '-# **{user}** (`{id}`) को म्यूट कर दिया गया है।',
+  'moderation.muted': '-# **{user}** (`{id}`) को **{time}** के लिए म्यूट किया गया है।',
   'moderation.unmuted': '-# **{user}** (`{id}`) को अनम्यूट कर दिया गया है।',
   'moderation.userNotFound': 'यूज़र नहीं मिला।',
   'moderation.memberNotFound': 'इस सर्वर में सदस्य नहीं मिला।',
@@ -104,6 +104,9 @@ const hi: Record<TranslationKey, string> = {
   'softban.description': 'संदेश हटाने के लिए सदस्य को बैन करके अनबैन करें',
   'moderation.kicked': '-# **{user}** (`{id}`) को किक कर दिया गया है।',
   'moderation.softbanned': '-# **{user}** (`{id}`) को सॉफ्टबैन कर दिया गया है।',
+
+  'moderation.reasonOption': 'कारण (वैकल्पिक)',
+  'moderation.reasonLine': '-# **कारण:** {reason}',
 
   'help.description': 'कमांड सूची देखें',
   'help.placeholder': 'एक श्रेणी चुनें',

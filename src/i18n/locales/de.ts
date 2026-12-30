@@ -87,7 +87,7 @@ const de: Record<TranslationKey, string> = {
   'unmute.description': 'Hebt den Timeout eines Mitglieds auf',
   'moderation.banned': '-# **{user}** (`{id}`) wurde gebannt.',
   'moderation.unbanned': '-# **{user}** (`{id}`) wurde entbannt.',
-  'moderation.muted': '-# **{user}** (`{id}`) wurde stummgeschaltet.',
+  'moderation.muted': '-# **{user}** (`{id}`) wurde für **{time}** stummgeschaltet.',
   'moderation.unmuted': '-# **{user}** (`{id}`) wurde entstummt.',
   'moderation.userNotFound': 'Benutzer nicht gefunden.',
   'moderation.memberNotFound': 'Mitglied auf diesem Server nicht gefunden.',
@@ -104,6 +104,9 @@ const de: Record<TranslationKey, string> = {
   'softban.description': 'Bannt und entbannt ein Mitglied, um seine Nachrichten zu löschen',
   'moderation.kicked': '-# **{user}** (`{id}`) wurde gekickt.',
   'moderation.softbanned': '-# **{user}** (`{id}`) wurde softgebannt.',
+
+  'moderation.reasonOption': 'Grund (optional)',
+  'moderation.reasonLine': '-# **Grund:** {reason}',
 
   'help.description': 'Befehlsliste anzeigen',
   'help.placeholder': 'Wähle eine Kategorie',

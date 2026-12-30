@@ -21,6 +21,12 @@ export default {
         .setDescription(translate('en-US', 'moderation.timeOption'))
         .setDescriptionLocalizations(localize('moderation.timeOption'))
         .setRequired(true)
+    )
+    .addStringOption((option) =>
+      option
+        .setName('reason')
+        .setDescription(translate('en-US', 'moderation.reasonOption'))
+        .setDescriptionLocalizations(localize('moderation.reasonOption'))
     ),
 
   permission: 'staff',

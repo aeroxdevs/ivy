@@ -87,7 +87,7 @@ const ko: Record<TranslationKey, string> = {
   'unmute.description': '멤버의 타임아웃을 해제합니다',
   'moderation.banned': '-# **{user}** (`{id}`) 사용자가 차단되었습니다.',
   'moderation.unbanned': '-# **{user}** (`{id}`) 사용자의 차단이 해제되었습니다.',
-  'moderation.muted': '-# **{user}** (`{id}`) 사용자가 음소거되었습니다.',
+  'moderation.muted': '-# **{user}** (`{id}`) 사용자가 **{time}** 동안 음소거되었습니다.',
   'moderation.unmuted': '-# **{user}** (`{id}`) 사용자의 음소거가 해제되었습니다.',
   'moderation.userNotFound': '사용자를 찾을 수 없습니다.',
   'moderation.memberNotFound': '이 서버에서 멤버를 찾을 수 없습니다.',
@@ -104,6 +104,9 @@ const ko: Record<TranslationKey, string> = {
   'softban.description': '메시지를 삭제하기 위해 멤버를 차단한 뒤 차단을 해제합니다',
   'moderation.kicked': '-# **{user}** (`{id}`) 사용자가 추방되었습니다.',
   'moderation.softbanned': '-# **{user}** (`{id}`) 사용자가 소프트 차단되었습니다.',
+
+  'moderation.reasonOption': '사유 (선택)',
+  'moderation.reasonLine': '-# **사유:** {reason}',
 
   'help.description': '명령어 목록 보기',
   'help.placeholder': '카테고리 선택',

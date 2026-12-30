@@ -87,7 +87,7 @@ const ptBR: Record<TranslationKey, string> = {
   'unmute.description': 'Remove o timeout de um membro',
   'moderation.banned': '-# **{user}** (`{id}`) foi banido.',
   'moderation.unbanned': '-# **{user}** (`{id}`) foi desbanido.',
-  'moderation.muted': '-# **{user}** (`{id}`) foi silenciado.',
+  'moderation.muted': '-# **{user}** (`{id}`) foi silenciado por **{time}**.',
   'moderation.unmuted': '-# **{user}** (`{id}`) foi dessilenciado.',
   'moderation.userNotFound': 'Usuário não encontrado.',
   'moderation.memberNotFound': 'Membro não encontrado neste servidor.',
@@ -104,6 +104,9 @@ const ptBR: Record<TranslationKey, string> = {
   'softban.description': 'Bane e desbane um membro para apagar suas mensagens',
   'moderation.kicked': '-# **{user}** (`{id}`) foi expulso.',
   'moderation.softbanned': '-# **{user}** (`{id}`) foi softbanido.',
+
+  'moderation.reasonOption': 'Motivo (opcional)',
+  'moderation.reasonLine': '-# **Motivo:** {reason}',
 
   'help.description': 'Ver a lista de comandos',
   'help.placeholder': 'Selecione uma categoria',
