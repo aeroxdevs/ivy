@@ -1,18 +1,20 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose";
 
 const lastMessageSchema = new mongoose.Schema({
-  guildId: { type: String, required: true },
-  userId: { type: String, required: true },
-  channelId: { type: String, required: true },
-  messageId: { type: String, required: true }
-})
+	guildId: { type: String, required: true },
+	userId: { type: String, required: true },
+	channelId: { type: String, required: true },
+	messageId: { type: String, required: true },
+});
 
-lastMessageSchema.index({ guildId: 1, userId: 1 }, { unique: true })
+lastMessageSchema.index({ guildId: 1, userId: 1 }, { unique: true });
 
-export type LastMessageDocument = mongoose.InferSchemaType<typeof lastMessageSchema>
+export type LastMessageDocument = mongoose.InferSchemaType<
+	typeof lastMessageSchema
+>;
 
 const LastMessage =
-  (mongoose.models.LastMessage as mongoose.Model<LastMessageDocument>) ??
-  mongoose.model<LastMessageDocument>('LastMessage', lastMessageSchema)
+	(mongoose.models.LastMessage as mongoose.Model<LastMessageDocument>) ??
+	mongoose.model<LastMessageDocument>("LastMessage", lastMessageSchema);
 
-export default LastMessage
+export default LastMessage;

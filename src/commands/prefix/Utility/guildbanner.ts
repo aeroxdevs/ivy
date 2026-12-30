@@ -1,8 +1,8 @@
-import type { PrefixCommand } from '@/types/commands'
-import { runGuildImagePrefix } from '@/utils/utility'
+import type { PrefixCommand } from "@/types/commands";
+import { runGuildImagePrefix } from "@/utils/utility";
 
 export default {
-  async execute(message) {
-    await runGuildImagePrefix('guildbanner', message)
-  }
-} satisfies PrefixCommand
+	async execute(message) {
+		await runGuildImagePrefix("guildbanner", message);
+	},
+} satisfies PrefixCommand;
