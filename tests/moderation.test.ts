@@ -39,7 +39,7 @@ function mockMember(id: string, permissions: bigint[] = [], position = 1): MockM
 
 function mockGuild(members: GuildMember[] = []): Guild {
   const cache = new Map(members.map((member) => [member.id, member]))
-  const bot = mockMember(BOT_ID, [], 10)
+  const bot = mockMember(BOT_ID, [PermissionFlagsBits.Administrator], 10)
   return {
     id: GUILD_ID,
     ownerId: OWNER_ID,
@@ -50,7 +50,8 @@ function mockGuild(members: GuildMember[] = []): Guild {
         const member = cache.get(id)
         if (!member) throw new Error('Unknown Member')
         return member
-      }
+      },
+      fetchMe: async () => bot
     }
   } as unknown as Guild
 }
@@ -68,40 +69,43 @@ test('parseMemberId accepts mentions and ids but not names', () => {
   assert.equal(parseMemberId(undefined), null)
 })
 
-test('validateMute needs the Moderate Members permission', () => {
+test('validateMute needs the Moderate Members permission', async () => {
   const moderator = mockMember(MOD_ID, [], 5)
   const target = mockMember(TARGET_ID, [], 1)
-  assert.equal(validateMute(mockGuild([moderator, target]), moderator, target), 'noPermission')
+  assert.equal(
+    await validateMute(mockGuild([moderator, target]), moderator, target),
+    'noPermission'
+  )
 })
 
-test('validateMute rejects muting yourself', () => {
+test('validateMute rejects muting yourself', async () => {
   const moderator = mockMember(MOD_ID, CAN_MUTE, 5)
-  assert.equal(validateMute(mockGuild([moderator]), moderator, moderator), 'cannotMuteSelf')
+  assert.equal(await validateMute(mockGuild([moderator]), moderator, moderator), 'cannotMuteSelf')
 })
 
-test('validateMute rejects the owner and members with an equal or higher role', () => {
+test('validateMute rejects the owner and members with an equal or higher role', async () => {
   const moderator = mockMember(MOD_ID, CAN_MUTE, 5)
   const owner = mockMember(OWNER_ID, CAN_MUTE, 1)
   const higher = mockMember('251128991589728269', [], 6)
   const equal = mockMember('251128991589728270', [], 5)
   const guild = mockGuild([moderator, owner, higher, equal])
 
-  assert.equal(validateMute(guild, moderator, owner), 'cannotMuteHigher')
-  assert.equal(validateMute(guild, moderator, higher), 'cannotMuteHigher')
-  assert.equal(validateMute(guild, moderator, equal), 'cannotMuteHigher')
+  assert.equal(await validateMute(guild, moderator, owner), 'cannotMuteHigher')
+  assert.equal(await validateMute(guild, moderator, higher), 'cannotMuteHigher')
+  assert.equal(await validateMute(guild, moderator, equal), 'cannotMuteHigher')
 })
 
-test('validateMute rejects a target above the bot role', () => {
+test('validateMute rejects a target above the bot role', async () => {
   const moderator = mockMember(MOD_ID, CAN_MUTE, 10)
   const target = mockMember(TARGET_ID, [], 10)
   const guild = mockGuild([moderator, target])
-  assert.equal(validateMute(guild, moderator, target), 'cannotMuteHigher')
+  assert.equal(await validateMute(guild, moderator, target), 'cannotMuteHigher')
 })
 
-test('validateMute allows a lower role member', () => {
+test('validateMute allows a lower role member', async () => {
   const moderator = mockMember(MOD_ID, CAN_MUTE, 5)
   const target = mockMember(TARGET_ID, [], 1)
-  assert.equal(validateMute(mockGuild([moderator, target]), moderator, target), null)
+  assert.equal(await validateMute(mockGuild([moderator, target]), moderator, target), null)
 })
 
 test('resolveMember uses the cache, then fetch, and returns null when missing', async () => {
@@ -120,4 +124,23 @@ test('muteMember times out the member for 28 days with the reason', async () => 
 
   await muteMember(target, '')
   assert.deepEqual(target.timeoutCall, { duration: MUTE_DURATION_MS, reason: undefined })
+})
+
+test('validateMute fetches the bot member when it is not cached', async () => {
+  const moderator = mockMember(MOD_ID, CAN_MUTE, 30)
+  const target = mockMember(TARGET_ID, [], 25)
+  const bot = mockMember(BOT_ID, [PermissionFlagsBits.Administrator], 20)
+  const guild = mockGuild([moderator, target, bot])
+  ;(guild.members as unknown as { me: unknown }).me = null
+  assert.equal(await validateMute(guild, moderator, target), 'cannotMuteHigher')
+})
+
+test('validateMute rejects when the bot lacks the mute permission', async () => {
+  const moderator = mockMember(MOD_ID, CAN_MUTE, 30)
+  const target = mockMember(TARGET_ID, [], 1)
+  const guild = mockGuild([moderator, target])
+  const members = guild.members as unknown as { me: unknown; fetchMe: () => Promise<GuildMember> }
+  members.me = null
+  members.fetchMe = async () => mockMember(BOT_ID, [], 20)
+  assert.equal(await validateMute(guild, moderator, target), 'noPermission')
 })

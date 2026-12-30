@@ -1,6 +1,7 @@
 import { PermissionFlagsBits, type Guild, type GuildMember } from 'discord.js'
 
-export const MUTE_DURATION_MS = 28 * 24 * 60 * 60 * 1000
+// Discord rejects timeouts past 28 days, so leave room for request latency.
+export const MUTE_DURATION_MS = 28 * 24 * 60 * 60 * 1000 - 60 * 1000
 
 const MENTION_OR_ID = /^(?:<@!?)?(\d{15,20})>?$/
 
@@ -10,18 +11,25 @@ export function parseMemberId(query: string | undefined): string | null {
 
 export type MuteError = 'noPermission' | 'cannotMuteSelf' | 'cannotMuteHigher'
 
-export function validateMute(
+export async function validateMute(
   guild: Guild,
   moderator: GuildMember,
   target: GuildMember
-): MuteError | null {
+): Promise<MuteError | null> {
   if (!moderator.permissions.has(PermissionFlagsBits.ModerateMembers)) return 'noPermission'
   if (target.id === moderator.id) return 'cannotMuteSelf'
   if (target.id === guild.ownerId) return 'cannotMuteHigher'
 
-  const bot = guild.members.me
-  if (bot && target.roles.highest.comparePositionTo(bot.roles.highest) >= 0)
-    return 'cannotMuteHigher'
+  // The bot member is not cached without the GuildMembers intent.
+  const bot = guild.members.me ?? (await guild.members.fetchMe().catch(() => null))
+  if (bot) {
+    if (
+      !bot.permissions.has(PermissionFlagsBits.Administrator) &&
+      !bot.permissions.has(PermissionFlagsBits.ModerateMembers)
+    )
+      return 'noPermission'
+    if (target.roles.highest.comparePositionTo(bot.roles.highest) >= 0) return 'cannotMuteHigher'
+  }
   if (target.roles.highest.comparePositionTo(moderator.roles.highest) >= 0)
     return 'cannotMuteHigher'
 

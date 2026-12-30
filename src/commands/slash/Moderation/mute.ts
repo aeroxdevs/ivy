@@ -45,7 +45,7 @@ export default {
     const target = await resolveMember(interaction.guild, user.id)
     if (!target) return reply('Red', 'mute.memberNotFound')
 
-    const error = validateMute(interaction.guild, moderator, target)
+    const error = await validateMute(interaction.guild, moderator, target)
     if (error) return reply('Red', `mute.${error}` as TranslationKey)
 
     const reason = interaction.options.getString('reason')?.trim() || undefined

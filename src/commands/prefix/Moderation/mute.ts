@@ -37,7 +37,7 @@ export default {
     const target = await resolveMember(message.guild, id)
     if (!target) return reply('Red', 'mute.memberNotFound')
 
-    const error = validateMute(message.guild, message.member, target)
+    const error = await validateMute(message.guild, message.member, target)
     if (error) return reply('Red', `mute.${error}` as TranslationKey)
 
     const reason = args.slice(1).join(' ').trim() || undefined
