@@ -80,6 +80,8 @@ const ko: Record<TranslationKey, string> = {
   'userinfo.status.offline': '오프라인',
 
   'mute.description': '멤버를 음소거합니다',
+  'mute.helpDescription': '선택 사유와 함께 일정 기간 동안 사용자가 말하지 못하게 제한합니다.',
+  'mute.permissionName': '멤버 음소거',
   'mute.usage': '`{prefix}mute @사용자 또는 사용자 ID (사유)`를 사용하세요',
   'mute.optionUser': '음소거할 멤버',
   'mute.optionReason': '음소거 사유',
@@ -91,6 +93,11 @@ const ko: Record<TranslationKey, string> = {
   'mute.successReason': '{user} 님을 28일 동안 음소거했습니다. 사유: {reason}',
 
   'help.description': '명령어 목록 보기',
+  'help.command.title': '명령어: {command}',
+  'help.command.expand': '펼쳐서 추가 내용을 확인하세요.',
+  'help.command.aliases': '별칭',
+  'help.command.permissions': '권한',
+  'help.command.syntax': '구문: {syntax}',
   'help.placeholder': '카테고리 선택',
   'help.category.moderation': '모더레이션',
   'help.category.utility': '유틸리티',

@@ -81,6 +81,8 @@ const ja: Record<TranslationKey, string> = {
   'userinfo.status.offline': 'オフライン',
 
   'mute.description': 'メンバーをミュートします',
+  'mute.helpDescription': '理由を任意で付けて、ユーザーが一定期間発言するのを制限します。',
+  'mute.permissionName': 'メンバーをミュート',
   'mute.usage': '`{prefix}mute @ユーザー または ユーザーID (理由)` を使用してください',
   'mute.optionUser': 'ミュートするメンバー',
   'mute.optionReason': 'ミュートの理由',
@@ -92,6 +94,11 @@ const ja: Record<TranslationKey, string> = {
   'mute.successReason': '{user} を 28 日間ミュートしました。理由: {reason}',
 
   'help.description': 'コマンド一覧を表示',
+  'help.command.title': 'コマンド: {command}',
+  'help.command.expand': '展開して追加の内容を表示します。',
+  'help.command.aliases': 'エイリアス',
+  'help.command.permissions': '権限',
+  'help.command.syntax': '構文: {syntax}',
   'help.placeholder': 'カテゴリを選択',
   'help.category.moderation': 'モデレーション',
   'help.category.utility': 'ユーティリティ',

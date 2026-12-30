@@ -80,6 +80,8 @@ const hi: Record<TranslationKey, string> = {
   'userinfo.status.offline': 'ऑफ़लाइन',
 
   'mute.description': 'किसी सदस्य को म्यूट करें',
+  'mute.helpDescription': 'किसी उपयोगकर्ता को वैकल्पिक कारण के साथ एक अवधि तक बोलने से रोकें।',
+  'mute.permissionName': 'सदस्यों को म्यूट करें',
   'mute.usage': '`{prefix}mute @उपयोगकर्ता या उपयोगकर्ता आईडी (कारण)` इस्तेमाल करें',
   'mute.optionUser': 'म्यूट करने के लिए सदस्य',
   'mute.optionReason': 'म्यूट करने का कारण',
@@ -91,6 +93,11 @@ const hi: Record<TranslationKey, string> = {
   'mute.successReason': '{user} को 28 दिनों के लिए म्यूट कर दिया गया। कारण: {reason}',
 
   'help.description': 'कमांड सूची देखें',
+  'help.command.title': 'कमांड: {command}',
+  'help.command.expand': 'अतिरिक्त सामग्री देखने के लिए फैलाएँ।',
+  'help.command.aliases': 'उपनाम',
+  'help.command.permissions': 'अनुमतियाँ',
+  'help.command.syntax': 'वाक्य रचना: {syntax}',
   'help.placeholder': 'एक श्रेणी चुनें',
   'help.category.moderation': 'मॉडरेशन',
   'help.category.utility': 'उपयोगिता',

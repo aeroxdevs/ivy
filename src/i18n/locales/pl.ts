@@ -80,6 +80,9 @@ const pl: Record<TranslationKey, string> = {
   'userinfo.status.offline': 'Offline',
 
   'mute.description': 'Wycisza członka',
+  'mute.helpDescription':
+    'Ogranicz użytkownikowi możliwość mówienia przez określony czas, z opcjonalnym powodem.',
+  'mute.permissionName': 'Wyciszanie członków',
   'mute.usage': 'Użyj `{prefix}mute @użytkownik lub ID użytkownika (powód)`',
   'mute.optionUser': 'Członek do wyciszenia',
   'mute.optionReason': 'Powód wyciszenia',
@@ -91,6 +94,11 @@ const pl: Record<TranslationKey, string> = {
   'mute.successReason': '{user} został wyciszony na 28 dni. Powód: {reason}',
 
   'help.description': 'Zobacz listę komend',
+  'help.command.title': 'Komenda: {command}',
+  'help.command.expand': 'Rozwiń, aby zobaczyć dodatkową treść.',
+  'help.command.aliases': 'Aliasy',
+  'help.command.permissions': 'Uprawnienia',
+  'help.command.syntax': 'Składnia: {syntax}',
   'help.placeholder': 'Wybierz kategorię',
   'help.category.moderation': 'Moderacja',
   'help.category.utility': 'Narzędzia',

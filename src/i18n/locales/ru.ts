@@ -80,6 +80,9 @@ const ru: Record<TranslationKey, string> = {
   'userinfo.status.offline': 'Не в сети',
 
   'mute.description': 'Заглушить участника',
+  'mute.helpDescription':
+    'Ограничьте пользователю возможность писать на время, с необязательной причиной.',
+  'mute.permissionName': 'Заглушать участников',
   'mute.usage': 'Используйте `{prefix}mute @пользователь или ID пользователя (причина)`',
   'mute.optionUser': 'Участник для заглушения',
   'mute.optionReason': 'Причина заглушения',
@@ -91,6 +94,11 @@ const ru: Record<TranslationKey, string> = {
   'mute.successReason': '{user} заглушен на 28 дней. Причина: {reason}',
 
   'help.description': 'Посмотреть список команд',
+  'help.command.title': 'Команда: {command}',
+  'help.command.expand': 'Разверните, чтобы увидеть дополнительное содержимое.',
+  'help.command.aliases': 'Псевдонимы',
+  'help.command.permissions': 'Права',
+  'help.command.syntax': 'Синтаксис: {syntax}',
   'help.placeholder': 'Выберите категорию',
   'help.category.moderation': 'Модерация',
   'help.category.utility': 'Утилиты',
