@@ -101,6 +101,11 @@ const fr: Record<TranslationKey, string> = {
   'moderation.notBanned': 'Cet utilisateur n’est pas banni.',
   'moderation.failed': 'Impossible de modérer cet utilisateur.',
 
+  'kick.description': 'Expulse un membre du serveur',
+  'softban.description': 'Bannit puis débannit un membre pour supprimer ses messages',
+  'moderation.kicked': '-# **{user}** (`{id}`) a été expulsé.',
+  'moderation.softbanned': '-# **{user}** (`{id}`) a été softbanni.',
+
   'help.description': 'Voir la liste des commandes',
   'help.placeholder': 'Choisis une catégorie',
   'help.category.utility': 'Utilitaires',

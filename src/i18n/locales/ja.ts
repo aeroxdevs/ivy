@@ -101,6 +101,11 @@ const ja: Record<TranslationKey, string> = {
   'moderation.notBanned': 'このユーザーはBANされていません。',
   'moderation.failed': 'このユーザーをモデレートできませんでした。',
 
+  'kick.description': 'メンバーをサーバーからキックします',
+  'softban.description': 'メッセージを削除するため、メンバーをBANしてBAN解除します',
+  'moderation.kicked': '-# **{user}** (`{id}`) はキックされました。',
+  'moderation.softbanned': '-# **{user}** (`{id}`) はソフトBANされました。',
+
   'help.description': 'コマンド一覧を表示',
   'help.placeholder': 'カテゴリを選択',
   'help.category.utility': 'ユーティリティ',

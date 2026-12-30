@@ -16,7 +16,7 @@ import { translate, type Locale, type TranslationKey } from '@/i18n'
 import { resolveLocale } from '@/services/locale'
 import { UTILITY_COLOR } from '@/utils/utility'
 
-export type ModerationAction = 'ban' | 'unban' | 'mute' | 'unmute'
+export type ModerationAction = 'ban' | 'unban' | 'kick' | 'softban' | 'mute' | 'unmute'
 
 interface ModerationTarget {
   user: User
@@ -28,6 +28,8 @@ type ModerationResult = { ok: true; user: User } | { ok: false; key: Translation
 const SUCCESS_KEYS: Record<ModerationAction, TranslationKey> = {
   ban: 'moderation.banned',
   unban: 'moderation.unbanned',
+  kick: 'moderation.kicked',
+  softban: 'moderation.softbanned',
   mute: 'moderation.muted',
   unmute: 'moderation.unmuted'
 }
@@ -35,6 +37,8 @@ const SUCCESS_KEYS: Record<ModerationAction, TranslationKey> = {
 const PERMISSION_FLAGS: Record<ModerationAction, bigint> = {
   ban: PermissionFlagsBits.BanMembers,
   unban: PermissionFlagsBits.BanMembers,
+  kick: PermissionFlagsBits.KickMembers,
+  softban: PermissionFlagsBits.BanMembers,
   mute: PermissionFlagsBits.ModerateMembers,
   unmute: PermissionFlagsBits.ModerateMembers
 }
@@ -161,6 +165,29 @@ async function performModeration(
       .then(() => true)
       .catch(() => false)
     return unmuted ? { ok: true, user } : { ok: false, key: 'moderation.failed' }
+  }
+
+  if (action === 'kick') {
+    const kicked = await member
+      .kick()
+      .then(() => true)
+      .catch(() => false)
+    return kicked ? { ok: true, user } : { ok: false, key: 'moderation.failed' }
+  }
+
+  if (action === 'softban') {
+    // Discord deletes messages from the last 7 days for a ban.
+    const softbanned = await guild.members
+      .ban(user.id, { deleteMessageSeconds: 604800 })
+      .then(() => true)
+      .catch(() => false)
+    if (!softbanned) return { ok: false, key: 'moderation.failed' }
+
+    const removed = await guild.bans
+      .remove(user.id)
+      .then(() => true)
+      .catch(() => false)
+    return removed ? { ok: true, user } : { ok: false, key: 'moderation.failed' }
   }
 
   const banned = await guild.members

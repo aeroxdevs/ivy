@@ -100,6 +100,11 @@ const ru: Record<TranslationKey, string> = {
   'moderation.notBanned': 'Этот пользователь не забанен.',
   'moderation.failed': 'Не удалось модерировать этого пользователя.',
 
+  'kick.description': 'Кикает участника с сервера',
+  'softban.description': 'Банит и разбанивает участника, чтобы удалить его сообщения',
+  'moderation.kicked': '-# **{user}** (`{id}`) был кикнут.',
+  'moderation.softbanned': '-# **{user}** (`{id}`) был softban.',
+
   'help.description': 'Посмотреть список команд',
   'help.placeholder': 'Выберите категорию',
   'help.category.utility': 'Утилиты',
