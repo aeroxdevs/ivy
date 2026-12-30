@@ -9,6 +9,8 @@ const ko: Record<TranslationKey, string> = {
   'ping.websocket': '**웹소켓** 지연 시간은 **{latency}** ms입니다.',
   'ping.refresh': '새로고침',
 
+  'botinfo.description': '봇 정보를 봅니다',
+
   'language.description': '봇 언어를 변경합니다',
   'language.option': '사용할 언어',
   'language.invalid': '지원하지 않는 언어입니다.',
@@ -39,8 +41,6 @@ const ko: Record<TranslationKey, string> = {
   'prefix.permission': '접두사를 변경하려면 서버 관리 권한이 필요합니다.',
   'prefix.usage': '접두사를 변경하려면 `{prefix}prefix set (prefix)`를 사용하세요.',
 
-  'help.description': '명령어 목록 보기',
-  'help.placeholder': '카테고리 선택',
   'serverinfo.description': '이 서버의 정보를 표시합니다',
   'serverinfo.defaultDescription':
     '{members}명의 멤버, {text}개의 텍스트 채널, {voice}개의 음성 채널이 있는 커뮤니티입니다.',
@@ -57,6 +57,7 @@ const ko: Record<TranslationKey, string> = {
 
   'userinfo.description': '이 사용자의 정보를 표시합니다',
   'userinfo.lastSeen': '마지막으로 확인된 위치: [이 메시지]({link})',
+  'userinfo.notInGuild': '이 사용자는 서버에 없습니다.',
   'userinfo.optionUser': '표시할 사용자',
   'userinfo.optionQuery': '사용자 ID 또는 사용자 이름',
   'userinfo.notFound': '사용자를 찾을 수 없습니다',
@@ -66,7 +67,7 @@ const ko: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**상태:** {status}',
   'userinfo.boostingLine': '**부스트 중:** {boosting}',
   'userinfo.boostingSince': '{since}부터',
-  'userinfo.profileThemeLine': '**프로필 테마:** {color}',
+  'userinfo.joinedLine': '**참여일** {joined}',
   'userinfo.createdLine': '**계정 생성일** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': '아바타',
@@ -78,10 +79,27 @@ const ko: Record<TranslationKey, string> = {
   'userinfo.status.dnd': '방해 금지',
   'userinfo.status.offline': '오프라인',
 
-  'help.category.general': '일반',
+  'help.description': '명령어 목록 보기',
+  'help.placeholder': '카테고리 선택',
   'help.category.utility': '유틸리티',
+  'help.category.roleplay': '역할극',
   'help.category.settings': '봇 설정',
-  'help.home': '홈'
+  'help.home': '홈',
+
+  'roleplay.description': '역할극 GIF를 보냅니다',
+  'roleplay.option': '사용할 대상 사용자',
+  'roleplay.subcommand': '{action} GIF 보내기',
+
+  'avatar.description': '사용자의 아바타를 봅니다',
+  'banner.description': '사용자의 배너를 봅니다',
+  'guildbanner.description': '서버 배너를 봅니다',
+  'guildicon.description': '서버 아이콘을 봅니다',
+  'utility.option': '볼 사용자',
+  'utility.userNotFound': '사용자를 찾을 수 없습니다.',
+  'utility.noBanner': '이 사용자에게는 배너가 없습니다.',
+  'utility.noGuildBanner': '이 서버에는 배너가 없습니다.',
+  'utility.noGuildIcon': '이 서버에는 아이콘이 없습니다.',
+  'utility.unavailable': '이미지를 사용할 수 없습니다.'
 }
 
 export default ko

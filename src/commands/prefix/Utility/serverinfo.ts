@@ -5,7 +5,6 @@ import { buildServerInfoContainer } from '@/utils/serverinfo'
 
 export default {
   aliases: ['si'],
-  category: 'utility',
 
   async execute(message) {
     if (!message.guild) return

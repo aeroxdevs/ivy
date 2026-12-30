@@ -9,6 +9,8 @@ const de: Record<TranslationKey, string> = {
   'ping.websocket': 'Meine **Websocket**-Latenz beträgt **{latency}** ms.',
   'ping.refresh': 'Aktualisieren',
 
+  'botinfo.description': 'Informationen über den Bot anzeigen',
+
   'language.description': 'Ändert die Sprache des Bots',
   'language.option': 'Zu verwendende Sprache',
   'language.invalid': 'Diese Sprache wird nicht unterstützt.',
@@ -39,8 +41,6 @@ const de: Record<TranslationKey, string> = {
   'prefix.permission': 'Du brauchst die Berechtigung „Server verwalten“, um das Präfix zu ändern.',
   'prefix.usage': 'Nutze `{prefix}prefix set (prefix)`, um das Präfix zu ändern.',
 
-  'help.description': 'Befehlsliste anzeigen',
-  'help.placeholder': 'Wähle eine Kategorie',
   'serverinfo.description': 'Serverinformationen anzeigen',
   'serverinfo.defaultDescription':
     'Eine Community mit {members} Mitgliedern, {text} Textkanälen und {voice} Sprachkanälen.',
@@ -57,6 +57,7 @@ const de: Record<TranslationKey, string> = {
 
   'userinfo.description': 'Benutzerinformationen anzeigen',
   'userinfo.lastSeen': 'Zuletzt gesehen bei [Dieser Nachricht]({link})',
+  'userinfo.notInGuild': 'Dieser Benutzer ist nicht auf dem Server.',
   'userinfo.optionUser': 'Anzuzeigender Benutzer',
   'userinfo.optionQuery': 'Benutzer-ID oder Benutzername',
   'userinfo.notFound': 'Benutzer nicht gefunden',
@@ -66,7 +67,7 @@ const de: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**Status:** {status}',
   'userinfo.boostingLine': '**Boostend:** {boosting}',
   'userinfo.boostingSince': 'Seit {since}',
-  'userinfo.profileThemeLine': '**Profilthema:** {color}',
+  'userinfo.joinedLine': '**Beigetreten** {joined}',
   'userinfo.createdLine': '**Konto erstellt** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': 'Avatar',
@@ -78,10 +79,27 @@ const de: Record<TranslationKey, string> = {
   'userinfo.status.dnd': 'Bitte nicht stören',
   'userinfo.status.offline': 'Offline',
 
-  'help.category.general': 'Allgemein',
+  'help.description': 'Befehlsliste anzeigen',
+  'help.placeholder': 'Wähle eine Kategorie',
   'help.category.utility': 'Dienstprogramme',
+  'help.category.roleplay': 'Rollenspiel',
   'help.category.settings': 'Bot-Einstellungen',
-  'help.home': 'Start'
+  'help.home': 'Start',
+
+  'roleplay.description': 'Sende ein Rollenspiel-GIF',
+  'roleplay.option': 'Benutzer, auf den es angewendet wird',
+  'roleplay.subcommand': 'Sende ein {action}-GIF',
+
+  'avatar.description': 'Avatar eines Benutzers anzeigen',
+  'banner.description': 'Banner eines Benutzers anzeigen',
+  'guildbanner.description': 'Server-Banner anzeigen',
+  'guildicon.description': 'Server-Symbol anzeigen',
+  'utility.option': 'Anzuzeigender Benutzer',
+  'utility.userNotFound': 'Benutzer nicht gefunden.',
+  'utility.noBanner': 'Dieser Benutzer hat kein Banner.',
+  'utility.noGuildBanner': 'Dieser Server hat kein Banner.',
+  'utility.noGuildIcon': 'Dieser Server hat kein Symbol.',
+  'utility.unavailable': 'Bild nicht verfügbar.'
 }
 
 export default de

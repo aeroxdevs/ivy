@@ -7,6 +7,8 @@ const en = {
   'ping.websocket': 'My **websocket** latency is **{latency}** ms.',
   'ping.refresh': 'Refresh',
 
+  'botinfo.description': 'View information about the bot',
+
   'language.description': 'Change the bot language',
   'language.option': 'Language to use',
   'language.invalid': 'That language is not supported.',
@@ -53,6 +55,7 @@ const en = {
 
   'userinfo.description': 'View information about this user',
   'userinfo.lastSeen': 'Last seen at [This Message]({link})',
+  'userinfo.notInGuild': 'This User is not in the Guild.',
   'userinfo.optionUser': 'User to view',
   'userinfo.optionQuery': 'User ID or username',
   'userinfo.notFound': 'User not found',
@@ -62,7 +65,7 @@ const en = {
   'userinfo.statusLine': '**Status:** {status}',
   'userinfo.boostingLine': '**Boosting:** {boosting}',
   'userinfo.boostingSince': 'Since {since}',
-  'userinfo.profileThemeLine': '**Profile Theme:** {color}',
+  'userinfo.joinedLine': '**Joined** {joined}',
   'userinfo.createdLine': '**Account Created** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': 'Avatar',
@@ -76,10 +79,25 @@ const en = {
 
   'help.description': 'View the command list',
   'help.placeholder': 'Select a category',
-  'help.category.general': 'General',
   'help.category.utility': 'Utility',
+  'help.category.roleplay': 'Roleplay',
   'help.category.settings': 'Bot Settings',
-  'help.home': 'Home'
+  'help.home': 'Home',
+
+  'roleplay.description': 'Send a roleplay GIF',
+  'roleplay.option': 'User to use it on',
+  'roleplay.subcommand': 'Send a {action} GIF',
+
+  'avatar.description': "View a user's avatar",
+  'banner.description': "View a user's banner",
+  'guildbanner.description': 'View the server banner',
+  'guildicon.description': 'View the server icon',
+  'utility.option': 'User to view',
+  'utility.userNotFound': 'User not found.',
+  'utility.noBanner': 'This user has no banner.',
+  'utility.noGuildBanner': 'This server has no banner.',
+  'utility.noGuildIcon': 'This server has no icon.',
+  'utility.unavailable': 'Image not available.'
 }
 
 export type TranslationKey = keyof typeof en

@@ -1,9 +1,9 @@
 {
   "name": "ivy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Ivy - an open source multipurpose Discord bot by shinoholic under AeroX",
-  "author": "shinoholic (https://shinoholic.bond)",
+  "author": "shinoholic (https://shino.bond)",
   "main": "dist/index.js",
   "scripts": {
     "dev": "cross-env NODE_ENV=development tsx watch --clear-screen=false --include \"./src/**/*\" src/index.ts",

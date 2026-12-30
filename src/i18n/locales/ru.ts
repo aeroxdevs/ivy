@@ -9,6 +9,8 @@ const ru: Record<TranslationKey, string> = {
   'ping.websocket': 'Задержка **websocket** — **{latency}** мс.',
   'ping.refresh': 'Обновить',
 
+  'botinfo.description': 'Показать информацию о боте',
+
   'language.description': 'Меняет язык бота',
   'language.option': 'Язык для использования',
   'language.invalid': 'Этот язык не поддерживается.',
@@ -39,8 +41,6 @@ const ru: Record<TranslationKey, string> = {
   'prefix.permission': 'Для изменения префикса нужно право «Управление сервером».',
   'prefix.usage': 'Используйте `{prefix}prefix set (prefix)`, чтобы изменить префикс.',
 
-  'help.description': 'Посмотреть список команд',
-  'help.placeholder': 'Выберите категорию',
   'serverinfo.description': 'Показать информацию об этом сервере',
   'serverinfo.defaultDescription':
     'Сообщество с {members} участниками, {text} текстовыми каналами и {voice} голосовыми каналами.',
@@ -57,6 +57,7 @@ const ru: Record<TranslationKey, string> = {
 
   'userinfo.description': 'Показать информацию об этом пользователе',
   'userinfo.lastSeen': 'В последний раз замечен в [этом сообщении]({link})',
+  'userinfo.notInGuild': 'Этот пользователь не находится на сервере.',
   'userinfo.optionUser': 'Пользователь для просмотра',
   'userinfo.optionQuery': 'ID или имя пользователя',
   'userinfo.notFound': 'Пользователь не найден',
@@ -66,7 +67,7 @@ const ru: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**Статус:** {status}',
   'userinfo.boostingLine': '**Бустит:** {boosting}',
   'userinfo.boostingSince': 'С {since}',
-  'userinfo.profileThemeLine': '**Тема профиля:** {color}',
+  'userinfo.joinedLine': '**Присоединился** {joined}',
   'userinfo.createdLine': '**Аккаунт создан** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': 'Аватар',
@@ -78,10 +79,27 @@ const ru: Record<TranslationKey, string> = {
   'userinfo.status.dnd': 'Не беспокоить',
   'userinfo.status.offline': 'Не в сети',
 
-  'help.category.general': 'Общее',
+  'help.description': 'Посмотреть список команд',
+  'help.placeholder': 'Выберите категорию',
   'help.category.utility': 'Утилиты',
+  'help.category.roleplay': 'Ролевые игры',
   'help.category.settings': 'Настройки бота',
-  'help.home': 'Главная'
+  'help.home': 'Главная',
+
+  'roleplay.description': 'Отправить GIF для ролевой игры',
+  'roleplay.option': 'Пользователь, к которому применить',
+  'roleplay.subcommand': 'Отправить GIF с {action}',
+
+  'avatar.description': 'Показать аватар пользователя',
+  'banner.description': 'Показать баннер пользователя',
+  'guildbanner.description': 'Показать баннер сервера',
+  'guildicon.description': 'Показать значок сервера',
+  'utility.option': 'Пользователь для просмотра',
+  'utility.userNotFound': 'Пользователь не найден.',
+  'utility.noBanner': 'У этого пользователя нет баннера.',
+  'utility.noGuildBanner': 'У этого сервера нет баннера.',
+  'utility.noGuildIcon': 'У этого сервера нет значка.',
+  'utility.unavailable': 'Изображение недоступно.'
 }
 
 export default ru

@@ -23,8 +23,6 @@ export default {
         .setDescriptionLocalizations(localize('userinfo.optionQuery'))
     ),
 
-  category: 'utility',
-
   async execute(interaction, client) {
     const locale = await resolveLocale(interaction.guildId)
 

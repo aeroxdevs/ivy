@@ -9,6 +9,8 @@ const hi: Record<TranslationKey, string> = {
   'ping.websocket': 'मेरी **वेबसॉकेट** लेटेंसी **{latency}** ms है।',
   'ping.refresh': 'रीफ़्रेश',
 
+  'botinfo.description': 'बॉट की जानकारी देखें',
+
   'language.description': 'बॉट की भाषा बदलें',
   'language.option': 'इस्तेमाल करने की भाषा',
   'language.invalid': 'यह भाषा समर्थित नहीं है।',
@@ -39,8 +41,6 @@ const hi: Record<TranslationKey, string> = {
   'prefix.permission': 'प्रीफ़िक्स बदलने के लिए आपको सर्वर प्रबंधित करें अनुमति चाहिए।',
   'prefix.usage': 'प्रीफ़िक्स बदलने के लिए `{prefix}prefix set (prefix)` इस्तेमाल करें।',
 
-  'help.description': 'कमांड सूची देखें',
-  'help.placeholder': 'एक श्रेणी चुनें',
   'serverinfo.description': 'इस सर्वर की जानकारी देखें',
   'serverinfo.defaultDescription':
     '{members} सदस्यों, {text} टेक्स्ट चैनल और {voice} वॉइस चैनल वाली एक कम्युनिटी।',
@@ -57,6 +57,7 @@ const hi: Record<TranslationKey, string> = {
 
   'userinfo.description': 'इस उपयोगकर्ता की जानकारी देखें',
   'userinfo.lastSeen': '[इस संदेश]({link}) में अंतिम बार देखा गया',
+  'userinfo.notInGuild': 'यह उपयोगकर्ता सर्वर में नहीं है।',
   'userinfo.optionUser': 'देखने के लिए उपयोगकर्ता',
   'userinfo.optionQuery': 'उपयोगकर्ता आईडी या नाम',
   'userinfo.notFound': 'उपयोगकर्ता नहीं मिला',
@@ -66,7 +67,7 @@ const hi: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**स्थिति:** {status}',
   'userinfo.boostingLine': '**बूस्ट कर रहे हैं:** {boosting}',
   'userinfo.boostingSince': '{since} से',
-  'userinfo.profileThemeLine': '**प्रोफ़ाइल थीम:** {color}',
+  'userinfo.joinedLine': '**शामिल हुए** {joined}',
   'userinfo.createdLine': '**खाता बनाया गया** {created}',
   'userinfo.idLine': '**आईडी**: {id}',
   'userinfo.avatar': 'अवतार',
@@ -78,10 +79,27 @@ const hi: Record<TranslationKey, string> = {
   'userinfo.status.dnd': 'परेशान न करें',
   'userinfo.status.offline': 'ऑफ़लाइन',
 
-  'help.category.general': 'सामान्य',
+  'help.description': 'कमांड सूची देखें',
+  'help.placeholder': 'एक श्रेणी चुनें',
   'help.category.utility': 'उपयोगिता',
+  'help.category.roleplay': 'रोलप्ले',
   'help.category.settings': 'बॉट सेटिंग्स',
-  'help.home': 'होम'
+  'help.home': 'होम',
+
+  'roleplay.description': 'रोलप्ले GIF भेजें',
+  'roleplay.option': 'जिस यूज़र पर इस्तेमाल करना है',
+  'roleplay.subcommand': '{action} GIF भेजें',
+
+  'avatar.description': 'यूज़र का अवतार देखें',
+  'banner.description': 'यूज़र का बैनर देखें',
+  'guildbanner.description': 'सर्वर का बैनर देखें',
+  'guildicon.description': 'सर्वर का आइकन देखें',
+  'utility.option': 'देखने के लिए यूज़र',
+  'utility.userNotFound': 'यूज़र नहीं मिला।',
+  'utility.noBanner': 'इस यूज़र का कोई बैनर नहीं है।',
+  'utility.noGuildBanner': 'इस सर्वर का कोई बैनर नहीं है।',
+  'utility.noGuildIcon': 'इस सर्वर का कोई आइकन नहीं है।',
+  'utility.unavailable': 'तस्वीर उपलब्ध नहीं है।'
 }
 
 export default hi

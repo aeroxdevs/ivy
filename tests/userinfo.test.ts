@@ -43,6 +43,7 @@ function mockMember(overrides: Record<string, unknown> = {}) {
     guild,
     displayName: 'Ayle',
     premiumSince: new Date(Date.UTC(2026, 6, 1)),
+    joinedTimestamp: Date.UTC(2026, 5, 1),
     presence: { status: 'dnd' },
     roles: { highest: { id: '999' } },
     ...memberOverrides
@@ -109,6 +110,23 @@ test('userinfo shows no description line without a last message or member', () =
   )
 })
 
+test('userinfo shows not in guild instead of last seen for a non-member', () => {
+  const user = mockUser()
+  const json = buildUserInfoContainer(
+    target({ user, member: null, lastMessageUrl: MESSAGE_URL }),
+    'en-US'
+  ).toJSON()
+  const section = json.components.find((component) => component.type === ComponentType.Section)
+  assert.ok(section)
+  assert.deepEqual(
+    (section.components as { content: string }[]).map((component) => component.content),
+    [
+      `## [Ayle Global](https://discord.com/users/${USER_ID}) (@ayliee)`,
+      '> -# **This User is not in the Guild**.'
+    ]
+  )
+})
+
 test('userinfo escapes nickname brackets', () => {
   const json = buildUserInfoContainer(
     target({ member: mockMember({ displayName: '[Ayle]' }) }),
@@ -122,7 +140,7 @@ test('userinfo escapes nickname brackets', () => {
   )
 })
 
-test('userinfo shows highest role, status, boosting and hex theme', () => {
+test('userinfo shows highest role, boosting and joined date', () => {
   const json = buildUserInfoContainer(target(), 'en-US').toJSON()
   const items = itemsOf(json)
 
@@ -130,11 +148,11 @@ test('userinfo shows highest role, status, boosting and hex theme', () => {
     items.map((item) => item.label),
     ['Information', 'General']
   )
-  assert.equal(items[0].expanded, true)
-  assert.notEqual(items[1].expanded, true)
+  assert.equal(items[0].expanded, false)
+  assert.equal(items[1].expanded, true)
   assert.equal(
     items[0].components[0].content,
-    `> -# **Highest Role:** <@&999>\n> -# **Status:** Do Not Disturb\n> -# **Boosting:** Since <t:${Math.floor(Date.UTC(2026, 6, 1) / 1000)}:R>\n> -# **Profile Theme:** #0a0a0a`
+    `> -# **Highest Role:** <@&999>\n> -# **Boosting:** Since <t:${Math.floor(Date.UTC(2026, 6, 1) / 1000)}:R>\n> -# **Joined** <t:${Math.floor(Date.UTC(2026, 5, 1) / 1000)}:R>`
   )
 })
 
@@ -172,7 +190,7 @@ test('userinfo shows none for a user outside the server and missing accent', () 
   const items = itemsOf(json)
   assert.equal(
     items[0].components[0].content,
-    '> -# **Highest Role:** None\n> -# **Status:** None\n> -# **Boosting:** None\n> -# **Profile Theme:** None'
+    '> -# **Highest Role:** None\n> -# **Boosting:** None\n> -# **Joined** None'
   )
 
   const menuItems = items[1].components[0].accessory?.groups[0].components ?? []
@@ -190,27 +208,18 @@ test('userinfo handles missing banner, presence, boost and role', () => {
   const member = mockMember({
     user: { bannerURL: () => null },
     premiumSince: null,
-    presence: null,
+    joinedTimestamp: null,
     roles: { highest: { id: GUILD_ID } }
   })
   const json = buildUserInfoContainer(target({ member }), 'en-US').toJSON()
   const items = itemsOf(json)
   assert.equal(
     items[0].components[0].content,
-    '> -# **Highest Role:** None\n> -# **Status:** Offline\n> -# **Boosting:** None\n> -# **Profile Theme:** #0a0a0a'
+    '> -# **Highest Role:** None\n> -# **Boosting:** None\n> -# **Joined** None'
   )
 
   const menuItems = items[1].components[0].accessory?.groups[0].components ?? []
   assert.equal(menuItems[1].url, 'https://cdn.discordapp.com/avatars/1/avatar.png')
-})
-
-test('userinfo status falls back to offline for an unknown presence status', () => {
-  const json = buildUserInfoContainer(
-    target({ member: mockMember({ presence: { status: 'invisible' } }) }),
-    'en-US'
-  ).toJSON()
-  const items = itemsOf(json)
-  assert.match(items[0].components[0].content ?? '', /\*\*Status:\*\* Offline/)
 })
 
 function mockGuild(members: GuildMember[] = []) {

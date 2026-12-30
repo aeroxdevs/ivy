@@ -10,8 +10,6 @@ export default {
     .setDescription(translate('en-US', 'serverinfo.description'))
     .setDescriptionLocalizations(localize('serverinfo.description')),
 
-  category: 'utility',
-
   async execute(interaction) {
     const locale = await resolveLocale(interaction.guildId)
 

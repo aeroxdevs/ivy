@@ -3,14 +3,16 @@ import type { Event } from '@/types/events'
 import { resolveLocale } from '@/services/locale'
 import { resolvePrefix } from '@/services/prefix'
 import { buildPrefixMentionContainer } from '@/utils/prefix'
-import { isBotMention } from '@/utils/mention'
 
 export default {
   async execute(message, client) {
     if (message.author.bot || !message.guild) return
 
     const botId = client.user?.id
-    if (!botId || !isBotMention(message.content, botId)) return
+    if (!botId || message.reference) return
+
+    const content = message.content.trim()
+    if (content !== `<@${botId}>` && content !== `<@!${botId}>`) return
 
     const prefix = await resolvePrefix(message.guildId)
     if (message.content.startsWith(prefix)) return

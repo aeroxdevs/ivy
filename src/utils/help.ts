@@ -2,6 +2,8 @@ import fs from 'fs'
 import path from 'path'
 import {
   ActionRowBuilder,
+  ButtonBuilder,
+  ButtonStyle,
   Colors,
   ContainerBuilder,
   MediaGalleryBuilder,
@@ -11,12 +13,15 @@ import {
   TextDisplayBuilder
 } from 'discord.js'
 import { translate, type Locale, type TranslationKey } from '@/i18n'
+import { ROLEPLAY_CATEGORIES } from '@/utils/roleplay'
+import { SUPPORT_SERVER_URL } from '@/utils/prefix'
 
 export const HELP_SELECT_ID = 'help:select'
+export const SOURCE_CODE_URL = 'https://github.com/shinoholic/ivy'
 export const HELP_BANNER_NAME = 'banner.png'
 export const HELP_BANNER_URL = `attachment://${HELP_BANNER_NAME}`
 
-export type HelpCategory = 'general' | 'utility' | 'settings'
+export type HelpCategory = 'utility' | 'roleplay' | 'settings'
 export type HelpView = HelpCategory | 'home'
 
 interface HelpCategoryInfo {
@@ -25,13 +30,23 @@ interface HelpCategoryInfo {
 }
 
 export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
-  general: {
-    labelKey: 'help.category.general',
-    commands: ['help', 'ping']
-  },
   utility: {
     labelKey: 'help.category.utility',
-    commands: ['serverinfo', 'userinfo']
+    commands: [
+      'help',
+      'ping',
+      'botinfo',
+      'userinfo',
+      'serverinfo',
+      'avatar',
+      'banner',
+      'guildbanner',
+      'guildicon'
+    ]
+  },
+  roleplay: {
+    labelKey: 'help.category.roleplay',
+    commands: [...ROLEPLAY_CATEGORIES]
   },
   settings: {
     labelKey: 'help.category.settings',
@@ -85,11 +100,25 @@ export function buildHelpHomeContainer(locale: Locale, includeBanner = true): Co
         '-# **Your all-in-one Discord bot for effortless server control and a better community experience.**'
       )
     )
+    .addActionRowComponents(
+      new ActionRowBuilder<ButtonBuilder>().addComponents(
+        new ButtonBuilder()
+          .setStyle(ButtonStyle.Link)
+          .setLabel('Source Code')
+          .setURL(SOURCE_CODE_URL),
+        new ButtonBuilder()
+          .setStyle(ButtonStyle.Link)
+          .setLabel('Support')
+          .setURL(SUPPORT_SERVER_URL)
+      )
+    )
     .addSeparatorComponents(new SeparatorBuilder())
     .addActionRowComponents(buildMenu(locale, 'home'))
     .addSeparatorComponents(new SeparatorBuilder())
     .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent('-# Use **`help (command)`** for more info.')
+      new TextDisplayBuilder().setContent(
+        '-# Use **`,help (command)`** for details about a specific command.'
+      )
     )
 }
 

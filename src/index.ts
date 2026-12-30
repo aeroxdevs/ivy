@@ -17,9 +17,9 @@ const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages,
-    GatewayIntentBits.MessageContent,
-    GatewayIntentBits.GuildPresences
+    GatewayIntentBits.MessageContent
     // GatewayIntentBits.GuildMembers,
+    // GatewayIntentBits.GuildPresences,
     // GatewayIntentBits.GuildMessageReactions,
     // GatewayIntentBits.GuildVoiceStates,
     // GatewayIntentBits.GuildModeration,

@@ -18,8 +18,9 @@ Thanks for your interest in Ivy. Contributions of any size are welcome: bug fixe
   - [4.4 Scripts](#44-scripts)
   - [4.5 Keep dependencies up to date](#45-keep-dependencies-up-to-date)
   - [4.6 Contribute changes](#46-contribute-changes)
-  - [4.7 Report a bug](#47-report-a-bug)
-  - [4.8 Suggest a feature](#48-suggest-a-feature)
+  - [4.7 Make a clean pull request](#47-make-a-clean-pull-request)
+  - [4.8 Report a bug](#48-report-a-bug)
+  - [4.9 Suggest a feature](#49-suggest-a-feature)
 - [5. Code Review Process](#5-code-review-process)
 - [6. AI-Assisted Contributions](#6-ai-assisted-contributions)
 - [7. Community](#7-community)
@@ -28,7 +29,7 @@ Thanks for your interest in Ivy. Contributions of any size are welcome: bug fixe
 
 ## 1. Introduction
 
-Ivy is an open source Discord bot by [shinoholic](https://shinoholic.bond), developed under [AeroX](https://aeroxdevs.in). Everyone who works on Ivy does so with their own time. Following these guidelines makes issues and pull requests faster to read, test, and merge.
+Ivy is an open source Discord bot by [shinoholic](https://shino.bond), developed under [AeroX](https://aeroxdevs.in). Everyone who works on Ivy does so with their own time. Following these guidelines makes issues and pull requests faster to read, test, and merge.
 
 ### 1.1 Why these guidelines exist
 
@@ -133,7 +134,7 @@ Ivy uses Prettier for formatting and ESLint for code quality.
 
 - Format your files with `pnpm format`.
 - Fix lint errors with `pnpm lint`.
-- Match the existing code: TypeScript strictness, the handler structure, and the `src/commands/<type>/<permission>/` folder layout.
+- Match the existing code: TypeScript strictness, the handler structure, and the `src/commands/<type>/<category>/` folder layout. Put commands in `Utility`, `Roleplay`, or `BotSettings` under `prefix` or `slash`.
 
 ### 4.4 Scripts
 
@@ -200,7 +201,44 @@ chore: add CONTRIBUTING.md
 ci: release only when package version changes
 ```
 
-### 4.7 Report a bug
+### 4.7 Make a clean pull request
+
+A clean pull request is small, focused, and easy to review. Follow these steps:
+
+1. Start from the latest `main` branch before you create your branch.
+
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b fix/help-reply-ping
+   ```
+
+2. Make one pull request for one change. Do not mix unrelated fixes, features, formatting, or dependency updates.
+3. Keep the diff small. Change only the files the task needs. Do not reformat untouched files.
+4. Run all checks from section 4.2 before you push.
+5. Rebase or merge `main` into your branch when `main` changes. Resolve conflicts locally before you ask for review.
+6. Push your branch and open the pull request against `main`.
+
+Write the pull request clearly:
+
+- Use a short title in the commit style, such as `fix: stop reply ping in help command`.
+- Say what changed and why.
+- Link the related issue, for example `Closes #12`.
+- List the checks you ran.
+- Add screenshots or a short video for command or UI changes.
+- Mention anything you could not test.
+
+Before you ask for review:
+
+- Check `Files changed` on GitHub. Make sure only the files for your change are there.
+- Remove secrets, `.env` files, debug logs, and unused code.
+- Keep commits small and clear. Maintainers may squash them on merge.
+- Reply to review comments and keep your branch up to date.
+- Do not force push after a reviewer starts reading unless they ask you to.
+- Do not edit the version in `package.json`. Maintainers do this for releases.
+- Delete your branch after the pull request is merged.
+
+### 4.8 Report a bug
 
 Open an issue on the [Issues](https://github.com/shinoholic/ivy/issues) page and include:
 
@@ -211,7 +249,7 @@ Open an issue on the [Issues](https://github.com/shinoholic/ivy/issues) page and
 - Your Node.js version.
 - The error or log output, with any tokens removed.
 
-### 4.8 Suggest a feature
+### 4.9 Suggest a feature
 
 Open an issue before you write code. Describe the feature, how you would use it, how it should work, and why many servers would benefit from it.
 
@@ -261,5 +299,5 @@ Use the [Issues](https://github.com/shinoholic/ivy/issues) page for bugs and fea
 ---
 
 <p align="center">
-  Built with care by <a href="https://shinoholic.bond">shinoholic</a> under <a href="https://aeroxdevs.in"><strong>AeroX</strong></a>
+  Built with care by <a href="https://shino.bond">shinoholic</a> under <a href="https://aeroxdevs.in"><strong>AeroX</strong></a>
 </p>

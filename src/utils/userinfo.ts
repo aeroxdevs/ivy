@@ -11,7 +11,7 @@ import {
   TextDisplayBuilder,
   ThumbnailBuilder
 } from 'discord.js'
-import { translate, type Locale, type TranslationKey } from '@/i18n'
+import { translate, type Locale } from '@/i18n'
 import type { UserInfoTarget } from '@/services/userinfo'
 
 export function buildUserInfoContainer(
@@ -29,7 +29,11 @@ export function buildUserInfoContainer(
   const header = [
     new TextDisplayBuilder().setContent(`## [${displayName}](${profileUrl}) (@${user.username})`)
   ]
-  if (lastMessageUrl) {
+  if (!member) {
+    const text = translate(locale, 'userinfo.notInGuild')
+    const line = text.endsWith('.') ? `> -# **${text.slice(0, -1)}**.` : `> -# **${text}**`
+    header.push(new TextDisplayBuilder().setContent(line))
+  } else if (lastMessageUrl) {
     header.push(
       new TextDisplayBuilder().setContent(
         `> ${translate(locale, 'userinfo.lastSeen', { link: lastMessageUrl })}`
@@ -49,34 +53,25 @@ export function buildUserInfoContainer(
       ? `<@&${highestRole.id}>`
       : translate(locale, 'userinfo.none')
 
-  const presenceStatus = member?.presence?.status
-  const status = !member
-    ? translate(locale, 'userinfo.none')
-    : translate(
-        locale,
-        presenceStatus === 'online' || presenceStatus === 'idle' || presenceStatus === 'dnd'
-          ? (`userinfo.status.${presenceStatus}` as TranslationKey)
-          : 'userinfo.status.offline'
-      )
-
   const boosting = member?.premiumSince
     ? translate(locale, 'userinfo.boostingSince', {
         since: `<t:${Math.floor(member.premiumSince.getTime() / 1000)}:R>`
       })
     : translate(locale, 'userinfo.none')
 
+  const joined = member?.joinedTimestamp
+    ? `<t:${Math.floor(member.joinedTimestamp / 1000)}:R>`
+    : translate(locale, 'userinfo.none')
+
   const information = new CollapsibleItemBuilder()
     .setLabel(translate(locale, 'userinfo.information'))
-    .setExpanded(true)
+    .setExpanded(false)
     .addTextDisplayComponents(
       new TextDisplayBuilder().setContent(
         [
           translate(locale, 'userinfo.highestRoleLine', { role }),
-          translate(locale, 'userinfo.statusLine', { status }),
           translate(locale, 'userinfo.boostingLine', { boosting }),
-          translate(locale, 'userinfo.profileThemeLine', {
-            color: user.hexAccentColor ?? translate(locale, 'userinfo.none')
-          })
+          translate(locale, 'userinfo.joinedLine', { joined })
         ]
           .map((line) => `> -# ${line}`)
           .join('\n')
@@ -101,6 +96,7 @@ export function buildUserInfoContainer(
 
   const general = new CollapsibleItemBuilder()
     .setLabel(translate(locale, 'userinfo.general'))
+    .setExpanded(true)
     .addSectionComponents(
       new SectionBuilder()
         .addTextDisplayComponents(

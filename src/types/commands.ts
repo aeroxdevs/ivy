@@ -10,7 +10,7 @@ import type {
 } from 'discord.js'
 
 export type CommandPermission = 'dev' | 'admin' | 'staff' | 'member'
-export type CommandCategory = 'general' | 'utility' | 'settings'
+export type CommandCategory = never // Add your own categories here, e.g. 'moderation' | 'fun' | 'utility'
 
 export type CooldownScope = 'user' | 'guild' | 'global'
 
@@ -25,6 +25,7 @@ export interface PrefixCommand {
   execute: (message: Message, args: string[], client: Client) => Promise<unknown>
   cooldown?: CooldownConfig
   category?: CommandCategory
+  permission?: CommandPermission
   aliases?: string[]
 }
 
@@ -41,6 +42,7 @@ export interface SlashCommand {
   execute: (interaction: ChatInputCommandInteraction, client: Client) => Promise<unknown>
   cooldown?: CooldownConfig
   category?: CommandCategory
+  permission?: CommandPermission
 }
 
 export interface SlashCommandInstance extends SlashCommand {
@@ -52,6 +54,7 @@ export interface ContextMenuCommand {
   execute: (interaction: ContextMenuCommandInteraction, client: Client) => Promise<unknown>
   cooldown?: CooldownConfig
   category?: CommandCategory
+  permission?: CommandPermission
 }
 
 export interface ContextMenuCommandInstance extends ContextMenuCommand {

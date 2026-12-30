@@ -7,7 +7,6 @@ import { buildUserInfoContainer } from '@/utils/userinfo'
 
 export default {
   aliases: ['ui'],
-  category: 'utility',
 
   async execute(message, args, client) {
     if (!message.guild) return

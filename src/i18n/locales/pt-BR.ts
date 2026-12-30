@@ -9,6 +9,8 @@ const ptBR: Record<TranslationKey, string> = {
   'ping.websocket': 'Minha latência de **websocket** é **{latency}** ms.',
   'ping.refresh': 'Atualizar',
 
+  'botinfo.description': 'Ver informações sobre o bot',
+
   'language.description': 'Altera o idioma do bot',
   'language.option': 'Idioma a usar',
   'language.invalid': 'Esse idioma não é suportado.',
@@ -39,8 +41,6 @@ const ptBR: Record<TranslationKey, string> = {
   'prefix.permission': 'Você precisa da permissão Gerenciar servidor para alterar o prefixo.',
   'prefix.usage': 'Use `{prefix}prefix set (prefix)` para alterar o prefixo.',
 
-  'help.description': 'Ver a lista de comandos',
-  'help.placeholder': 'Selecione uma categoria',
   'serverinfo.description': 'Veja informações deste servidor',
   'serverinfo.defaultDescription':
     'Uma comunidade com {members} membros, {text} canais de texto e {voice} canais de voz.',
@@ -57,6 +57,7 @@ const ptBR: Record<TranslationKey, string> = {
 
   'userinfo.description': 'Veja informações deste usuário',
   'userinfo.lastSeen': 'Visto por último em [Esta mensagem]({link})',
+  'userinfo.notInGuild': 'Este usuário não está no servidor.',
   'userinfo.optionUser': 'Usuário para ver',
   'userinfo.optionQuery': 'ID ou nome de usuário',
   'userinfo.notFound': 'Usuário não encontrado',
@@ -66,7 +67,7 @@ const ptBR: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**Status:** {status}',
   'userinfo.boostingLine': '**Impulsionando:** {boosting}',
   'userinfo.boostingSince': 'Desde {since}',
-  'userinfo.profileThemeLine': '**Tema do perfil:** {color}',
+  'userinfo.joinedLine': '**Entrou** {joined}',
   'userinfo.createdLine': '**Conta criada** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': 'Avatar',
@@ -78,10 +79,27 @@ const ptBR: Record<TranslationKey, string> = {
   'userinfo.status.dnd': 'Não perturbe',
   'userinfo.status.offline': 'Offline',
 
-  'help.category.general': 'Geral',
-  'help.category.utility': 'Utilitários',
+  'help.description': 'Ver a lista de comandos',
+  'help.placeholder': 'Selecione uma categoria',
+  'help.category.utility': 'Utilidades',
+  'help.category.roleplay': 'Roleplay',
   'help.category.settings': 'Configurações do bot',
-  'help.home': 'Início'
+  'help.home': 'Início',
+
+  'roleplay.description': 'Enviar um GIF de roleplay',
+  'roleplay.option': 'Usuário para usar',
+  'roleplay.subcommand': 'Enviar um GIF de {action}',
+
+  'avatar.description': 'Ver o avatar de um usuário',
+  'banner.description': 'Ver o banner de um usuário',
+  'guildbanner.description': 'Ver o banner do servidor',
+  'guildicon.description': 'Ver o ícone do servidor',
+  'utility.option': 'Usuário para ver',
+  'utility.userNotFound': 'Usuário não encontrado.',
+  'utility.noBanner': 'Este usuário não tem banner.',
+  'utility.noGuildBanner': 'Este servidor não tem banner.',
+  'utility.noGuildIcon': 'Este servidor não tem ícone.',
+  'utility.unavailable': 'Imagem indisponível.'
 }
 
 export default ptBR

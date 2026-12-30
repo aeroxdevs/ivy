@@ -9,6 +9,8 @@ const ja: Record<TranslationKey, string> = {
   'ping.websocket': '**WebSocket** のレイテンシは **{latency}** ms です。',
   'ping.refresh': '更新',
 
+  'botinfo.description': 'ボットの情報を表示します',
+
   'language.description': 'ボットの言語を変更します',
   'language.option': '使用する言語',
   'language.invalid': 'その言語はサポートされていません。',
@@ -40,8 +42,6 @@ const ja: Record<TranslationKey, string> = {
   'prefix.permission': 'プレフィックスを変更するには「サーバーを管理」権限が必要です。',
   'prefix.usage': 'プレフィックスを変更するには `{prefix}prefix set (prefix)` を使ってください。',
 
-  'help.description': 'コマンド一覧を表示',
-  'help.placeholder': 'カテゴリを選択',
   'serverinfo.description': 'このサーバーの情報を表示します',
   'serverinfo.defaultDescription':
     '{members} 人のメンバー、{text} 個のテキストチャンネル、{voice} 個のボイスチャンネルがあるコミュニティです。',
@@ -58,6 +58,7 @@ const ja: Record<TranslationKey, string> = {
 
   'userinfo.description': 'このユーザーの情報を表示します',
   'userinfo.lastSeen': '最後に確認された場所: [このメッセージ]({link})',
+  'userinfo.notInGuild': 'このユーザーはサーバーにいません。',
   'userinfo.optionUser': '表示するユーザー',
   'userinfo.optionQuery': 'ユーザーIDまたはユーザー名',
   'userinfo.notFound': 'ユーザーが見つかりません',
@@ -67,7 +68,7 @@ const ja: Record<TranslationKey, string> = {
   'userinfo.statusLine': '**ステータス:** {status}',
   'userinfo.boostingLine': '**ブースト中:** {boosting}',
   'userinfo.boostingSince': '{since} から',
-  'userinfo.profileThemeLine': '**プロフィールテーマ:** {color}',
+  'userinfo.joinedLine': '**参加日** {joined}',
   'userinfo.createdLine': '**アカウント作成日** {created}',
   'userinfo.idLine': '**ID**: {id}',
   'userinfo.avatar': 'アバター',
@@ -79,10 +80,27 @@ const ja: Record<TranslationKey, string> = {
   'userinfo.status.dnd': '取り込み中',
   'userinfo.status.offline': 'オフライン',
 
-  'help.category.general': '一般',
+  'help.description': 'コマンド一覧を表示',
+  'help.placeholder': 'カテゴリを選択',
   'help.category.utility': 'ユーティリティ',
+  'help.category.roleplay': 'ロールプレイ',
   'help.category.settings': 'ボット設定',
-  'help.home': 'ホーム'
+  'help.home': 'ホーム',
+
+  'roleplay.description': 'ロールプレイGIFを送信します',
+  'roleplay.option': '対象のユーザー',
+  'roleplay.subcommand': '{action}のGIFを送信します',
+
+  'avatar.description': 'ユーザーのアバターを表示します',
+  'banner.description': 'ユーザーのバナーを表示します',
+  'guildbanner.description': 'サーバーのバナーを表示します',
+  'guildicon.description': 'サーバーのアイコンを表示します',
+  'utility.option': '表示するユーザー',
+  'utility.userNotFound': 'ユーザーが見つかりません。',
+  'utility.noBanner': 'このユーザーにはバナーがありません。',
+  'utility.noGuildBanner': 'このサーバーにはバナーがありません。',
+  'utility.noGuildIcon': 'このサーバーにはアイコンがありません。',
+  'utility.unavailable': '画像を利用できません。'
 }
 
 export default ja
