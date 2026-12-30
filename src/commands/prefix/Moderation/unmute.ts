@@ -1,10 +1,10 @@
-import type { PrefixCommand } from '@/types/commands'
-import { runModerationPrefix } from '@/utils/moderation'
+import type { PrefixCommand } from "@/types/commands";
+import { runModerationPrefix } from "@/utils/moderation";
 
 export default {
-  permission: 'staff',
+	permission: "staff",
 
-  async execute(message, args) {
-    await runModerationPrefix('unmute', message, args)
-  }
-} satisfies PrefixCommand
+	async execute(message, args) {
+		await runModerationPrefix("unmute", message, args);
+	},
+} satisfies PrefixCommand;
