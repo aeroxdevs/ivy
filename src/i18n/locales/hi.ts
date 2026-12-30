@@ -100,6 +100,11 @@ const hi: Record<TranslationKey, string> = {
   'moderation.notBanned': 'यह यूज़र बैन नहीं है।',
   'moderation.failed': 'इस यूज़र को मॉडरेट नहीं किया जा सका।',
 
+  'kick.description': 'सदस्य को सर्वर से किक करें',
+  'softban.description': 'संदेश हटाने के लिए सदस्य को बैन करके अनबैन करें',
+  'moderation.kicked': '-# **{user}** (`{id}`) को किक कर दिया गया है।',
+  'moderation.softbanned': '-# **{user}** (`{id}`) को सॉफ्टबैन कर दिया गया है।',
+
   'help.description': 'कमांड सूची देखें',
   'help.placeholder': 'एक श्रेणी चुनें',
   'help.category.utility': 'उपयोगिता',

@@ -100,6 +100,11 @@ const ko: Record<TranslationKey, string> = {
   'moderation.notBanned': '이 사용자는 차단되지 않았습니다.',
   'moderation.failed': '이 사용자를 제재할 수 없습니다.',
 
+  'kick.description': '멤버를 서버에서 추방합니다',
+  'softban.description': '메시지를 삭제하기 위해 멤버를 차단한 뒤 차단을 해제합니다',
+  'moderation.kicked': '-# **{user}** (`{id}`) 사용자가 추방되었습니다.',
+  'moderation.softbanned': '-# **{user}** (`{id}`) 사용자가 소프트 차단되었습니다.',
+
   'help.description': '명령어 목록 보기',
   'help.placeholder': '카테고리 선택',
   'help.category.utility': '유틸리티',

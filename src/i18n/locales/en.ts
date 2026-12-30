@@ -98,6 +98,11 @@ const en = {
   'moderation.notBanned': 'This user is not banned.',
   'moderation.failed': 'Could not moderate this user.',
 
+  'kick.description': 'Kick a member from the server',
+  'softban.description': 'Ban and unban a member to delete their messages',
+  'moderation.kicked': '-# **{user}** (`{id}`) has been kicked.',
+  'moderation.softbanned': '-# **{user}** (`{id}`) has been softbanned.',
+
   'help.description': 'View the command list',
   'help.placeholder': 'Select a category',
   'help.category.utility': 'Utility',

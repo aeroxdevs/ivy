@@ -100,6 +100,11 @@ const ptBR: Record<TranslationKey, string> = {
   'moderation.notBanned': 'Este usuário não está banido.',
   'moderation.failed': 'Não foi possível moderar este usuário.',
 
+  'kick.description': 'Expulsa um membro do servidor',
+  'softban.description': 'Bane e desbane um membro para apagar suas mensagens',
+  'moderation.kicked': '-# **{user}** (`{id}`) foi expulso.',
+  'moderation.softbanned': '-# **{user}** (`{id}`) foi softbanido.',
+
   'help.description': 'Ver a lista de comandos',
   'help.placeholder': 'Selecione uma categoria',
   'help.category.utility': 'Utilidades',

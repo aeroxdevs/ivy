@@ -32,7 +32,7 @@ interface HelpCategoryInfo {
 export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
   moderation: {
     labelKey: 'help.category.moderation',
-    commands: ['ban', 'unban', 'mute', 'unmute']
+    commands: ['ban', 'unban', 'kick', 'softban', 'mute', 'unmute']
   },
   utility: {
     labelKey: 'help.category.utility',
