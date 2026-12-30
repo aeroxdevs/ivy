@@ -1,145 +1,138 @@
-import fs from 'fs'
-import path from 'path'
+import { Colors, type ContainerBuilder } from "discord.js";
+import fs from "fs";
+import path from "path";
+import { type Locale, type TranslationKey, translate } from "@/i18n";
 import {
-  ActionRowBuilder,
-  ButtonBuilder,
-  ButtonStyle,
-  Colors,
-  ContainerBuilder,
-  MediaGalleryBuilder,
-  MediaGalleryItemBuilder,
-  SeparatorBuilder,
-  StringSelectMenuBuilder,
-  TextDisplayBuilder
-} from 'discord.js'
-import { translate, type Locale, type TranslationKey } from '@/i18n'
-import { ROLEPLAY_CATEGORIES } from '@/utils/roleplay'
-import { SUPPORT_SERVER_URL } from '@/utils/prefix'
+	ActionRow,
+	baseContainer,
+	type ContainerChild,
+	linkButton,
+	MediaGallery,
+	SelectMenu,
+	type SelectOption,
+	Separator,
+	TextDisplay,
+} from "@/utils/components";
+import { SUPPORT_SERVER_URL } from "@/utils/prefix";
+import { ROLEPLAY_CATEGORIES } from "@/utils/roleplay";
 
-export const HELP_SELECT_ID = 'help:select'
-export const SOURCE_CODE_URL = 'https://github.com/shinoholic/ivy'
-export const HELP_BANNER_NAME = 'banner.png'
-export const HELP_BANNER_URL = `attachment://${HELP_BANNER_NAME}`
+export const HELP_SELECT_ID = "help:select";
+export const SOURCE_CODE_URL = "https://github.com/shinoholic/ivy";
+export const HELP_BANNER_NAME = "banner.png";
+export const HELP_BANNER_URL = `attachment://${HELP_BANNER_NAME}`;
 
-export type HelpCategory = 'moderation' | 'utility' | 'roleplay' | 'settings'
-export type HelpView = HelpCategory | 'home'
+export type HelpCategory = "moderation" | "utility" | "roleplay" | "settings";
+export type HelpView = HelpCategory | "home";
 
 interface HelpCategoryInfo {
-  labelKey: TranslationKey
-  commands: string[]
+	labelKey: TranslationKey;
+	commands: string[];
 }
 
 export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
-  moderation: {
-    labelKey: 'help.category.moderation',
-    commands: ['ban', 'unban', 'kick', 'softban', 'mute', 'unmute']
-  },
-  utility: {
-    labelKey: 'help.category.utility',
-    commands: [
-      'help',
-      'ping',
-      'botinfo',
-      'userinfo',
-      'serverinfo',
-      'avatar',
-      'banner',
-      'guildbanner',
-      'guildicon'
-    ]
-  },
-  roleplay: {
-    labelKey: 'help.category.roleplay',
-    commands: [...ROLEPLAY_CATEGORIES]
-  },
-  settings: {
-    labelKey: 'help.category.settings',
-    commands: ['prefix', 'language']
-  }
-}
+	moderation: {
+		labelKey: "help.category.moderation",
+		commands: ["ban", "unban", "kick", "softban", "mute", "unmute"],
+	},
+	utility: {
+		labelKey: "help.category.utility",
+		commands: [
+			"help",
+			"ping",
+			"botinfo",
+			"userinfo",
+			"serverinfo",
+			"avatar",
+			"banner",
+			"guildbanner",
+			"guildicon",
+		],
+	},
+	roleplay: {
+		labelKey: "help.category.roleplay",
+		commands: [...ROLEPLAY_CATEGORIES],
+	},
+	settings: {
+		labelKey: "help.category.settings",
+		commands: ["prefix", "language"],
+	},
+};
 
 export function helpBannerFiles(): { attachment: string; name: string }[] {
-  const file = path.join(process.cwd(), 'assets', HELP_BANNER_NAME)
-  return fs.existsSync(file) ? [{ attachment: file, name: HELP_BANNER_NAME }] : []
+	const file = path.join(process.cwd(), "assets", HELP_BANNER_NAME);
+	return fs.existsSync(file)
+		? [{ attachment: file, name: HELP_BANNER_NAME }]
+		: [];
 }
 
-function buildMenu(locale: Locale, view: HelpView): ActionRowBuilder<StringSelectMenuBuilder> {
-  const menu = new StringSelectMenuBuilder()
-    .setCustomId(HELP_SELECT_ID)
-    .setPlaceholder(translate(locale, 'help.placeholder'))
+function buildMenu(locale: Locale, view: HelpView) {
+	const options: SelectOption[] = [];
 
-  if (view !== 'home') {
-    menu.addOptions({
-      label: translate(locale, 'help.home'),
-      value: 'home'
-    })
-  }
+	if (view !== "home") {
+		options.push({
+			label: translate(locale, "help.home"),
+			value: "home",
+		});
+	}
 
-  for (const [value, info] of Object.entries(HELP_CATEGORIES) as [
-    HelpCategory,
-    HelpCategoryInfo
-  ][]) {
-    menu.addOptions({
-      label: translate(locale, info.labelKey),
-      value,
-      default: view === value
-    })
-  }
+	for (const [value, info] of Object.entries(HELP_CATEGORIES) as [
+		HelpCategory,
+		HelpCategoryInfo,
+	][]) {
+		options.push({
+			label: translate(locale, info.labelKey),
+			value,
+			default: view === value,
+		});
+	}
 
-  return new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu)
+	return ActionRow([
+		SelectMenu(translate(locale, "help.placeholder"), options, HELP_SELECT_ID),
+	]);
 }
 
-export function buildHelpHomeContainer(locale: Locale, includeBanner = true): ContainerBuilder {
-  const container = new ContainerBuilder().setAccentColor(Colors.White)
+export function buildHelpHomeContainer(
+	locale: Locale,
+	includeBanner = true,
+): ContainerBuilder {
+	const children: ContainerChild[] = [];
 
-  if (includeBanner) {
-    container.addMediaGalleryComponents(
-      new MediaGalleryBuilder().addItems(new MediaGalleryItemBuilder().setURL(HELP_BANNER_URL))
-    )
-  }
+	if (includeBanner) {
+		children.push(MediaGallery([HELP_BANNER_URL]));
+	}
 
-  return container
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(
-        '-# **Your all-in-one Discord bot for effortless server control and a better community experience.**'
-      )
-    )
-    .addActionRowComponents(
-      new ActionRowBuilder<ButtonBuilder>().addComponents(
-        new ButtonBuilder()
-          .setStyle(ButtonStyle.Link)
-          .setLabel('Source Code')
-          .setURL(SOURCE_CODE_URL),
-        new ButtonBuilder()
-          .setStyle(ButtonStyle.Link)
-          .setLabel('Support')
-          .setURL(SUPPORT_SERVER_URL)
-      )
-    )
-    .addSeparatorComponents(new SeparatorBuilder())
-    .addActionRowComponents(buildMenu(locale, 'home'))
-    .addSeparatorComponents(new SeparatorBuilder())
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(
-        '-# Use **`,help (command)`** for details about a specific command.'
-      )
-    )
+	children.push(
+		TextDisplay(
+			"-# **Your all-in-one Discord bot for effortless server control and a better community experience.**",
+		),
+		ActionRow([
+			linkButton("Source Code", SOURCE_CODE_URL),
+			linkButton("Support", SUPPORT_SERVER_URL),
+		]),
+		Separator(),
+		buildMenu(locale, "home"),
+		Separator(),
+		TextDisplay(
+			"-# Use **`,help (command)`** for details about a specific command.",
+		),
+	);
+
+	return baseContainer(children, Colors.White);
 }
 
 export function buildHelpCategoryContainer(
-  category: HelpCategory,
-  locale: Locale
+	category: HelpCategory,
+	locale: Locale,
 ): ContainerBuilder {
-  const info = HELP_CATEGORIES[category]
+	const info = HELP_CATEGORIES[category];
 
-  return new ContainerBuilder()
-    .setAccentColor(Colors.White)
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(`### ${translate(locale, info.labelKey)}`)
-    )
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(info.commands.map((name) => `\`${name}\``).join(' '))
-    )
-    .addSeparatorComponents(new SeparatorBuilder())
-    .addActionRowComponents(buildMenu(locale, category))
+	return baseContainer(
+		[
+			TextDisplay(`### ${translate(locale, info.labelKey)}`),
+			TextDisplay(info.commands.map((name) => `\`${name}\``).join(" ")),
+			Separator(),
+			buildMenu(locale, category),
+		],
+		Colors.White,
+	);
 }

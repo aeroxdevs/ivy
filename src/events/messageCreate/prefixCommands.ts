@@ -1,4 +1,4 @@
-import { EmbedBuilder, Message, Client } from 'discord.js'
+import { EmbedBuilder, type Message, type Client } from 'discord.js'
 import type { Event } from '@/types/events'
 import { hasPermission, checkCooldown, type PermissionContext } from '@/services/permissions'
 import { resolvePrefix } from '@/services/prefix'
