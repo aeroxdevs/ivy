@@ -93,6 +93,7 @@ const de: Record<TranslationKey, string> = {
 
   'help.description': 'Befehlsliste anzeigen',
   'help.placeholder': 'Wähle eine Kategorie',
+  'help.category.moderation': 'Moderation',
   'help.category.utility': 'Dienstprogramme',
   'help.category.roleplay': 'Rollenspiel',
   'help.category.settings': 'Bot-Einstellungen',
