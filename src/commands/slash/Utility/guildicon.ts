@@ -1,6 +1,6 @@
 import { SlashCommandBuilder } from "discord.js";
-import type { SlashCommand } from "@/types/commands";
 import { localize, translate } from "@/i18n";
+import type { SlashCommand } from "@/types/commands";
 import { runGuildImageSlash } from "@/utils/utility";
 
 export default {

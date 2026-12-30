@@ -1,6 +1,6 @@
 import { MessageFlags } from "discord.js";
-import type { ButtonHandler } from "@/types/interactions";
 import { resolveLocale } from "@/services/locale";
+import type { ButtonHandler } from "@/types/interactions";
 import { buildPingContainer } from "@/utils/ping";
 
 export default {

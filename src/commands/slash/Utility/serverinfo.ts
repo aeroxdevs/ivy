@@ -1,7 +1,7 @@
 import { EmbedBuilder, MessageFlags, SlashCommandBuilder } from "discord.js";
-import type { SlashCommand } from "@/types/commands";
 import { localize, translate } from "@/i18n";
 import { resolveLocale } from "@/services/locale";
+import type { SlashCommand } from "@/types/commands";
 import { buildServerInfoContainer } from "@/utils/serverinfo";
 
 export default {

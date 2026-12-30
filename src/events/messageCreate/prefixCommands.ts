@@ -1,13 +1,13 @@
-import { EmbedBuilder, type Message, type Client } from "discord.js";
-import type { Event } from "@/types/events";
+import { type Client, EmbedBuilder, type Message } from "discord.js";
+import { type TranslationKey, translate } from "@/i18n";
+import { resolveLocale } from "@/services/locale";
 import {
-	hasPermission,
 	checkCooldown,
+	hasPermission,
 	type PermissionContext,
 } from "@/services/permissions";
 import { resolvePrefix } from "@/services/prefix";
-import { translate, type TranslationKey } from "@/i18n";
-import { resolveLocale } from "@/services/locale";
+import type { Event } from "@/types/events";
 import logger from "@/utils/logger";
 
 const PERMISSION_KEYS: Record<string, TranslationKey | null> = {

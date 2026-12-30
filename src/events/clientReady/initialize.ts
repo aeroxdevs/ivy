@@ -1,8 +1,8 @@
-import mongoose from "mongoose";
 import { ActivityType } from "discord.js";
-import type { Event } from "@/types/events";
+import mongoose from "mongoose";
 import { mongoURL } from "@/config/env";
 import { deployApplicationCommands } from "@/handlers/commands";
+import type { Event } from "@/types/events";
 import logger from "@/utils/logger";
 
 export default {

@@ -1,6 +1,6 @@
 import { MessageFlags, SlashCommandBuilder } from "discord.js";
-import type { SlashCommand } from "@/types/commands";
 import { localize, translate } from "@/i18n";
+import type { SlashCommand } from "@/types/commands";
 import { buildBotInfoContainer } from "@/utils/botinfo";
 
 export default {

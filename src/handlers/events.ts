@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { Events, type Client } from "discord.js";
+import { type Client, Events } from "discord.js";
 import logger from "@/utils/logger";
 
 interface LoadError {

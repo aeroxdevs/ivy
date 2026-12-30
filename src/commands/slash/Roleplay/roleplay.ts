@@ -1,11 +1,11 @@
 import { SlashCommandBuilder } from "discord.js";
-import type { SlashCommand } from "@/types/commands";
 import { localize, translate } from "@/i18n";
+import type { SlashCommand } from "@/types/commands";
 import {
-	SLASH_ROLEPLAY_CATEGORIES,
+	type RoleplayCategory,
 	roleplaySubcommandLocalizations,
 	runRoleplaySlash,
-	type RoleplayCategory,
+	SLASH_ROLEPLAY_CATEGORIES,
 } from "@/utils/roleplay";
 
 const data = new SlashCommandBuilder()
