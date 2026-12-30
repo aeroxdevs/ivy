@@ -1,0 +1,10 @@
+import type { PrefixCommand } from "@/types/commands";
+import { runChannelTogglePrefix } from "@/utils/moderation";
+
+export default {
+	permission: "staff",
+
+	async execute(message) {
+		await runChannelTogglePrefix("hide", message);
+	},
+} satisfies PrefixCommand;
