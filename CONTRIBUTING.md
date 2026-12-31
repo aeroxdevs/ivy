@@ -1,6 +1,6 @@
 # Contributing to Ivy
 
-Thanks for your interest in Ivy. Contributions of any size are welcome: bug fixes, new features, translations, and documentation.
+Thanks for your interest in Ivy. Contributions of any size are welcome: bug fixes, new features, and documentation.
 
 ---
 
