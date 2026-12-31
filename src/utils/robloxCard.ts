@@ -7,7 +7,7 @@ import {
 	loadImage,
 	type SKRSContext2D,
 } from "@napi-rs/canvas";
-import type { RobloxUser } from "@/services/roblox";
+import type { RobloxUser } from "@/utils/roblox";
 
 const REGULAR_FONT = "Poppins";
 const SEMIBOLD_FONT = "Poppins SemiBold";
