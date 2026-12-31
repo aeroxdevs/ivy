@@ -1,6 +1,6 @@
 import { EmbedBuilder } from "discord.js";
-import { lookupRobloxUser } from "@/services/roblox";
 import type { PrefixCommand } from "@/types/commands";
+import { lookupRobloxUser } from "@/utils/roblox";
 import { renderRobloxCard } from "@/utils/robloxCard";
 
 export default {
