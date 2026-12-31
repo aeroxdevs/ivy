@@ -1,76 +1,55 @@
+import { Colors, type ContainerBuilder } from "discord.js";
 import {
-  ActionRowBuilder,
-  ButtonBuilder,
-  ButtonStyle,
-  Colors,
-  ContainerBuilder,
-  SeparatorBuilder,
-  TextDisplayBuilder
-} from 'discord.js'
-import { translate, type Locale } from '@/i18n'
+	ActionRow,
+	baseContainer,
+	linkButton,
+	Separator,
+	TextDisplay,
+} from "@/utils/components";
 
-export const SUPPORT_SERVER_URL = 'https://discord.gg/aerox'
+export const SUPPORT_SERVER_URL = "https://discord.gg/aerox";
 
 export function buildPrefixChangedContainer(
-  userId: string,
-  prefix: string,
-  locale: Locale
+	userId: string,
+	prefix: string,
 ): ContainerBuilder {
-  return new ContainerBuilder()
-    .setAccentColor(Colors.White)
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(
-        translate(locale, 'prefix.changed', {
-          user: `<@${userId}>`,
-          url: SUPPORT_SERVER_URL,
-          prefix
-        })
-      )
-    )
+	return baseContainer(
+		[
+			TextDisplay(
+				`<@${userId}> · [**Guild Prefix**](${SUPPORT_SERVER_URL}) has been **changed** to \`${prefix}\``,
+			),
+		],
+		Colors.White,
+	);
 }
 
 export function buildPrefixInfoContainer(
-  userId: string,
-  prefix: string,
-  locale: Locale
+	userId: string,
+	prefix: string,
 ): ContainerBuilder {
-  return new ContainerBuilder()
-    .setAccentColor(Colors.White)
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(
-        translate(locale, 'prefix.current', {
-          user: `<@${userId}>`,
-          url: SUPPORT_SERVER_URL,
-          prefix
-        })
-      )
-    )
+	return baseContainer(
+		[
+			TextDisplay(
+				`<@${userId}> · [**Guild Prefix**](${SUPPORT_SERVER_URL}) for this **server** is \`${prefix}\``,
+			),
+		],
+		Colors.White,
+	);
 }
 
 export function buildPrefixMentionContainer(
-  userId: string,
-  guildName: string,
-  prefix: string,
-  locale: Locale
+	userId: string,
+	guildName: string,
+	prefix: string,
 ): ContainerBuilder {
-  return new ContainerBuilder()
-    .setAccentColor(Colors.White)
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(
-        translate(locale, 'prefix.mention', {
-          user: `<@${userId}>`,
-          guild: guildName,
-          prefix
-        })
-      )
-    )
-    .addSeparatorComponents(new SeparatorBuilder())
-    .addActionRowComponents(
-      new ActionRowBuilder<ButtonBuilder>().addComponents(
-        new ButtonBuilder()
-          .setStyle(ButtonStyle.Link)
-          .setLabel(translate(locale, 'prefix.support'))
-          .setURL(SUPPORT_SERVER_URL)
-      )
-    )
+	return baseContainer(
+		[
+			TextDisplay(
+				`<@${userId}> My prefix in ${guildName} is **${prefix}**\nChange it with \`${prefix}prefix set (prefix)\``,
+			),
+			Separator(),
+			ActionRow([linkButton("Support Server", SUPPORT_SERVER_URL)]),
+		],
+		Colors.White,
+	);
 }

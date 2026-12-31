@@ -1,30 +1,25 @@
+import { Colors, type ContainerBuilder } from "discord.js";
 import {
-  ButtonBuilder,
-  ButtonStyle,
-  Colors,
-  ContainerBuilder,
-  SectionBuilder,
-  TextDisplayBuilder
-} from 'discord.js'
-import { translate, type Locale } from '@/i18n'
+	baseContainer,
+	baseSection,
+	secondaryButton,
+	TextDisplay,
+} from "@/utils/components";
 
-export const PING_REFRESH_ID = 'ping:refresh'
+export const PING_REFRESH_ID = "ping:refresh";
 
-export function buildPingContainer(websocketLatency: number, locale: Locale): ContainerBuilder {
-  return new ContainerBuilder()
-    .setAccentColor(Colors.White)
-    .addSectionComponents(
-      new SectionBuilder()
-        .addTextDisplayComponents(
-          new TextDisplayBuilder().setContent(
-            translate(locale, 'ping.websocket', { latency: websocketLatency })
-          )
-        )
-        .setButtonAccessory(
-          new ButtonBuilder()
-            .setCustomId(PING_REFRESH_ID)
-            .setLabel(translate(locale, 'ping.refresh'))
-            .setStyle(ButtonStyle.Secondary)
-        )
-    )
+export function buildPingContainer(websocketLatency: number): ContainerBuilder {
+	return baseContainer(
+		[
+			baseSection(
+				[
+					TextDisplay(
+						`My **websocket** latency is **${websocketLatency}** ms.`,
+					),
+				],
+				secondaryButton("Refresh", PING_REFRESH_ID),
+			),
+		],
+		Colors.White,
+	);
 }

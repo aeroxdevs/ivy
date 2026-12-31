@@ -1,77 +1,79 @@
-import { EmbedBuilder, Message, Client } from 'discord.js'
-import type { Event } from '@/types/events'
-import { hasPermission, checkCooldown, type PermissionContext } from '@/services/permissions'
-import { resolvePrefix } from '@/services/prefix'
-import { translate, type TranslationKey } from '@/i18n'
-import { resolveLocale } from '@/services/locale'
-import logger from '@/utils/logger'
+import { type Client, EmbedBuilder, type Message } from "discord.js";
+import {
+	checkCooldown,
+	hasPermission,
+	type PermissionContext,
+} from "@/services/permissions";
+import { resolvePrefix } from "@/services/prefix";
+import type { Event } from "@/types/events";
+import logger from "@/utils/logger";
 
-const PERMISSION_KEYS: Record<string, TranslationKey | null> = {
-  dev: 'permission.dev',
-  admin: 'permission.admin',
-  staff: 'permission.staff',
-  member: null
-}
+const PERMISSION_MESSAGES: Record<string, string> = {
+	dev: "This command is restricted to developers",
+	admin: "This command requires Administrator permissions",
+	staff: "This command requires a staff role",
+};
 
 export default {
-  async execute(message: Message, client: Client): Promise<void> {
-    if (message.author.bot || !message.guild) return
+	async execute(message: Message, client: Client): Promise<void> {
+		if (message.author.bot || !message.guild) return;
 
-    const guildPrefix = await resolvePrefix(message.guildId)
-    if (!message.content.startsWith(guildPrefix)) return
+		const guildPrefix = await resolvePrefix(message.guildId);
+		if (!message.content.startsWith(guildPrefix)) return;
 
-    const args = message.content.slice(guildPrefix.length).trim().split(/ +/)
-    const commandName = args.shift()?.toLowerCase()
-    if (!commandName) return
+		const args = message.content.slice(guildPrefix.length).trim().split(/ +/);
+		const commandName = args.shift()?.toLowerCase();
+		if (!commandName) return;
 
-    const command = client.prefixCommands.get(commandName)
-    if (!command) return
+		const command = client.prefixCommands.get(commandName);
+		if (!command) return;
 
-    const locale = await resolveLocale(message.guildId)
+		const context: PermissionContext = {
+			member: message.member,
+			guildId: message.guildId,
+		};
 
-    const context: PermissionContext = {
-      member: message.member,
-      guildId: message.guildId
-    }
+		const allowed = await hasPermission(context, command.permission);
+		if (!allowed) {
+			const embed = new EmbedBuilder()
+				.setColor("Red")
+				.setDescription(
+					PERMISSION_MESSAGES[command.permission ?? ""] ??
+						"You do not have permission to use this command",
+				);
+			await message.reply({ embeds: [embed] });
+			return;
+		}
 
-    const allowed = await hasPermission(context, command.permission)
-    if (!allowed) {
-      const embed = new EmbedBuilder()
-        .setColor('Red')
-        .setDescription(
-          translate(locale, PERMISSION_KEYS[command.permission] ?? 'permission.denied')
-        )
-      await message.reply({ embeds: [embed] })
-      return
-    }
+		const remaining = checkCooldown({
+			command: command.name,
+			userId: message.author.id,
+			guildId: message.guildId,
+			cooldown: command.cooldown,
+		});
+		if (remaining) {
+			const embed = new EmbedBuilder()
+				.setColor("Yellow")
+				.setDescription(
+					`Wait **${remaining}s** before using this command again`,
+				);
+			await message.reply({ embeds: [embed] });
+			return;
+		}
 
-    const remaining = checkCooldown({
-      command: command.name,
-      userId: message.author.id,
-      guildId: message.guildId,
-      cooldown: command.cooldown
-    })
-    if (remaining) {
-      const embed = new EmbedBuilder()
-        .setColor('Yellow')
-        .setDescription(translate(locale, 'cooldown.command', { seconds: remaining }))
-      await message.reply({ embeds: [embed] })
-      return
-    }
+		try {
+			await command.execute(message, args, client);
+		} catch (error) {
+			logger.error("Prefix command failed", {
+				command: commandName,
+				message: error instanceof Error ? error.message : "Unknown error",
+			});
 
-    try {
-      await command.execute(message, args, client)
-    } catch (error) {
-      logger.error('Prefix command failed', {
-        command: commandName,
-        message: error instanceof Error ? error.message : 'Unknown error'
-      })
+			const embed = new EmbedBuilder()
+				.setColor("Red")
+				.setDescription("An error occurred while executing the command");
 
-      const embed = new EmbedBuilder()
-        .setColor('Red')
-        .setDescription(translate(locale, 'error.command'))
-
-      await message.reply({ embeds: [embed] })
-    }
-  }
-} satisfies Event<'messageCreate'>
+			await message.reply({ embeds: [embed] });
+		}
+	},
+} satisfies Event<"messageCreate">;
