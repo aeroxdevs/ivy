@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import path from "node:path";
 import {
 	createCanvas,
 	GlobalFonts,
@@ -11,21 +11,20 @@ import type { RobloxUser } from "@/services/roblox";
 
 const REGULAR_FONT = "Poppins";
 const SEMIBOLD_FONT = "Poppins SemiBold";
-const require = createRequire(import.meta.url);
+const EMOJI_FONT = "Noto Emoji";
+const FONT_DIR = path.join(process.cwd(), "assets", "fonts");
 
-function registerFont(weight: number, name: string) {
+function registerFont(file: string, name: string) {
 	try {
-		const file = require.resolve(
-			`@fontsource/poppins/files/poppins-latin-${weight}-normal.woff2`,
-		);
-		GlobalFonts.register(readFileSync(file), name);
+		GlobalFonts.register(readFileSync(path.join(FONT_DIR, file)), name);
 	} catch {
 		// Font missing: canvas falls back to a default font.
 	}
 }
 
-registerFont(400, REGULAR_FONT);
-registerFont(600, SEMIBOLD_FONT);
+registerFont("Poppins-Regular.ttf", REGULAR_FONT);
+registerFont("Poppins-SemiBold.ttf", SEMIBOLD_FONT);
+registerFont("NotoEmoji.ttf", EMOJI_FONT);
 
 const WIDTH = 1200;
 const HEIGHT = 420;
@@ -218,12 +217,12 @@ function drawStats(
 		if (stat.icon === "group") drawGroupIcon(ctx, iconX, iconY, COLORS.muted);
 
 		ctx.fillStyle = COLORS.muted;
-		ctx.font = `21px "${REGULAR_FONT}"`;
+		ctx.font = `21px "${REGULAR_FONT}", "${EMOJI_FONT}"`;
 		ctx.textBaseline = "alphabetic";
 		ctx.fillText(stat.label, x + 64, boxY + 52);
 
 		ctx.fillStyle = COLORS.text;
-		ctx.font = `30px "${SEMIBOLD_FONT}"`;
+		ctx.font = `30px "${SEMIBOLD_FONT}", "${EMOJI_FONT}"`;
 		ctx.fillText(stat.value, x + 64, boxY + 92);
 	});
 }
@@ -265,11 +264,11 @@ export async function renderRobloxCard(user: RobloxUser): Promise<Buffer> {
 	ctx.textBaseline = "alphabetic";
 	const name = `@${user.name}`;
 	ctx.fillStyle = COLORS.text;
-	ctx.font = `56px "${SEMIBOLD_FONT}"`;
+	ctx.font = `56px "${SEMIBOLD_FONT}", "${EMOJI_FONT}"`;
 	ctx.fillText(name, 365, 146);
 	const bioText = user.description.trim() || "This user does not have a Bio.";
 	ctx.fillStyle = COLORS.muted;
-	ctx.font = `30px "${REGULAR_FONT}"`;
+	ctx.font = `30px "${REGULAR_FONT}", "${EMOJI_FONT}"`;
 	const bioLines = wrapBio(ctx, bioText.replace(/\s+/g, " "), 755, 2);
 	bioLines.forEach((line, index) => {
 		ctx.fillText(line, 365, 200 + index * 36);

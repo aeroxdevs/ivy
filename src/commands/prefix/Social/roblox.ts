@@ -1,7 +1,6 @@
-import { Colors, EmbedBuilder, MessageFlags } from "discord.js";
+import { EmbedBuilder } from "discord.js";
 import { lookupRobloxUser } from "@/services/roblox";
 import type { PrefixCommand } from "@/types/commands";
-import { baseContainer, MediaGallery, TextDisplay } from "@/utils/components";
 import { renderRobloxCard } from "@/utils/robloxCard";
 
 export default {
@@ -37,17 +36,8 @@ export default {
 		const card = await renderRobloxCard(user);
 		const name = `${user.name}.png`;
 		await message.reply({
-			components: [
-				baseContainer(
-					[
-						TextDisplay(`**${user.displayName || user.name}**'s Roblox Card!`),
-						MediaGallery([`attachment://${name}`]),
-					],
-					Colors.White,
-				),
-			],
+			content: `**${user.displayName || user.name}**'s Roblox Card!`,
 			files: [{ attachment: card, name }],
-			flags: MessageFlags.IsComponentsV2,
 		});
 	},
 } satisfies PrefixCommand;

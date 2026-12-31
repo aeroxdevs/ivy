@@ -1,12 +1,6 @@
-import {
-	Colors,
-	EmbedBuilder,
-	MessageFlags,
-	SlashCommandBuilder,
-} from "discord.js";
+import { EmbedBuilder, SlashCommandBuilder } from "discord.js";
 import { lookupRobloxUser } from "@/services/roblox";
 import type { SlashCommand } from "@/types/commands";
-import { baseContainer, MediaGallery, TextDisplay } from "@/utils/components";
 import { renderRobloxCard } from "@/utils/robloxCard";
 
 export default {
@@ -40,17 +34,8 @@ export default {
 		const card = await renderRobloxCard(user);
 		const name = `${user.name}.png`;
 		await interaction.editReply({
-			components: [
-				baseContainer(
-					[
-						TextDisplay(`**${user.displayName || user.name}**'s Roblox Card!`),
-						MediaGallery([`attachment://${name}`]),
-					],
-					Colors.White,
-				),
-			],
+			content: `**${user.displayName || user.name}**'s Roblox Card!`,
 			files: [{ attachment: card, name }],
-			flags: MessageFlags.IsComponentsV2,
 		});
 	},
 } satisfies SlashCommand;
