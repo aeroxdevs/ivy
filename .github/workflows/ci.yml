@@ -1,0 +1,149 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  pull_request_target:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    if: github.event_name != 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      install: ${{ steps.install.outcome }}
+      lint: ${{ steps.lint.outcome }}
+      format: ${{ steps.format.outcome }}
+      typecheck: ${{ steps.typecheck.outcome }}
+      build: ${{ steps.build.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - id: install
+        run: pnpm install --frozen-lockfile
+      - id: lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm lint --reporter=github
+      - id: format
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm format:check --reporter=github
+      - id: typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm typecheck
+      - id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm build
+      - name: Summary
+        if: ${{ !cancelled() }}
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          {
+            echo "| Check | Result |"
+            echo "| --- | --- |"
+            echo "$STEPS" | jq -r 'to_entries[] | "| \(.key) | \(.value.outcome) |"'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  report:
+    needs: checks
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'pull_request_target' ||
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v9
+        env:
+          RESULTS: ${{ toJSON(needs.checks.outputs) }}
+          CHECKS_RESULT: ${{ needs.checks.result }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const number = context.payload.pull_request.number;
+
+            let pr;
+            for (let i = 0; i < 10; i++) {
+              ({ data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number }));
+              if (pr.mergeable !== null) break;
+              await new Promise((r) => setTimeout(r, 3000));
+            }
+
+            const isTarget = context.eventName === "pull_request_target";
+            const isFork = pr.head.repo?.full_name !== `${owner}/${repo}`;
+            if (isTarget && !isFork && pr.mergeable !== false) return;
+
+            const passed = process.env.CHECKS_RESULT === "success";
+            let verdict;
+            if (pr.mergeable === false) verdict = "Not mergeable: resolve the merge conflicts.";
+            else if (pr.mergeable === null) verdict = "GitHub hasn't finished computing mergeability.";
+            else if (pr.draft) verdict = "No conflicts, but this is still a draft.";
+            else if (isTarget) verdict = "No conflicts. See the Checks tab for CI results.";
+            else if (!passed) verdict = "No conflicts, but CI failed.";
+            else verdict = "No conflicts and CI passed.";
+
+            const results = JSON.parse(process.env.RESULTS || "{}") ?? {};
+            const rows = Object.entries(results)
+              .map(([name, result]) => `| ${name} | ${result} |`);
+
+            let behind = null;
+            try {
+              const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                owner, repo, basehead: `${pr.base.ref}...${pr.head.sha}`,
+              });
+              behind = data.behind_by;
+            } catch (error) {
+              core.warning(`Could not compare branches: ${error.message}`);
+            }
+
+            const details = [
+              `${pr.changed_files} files changed, +${pr.additions} -${pr.deletions}`,
+              ...(behind ? [`${behind} commits behind \`${pr.base.ref}\``] : []),
+            ];
+
+            const marker = "<!-- ci-report -->";
+            const body = [
+              marker,
+              "### CI report",
+              verdict,
+              "",
+              ...details.map((d) => `- ${d}`),
+              ...(rows.length ? ["", "| Check | Result |", "| --- | --- |", ...rows] : []),
+              "",
+              `Commit ${pr.head.sha.slice(0, 7)} · [run logs](${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId})`,
+              "Reviews and branch protection rules may still block merging.",
+            ].join("\n");
+
+            await core.summary.addRaw(body).write();
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: number,
+            });
+            const old = comments.find(
+              (c) => c.user?.login === "github-actions[bot]" && c.body?.startsWith(marker),
+            );
+
+            if (old) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: old.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: number, body });
+            }
