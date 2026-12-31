@@ -12,6 +12,10 @@ export default {
 		logger.success(`Logged in as ${client.user.tag}`);
 
 		await deployApplicationCommands(client);
+		client.lavalink.init({
+			id: client.user.id,
+			username: client.user.username,
+		});
 
 		try {
 			await mongoose.connect(mongoURL, { serverSelectionTimeoutMS: 5_000 });

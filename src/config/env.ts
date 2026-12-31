@@ -30,6 +30,10 @@ const envSchema = z
 			(value) => (value === "" ? undefined : value),
 			snowflake.optional(),
 		),
+		LAVALINK_HOST: z.string().default("localhost"),
+		LAVALINK_PORT: z.coerce.number().int().min(1).max(65535).default(2333),
+		LAVALINK_PASSWORD: z.string().default("youshallnotpass"),
+		LAVALINK_SSL: z.stringbool().default(false),
 
 		// Add your own variables here:
 		// API_KEY: z.string().min(1)
@@ -62,4 +66,8 @@ export const {
 	MONGO_URL: mongoURL,
 	DEPLOY_GLOBAL: deployGlobal,
 	GUILD_ID: guildId,
+	LAVALINK_HOST: lavalinkHost,
+	LAVALINK_PORT: lavalinkPort,
+	LAVALINK_PASSWORD: lavalinkPassword,
+	LAVALINK_SSL: lavalinkSSL,
 } = parsed.data;

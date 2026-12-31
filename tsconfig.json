@@ -22,5 +22,5 @@
     "skipLibCheck": true,
     "sourceMap": true
   },
-  "include": ["src", "tsup.config.ts"]
+  "include": ["src", "tsup.config.ts", "src/commands/slash/music/play/.ts"]
 }
