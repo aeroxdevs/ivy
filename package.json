@@ -25,6 +25,8 @@
   ],
   "license": "GPL-3.0-or-later",
   "dependencies": {
+    "@fontsource/poppins": "^6.0.0",
+    "@napi-rs/canvas": "^1.2.1",
     "discord.js": "^14.29.0",
     "dokdo": "^1.1.0",
     "dotenv": "^18.0.10",
