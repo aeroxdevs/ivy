@@ -30,15 +30,21 @@ export default {
 
 		if (!track) return;
 		const accent = await artworkColor(track.info.artworkUrl);
-		void sendNowplaying(client, player, {
-			components: [
-				buildNowPlaying(track, {
-					accent,
-					paused: player.paused,
-					loop: player.loop,
-				}),
-			],
-			flags: MessageFlags.IsComponentsV2,
-		});
+		if (player.queue.current !== track) return;
+		void sendNowplaying(
+			client,
+			player,
+			{
+				components: [
+					buildNowPlaying(track, {
+						accent,
+						paused: player.paused,
+						loop: player.loop,
+					}),
+				],
+				flags: MessageFlags.IsComponentsV2,
+			},
+			() => player.queue.current === track,
+		);
 	},
 };

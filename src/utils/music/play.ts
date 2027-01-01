@@ -49,7 +49,7 @@ async function searchResult(
 	const track = result.tracks[0];
 	await enrichTrackMetadata(track);
 	await player.queue.add(track);
-	const position = player.queue.current ? player.queue.size : 1;
+	const position = player.queue.size;
 	return {
 		ok: true,
 		components: [buildAddedTrack(track, position)],

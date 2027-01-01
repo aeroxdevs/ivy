@@ -1,6 +1,7 @@
 import type { ChatInputCommandInteraction, Message } from "discord.js";
 import { MessageFlags } from "discord.js";
 import type { PlayerStructure } from "hoshimi";
+import { refreshNowplaying } from "./events";
 import {
 	fail,
 	type MusicResult,
@@ -30,7 +31,9 @@ async function pauseResult(player: PlayerStructure): Promise<MusicResult> {
 export async function runPausePrefix(message: Message): Promise<void> {
 	const player = await prefixPlayer(message);
 	if (!player) return;
-	await prefixReply(message)(await pauseResult(player));
+	const result = await pauseResult(player);
+	await prefixReply(message)(result);
+	if (result.ok) await refreshNowplaying(message.client, player);
 }
 
 export async function runPauseSlash(
@@ -38,5 +41,7 @@ export async function runPauseSlash(
 ): Promise<void> {
 	const player = await slashPlayer(interaction);
 	if (!player) return;
-	await slashReply(interaction)(await pauseResult(player));
+	const result = await pauseResult(player);
+	await slashReply(interaction)(result);
+	if (result.ok) await refreshNowplaying(interaction.client, player);
 }

@@ -61,6 +61,10 @@ function truncate(value: string, max: number): string {
 	return text.length > max ? `${text.slice(0, max - 3)}...` : text;
 }
 
+function cleanTitle(value: string | null | undefined): string {
+	return truncate(sanitize(value || "") || "Unknown title", MAX_TITLE);
+}
+
 export function trackRequester(track: TrackLike | null): string {
 	const requester = track?.requester as
 		| { id?: string; username?: string }
@@ -72,10 +76,7 @@ export function trackRequester(track: TrackLike | null): string {
 
 export function trackLabel(track: TrackLike | null): string {
 	if (!track) return "Unknown track";
-	const title = truncate(
-		sanitize(track.info.title || "Unknown title"),
-		MAX_TITLE,
-	);
+	const title = cleanTitle(track.info.title);
 	const author = track.info.author
 		? ` - ${truncate(sanitize(track.info.author), MAX_AUTHOR)}`
 		: "";
@@ -84,10 +85,7 @@ export function trackLabel(track: TrackLike | null): string {
 
 export function trackLinkedLabel(track: TrackLike | null): string {
 	if (!track) return "Unknown track";
-	const title = truncate(
-		sanitize(track.info.title || "Unknown title"),
-		MAX_TITLE,
-	);
+	const title = cleanTitle(track.info.title);
 	const author = track.info.author
 		? ` - ${truncate(sanitize(track.info.author), MAX_AUTHOR)}`
 		: "";
@@ -132,10 +130,7 @@ export function buildNowPlaying(
 	state: NowPlayingState = {},
 ): ContainerBuilder {
 	const { accent = Colors.White, paused = false, loop } = state;
-	const title = truncate(
-		sanitize(track.info.title || "Unknown title"),
-		MAX_TITLE,
-	);
+	const title = cleanTitle(track.info.title);
 	const author = track.info.author
 		? truncate(sanitize(track.info.author), MAX_AUTHOR)
 		: "";
@@ -187,10 +182,7 @@ export function buildAddedTrack(
 	track: TrackLike,
 	position: number,
 ): ContainerBuilder {
-	const title = truncate(
-		sanitize(track.info.title || "Unknown title"),
-		MAX_TITLE,
-	);
+	const title = cleanTitle(track.info.title);
 	const author = track.info.author
 		? ` - ${truncate(sanitize(track.info.author), MAX_AUTHOR)}`
 		: "";
@@ -274,10 +266,7 @@ export function buildQueueContainer(
 	if (!current) children.push(TextDisplay("### Queue"), Separator());
 
 	if (current) {
-		const title = truncate(
-			sanitize(current.info.title || "Unknown title"),
-			MAX_TITLE,
-		);
+		const title = cleanTitle(current.info.title);
 		const author = current.info.author
 			? truncate(sanitize(current.info.author), MAX_AUTHOR)
 			: "";

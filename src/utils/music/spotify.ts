@@ -82,7 +82,7 @@ async function getToken(forceRefresh = false): Promise<TokenState | null> {
 
 async function searchSpotify(query: string): Promise<SpotifySearchTrack[]> {
 	let token = await getToken();
-	if (!token) return [];
+	if (!token) throw new Error("Spotify token unavailable");
 
 	for (let attempt = 0; attempt < 2; attempt++) {
 		const response = await fetch(QUERY_URL, {
@@ -119,15 +119,11 @@ async function searchSpotify(query: string): Promise<SpotifySearchTrack[]> {
 
 		if ((response.status === 401 || response.status === 403) && attempt === 0) {
 			token = await getToken(true);
-			if (!token) return [];
+			if (!token) throw new Error("Spotify token unavailable");
 			continue;
 		}
 		if (!response.ok) {
-			logger.warn("Spotify search failed", {
-				status: response.status,
-				reason: response.statusText,
-			});
-			return [];
+			throw new Error(`Spotify search failed with status ${response.status}`);
 		}
 
 		const data = (await response.json()) as {
@@ -153,7 +149,7 @@ function normalize(value: string): string {
 		.replace(/[\u0300-\u036f]/g, "")
 		.toLowerCase()
 		.replace(/&/g, " and ")
-		.replace(/[^a-z0-9]+/g, " ")
+		.replace(/[^\p{L}\p{N}]+/gu, " ")
 		.trim();
 }
 
@@ -208,16 +204,15 @@ function pickMatch(
 			return compactHaystack.includes(normalized.replace(/\s+/g, ""));
 		});
 
-		const score = (exact ? 2 : 0) + (artistMatch ? 2 : 0);
-		if (exact && !artistMatch && score <= bestScore) continue;
-		if (contains && !artistMatch) continue;
+		if (!artistMatch) continue;
+		const score = exact ? 4 : 2;
 		if (score > bestScore) {
 			best = track;
 			bestScore = score;
 		}
 	}
 
-	return bestScore >= 2 ? best : null;
+	return best;
 }
 
 export async function searchSpotifyTrack(
