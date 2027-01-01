@@ -3,11 +3,13 @@ import { MessageFlags } from "discord.js";
 import { LoadType, type PlayerStructure } from "hoshimi";
 import {
 	fail,
+	type MusicPayload,
 	type MusicResult,
 	prefixMember,
 	slashMember,
 	voiceError,
 } from "./shared";
+import { buildAddedTrack, buildNotice, buildPlaylistCard } from "./ui";
 
 async function searchResult(
 	player: PlayerStructure,
@@ -27,16 +29,35 @@ async function searchResult(
 		await player.queue.add(result.tracks);
 		return {
 			ok: true,
-			content: `Added **${result.tracks.length}** tracks from the playlist **${result.playlist?.info.name}** to the queue.`,
+			components: [
+				buildPlaylistCard(
+					result.playlist?.info.name ?? "Playlist",
+					result.tracks,
+				),
+			],
+			flags: MessageFlags.IsComponentsV2,
 		};
 	}
 	const track = result.tracks[0];
 	await player.queue.add(track);
-	return { ok: true, content: `Added **${track.info.title}** to the queue.` };
+	return {
+		ok: true,
+		components: [buildAddedTrack(track)],
+		flags: MessageFlags.IsComponentsV2,
+	};
 }
 
 async function startPlayer(player: PlayerStructure): Promise<void> {
 	if (!player.playing && !player.paused) await player.play();
+}
+
+function resultPayload(result: MusicResult): MusicPayload {
+	return result.ok
+		? { components: result.components, flags: result.flags }
+		: {
+				components: [buildNotice("Play", result.content)],
+				flags: MessageFlags.IsComponentsV2,
+			};
 }
 
 export async function runPlayPrefix(
@@ -62,14 +83,15 @@ export async function runPlayPrefix(
 	if (!player.connected) await player.connect();
 
 	const replyMessage = await message.reply({
-		content: "Searching for music...",
+		components: [buildNotice("Play", "Searching for music...")],
+		flags: MessageFlags.IsComponentsV2,
 	});
 	const result = await searchResult(player, args.join(" "), {
 		id: message.author.id,
 		username: message.author.username,
 		displayName: member.displayName,
 	});
-	await replyMessage.edit({ content: result.content });
+	await replyMessage.edit(resultPayload(result));
 	if (result.ok) await startPlayer(player);
 }
 
@@ -108,6 +130,6 @@ export async function runPlaySlash(
 			displayName: member.displayName,
 		},
 	);
-	await interaction.editReply({ content: result.content });
+	await interaction.editReply(resultPayload(result));
 	if (result.ok) await startPlayer(player);
 }

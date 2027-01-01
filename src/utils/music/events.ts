@@ -1,24 +1,9 @@
 import type { Client, Message, SendableChannels } from "discord.js";
-import type { PlayerStructure, TrackStructure } from "hoshimi";
+import type { PlayerStructure } from "hoshimi";
+import type { MusicPayload } from "./shared";
 
 const NOWPLAYING_KEY = "nowplaying";
 type NowplayingRef = { channelId: string; messageId: string };
-
-export function trackLabel(track: TrackStructure | null): string {
-	if (!track) return "Unknown track";
-	const title = track.info.title || "Unknown title";
-	const author = track.info.author ? ` by ${track.info.author}` : "";
-	return `**${title}**${author}`;
-}
-
-export function trackRequester(track: TrackStructure | null): string {
-	const requester = track?.requester as
-		| { id?: string; username?: string }
-		| undefined;
-	if (requester?.id) return `<@${requester.id}>`;
-	if (requester?.username) return requester.username;
-	return "Unknown";
-}
 
 export function resolvePlayerChannel(
 	client: Client,
@@ -34,12 +19,12 @@ export function resolvePlayerChannel(
 export async function sendToPlayerChannel(
 	client: Client,
 	player: PlayerStructure,
-	content: string,
+	payload: MusicPayload,
 ): Promise<void> {
 	const channel = resolvePlayerChannel(client, player);
 	if (!channel) return;
 	try {
-		await channel.send({ content });
+		await channel.send(payload);
 	} catch {
 		// Missing permissions or deleted channel;
 	}
@@ -62,13 +47,13 @@ export async function clearNowplaying(
 export async function sendNowplaying(
 	client: Client,
 	player: PlayerStructure,
-	content: string,
+	payload: MusicPayload,
 ): Promise<void> {
 	const channel = resolvePlayerChannel(client, player);
 	if (!channel) return;
 	await clearNowplaying(client, player);
 	try {
-		const message: Message = await channel.send({ content });
+		const message: Message = await channel.send(payload);
 		await player.data.set(NOWPLAYING_KEY, {
 			channelId: message.channelId,
 			messageId: message.id,

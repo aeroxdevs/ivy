@@ -1,22 +1,23 @@
 import type { ChatInputCommandInteraction, Message } from "discord.js";
-import type { PlayerStructure } from "hoshimi";
-import {
-	type MusicResult,
-	prefixPlayer,
-	prefixReply,
-	slashPlayer,
-	slashReply,
-} from "./shared";
+import { MessageFlags } from "discord.js";
+import type { TrackStructure } from "hoshimi";
+import { buildQueueConfirmPrompt } from "./queue";
+import { prefixPlayer, slashPlayer } from "./shared";
 
-async function stopResult(player: PlayerStructure): Promise<MusicResult> {
-	await player.stop({ destroy: true, clearQueue: true, leaveVoice: true });
-	return { ok: true, content: "Stopped the music and cleared the queue." };
+function stopPrompt(track: TrackStructure | null, userId: string) {
+	return buildQueueConfirmPrompt({
+		content: "Stop playback, clear the queue, and leave the voice channel?",
+		confirmLabel: "Stop",
+		kind: "stop",
+		userId,
+		track,
+	});
 }
 
 export async function runStopPrefix(message: Message): Promise<void> {
 	const player = await prefixPlayer(message);
 	if (!player) return;
-	await prefixReply(message)(await stopResult(player));
+	await message.reply(stopPrompt(player.queue.current, message.author.id));
 }
 
 export async function runStopSlash(
@@ -24,5 +25,8 @@ export async function runStopSlash(
 ): Promise<void> {
 	const player = await slashPlayer(interaction);
 	if (!player) return;
-	await slashReply(interaction)(await stopResult(player));
+	await interaction.reply({
+		...stopPrompt(player.queue.current, interaction.user.id),
+		flags: MessageFlags.Ephemeral,
+	});
 }

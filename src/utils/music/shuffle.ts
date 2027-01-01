@@ -1,4 +1,5 @@
 import type { ChatInputCommandInteraction, Message } from "discord.js";
+import { MessageFlags } from "discord.js";
 import type { PlayerStructure } from "hoshimi";
 import {
 	fail,
@@ -8,16 +9,17 @@ import {
 	slashPlayer,
 	slashReply,
 } from "./shared";
+import { buildNotice } from "./ui";
 
 async function shuffleResult(player: PlayerStructure): Promise<MusicResult> {
 	if (player.queue.size < 2) {
 		return fail("There are not enough songs in the queue to shuffle.");
 	}
-	player.queue.shuffle();
-	const nextTrack = player.queue.tracks[0];
+	await player.queue.shuffle();
 	return {
 		ok: true,
-		content: `Shuffled the queue. Next song: **${nextTrack.info.title}**`,
+		components: [buildNotice("Shuffled", "Shuffled the queue.")],
+		flags: MessageFlags.IsComponentsV2,
 	};
 }
 

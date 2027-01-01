@@ -1,4 +1,5 @@
 import type { ChatInputCommandInteraction, Message } from "discord.js";
+import { MessageFlags } from "discord.js";
 import type { PlayerStructure } from "hoshimi";
 import {
 	fail,
@@ -9,6 +10,7 @@ import {
 	slashPlayer,
 	slashReply,
 } from "./shared";
+import { buildNotice, trackDuration, trackLabel } from "./ui";
 
 export function parseSeekPosition(input: string): number | null {
 	const text = input.trim();
@@ -49,7 +51,16 @@ async function seekResult(
 		);
 	}
 	await player.seek(position);
-	return { ok: true, content: `Seeked to **${formatDuration(position)}**.` };
+	return {
+		ok: true,
+		components: [
+			buildNotice(
+				"Seeked",
+				`${trackLabel(track)} · ${formatDuration(position)} of ${trackDuration(track)}`,
+			),
+		],
+		flags: MessageFlags.IsComponentsV2,
+	};
 }
 
 export async function runSeekPrefix(

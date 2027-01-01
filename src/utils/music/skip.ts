@@ -1,4 +1,5 @@
 import type { ChatInputCommandInteraction, Message } from "discord.js";
+import { MessageFlags } from "discord.js";
 import type { PlayerStructure } from "hoshimi";
 import {
 	fail,
@@ -8,6 +9,7 @@ import {
 	slashPlayer,
 	slashReply,
 } from "./shared";
+import { buildNotice, trackLabel } from "./ui";
 
 async function skipResult(
 	player: PlayerStructure,
@@ -19,11 +21,19 @@ async function skipResult(
 	if (position < 1 || position > player.queue.size) {
 		return fail(`Enter a number from 1 to ${player.queue.size}.`);
 	}
-	const target = player.queue.tracks[position - 1];
+	const target = player.queue.tracks[position - 1] ?? player.queue.current;
 	await player.skip({ to: position });
 	return {
 		ok: true,
-		content: `Skipped to: **${target?.info.title ?? "the next song"}**`,
+		components: [
+			buildNotice(
+				"Skipped",
+				target
+					? `Skipped to ${trackLabel(target)}`
+					: "Skipped the current track.",
+			),
+		],
+		flags: MessageFlags.IsComponentsV2,
 	};
 }
 

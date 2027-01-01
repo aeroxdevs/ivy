@@ -4,6 +4,7 @@ import type {
 	ChannelSelectMenuInteraction,
 	Client,
 	MentionableSelectMenuInteraction,
+	MenuActionItemInteraction,
 	ModalSubmitInteraction,
 	RoleSelectMenuInteraction,
 	StringSelectMenuInteraction,
@@ -23,6 +24,7 @@ export interface InteractionHandler<T> {
 }
 
 export type ButtonHandler = InteractionHandler<ButtonInteraction>;
+export type OverflowMenuHandler = InteractionHandler<MenuActionItemInteraction>;
 export type ModalHandler = InteractionHandler<ModalSubmitInteraction>;
 export type SelectMenuHandler = InteractionHandler<AnySelectMenuInteraction>;
 export type StringSelectMenuHandler =
@@ -44,7 +46,8 @@ export type AnySelectMenuHandler =
 	| MentionableSelectMenuHandler
 	| ChannelSelectMenuHandler;
 
-export type InteractionHandlerKind = "buttons" | "modals" | "selectMenus";
+export type InteractionHandlerKind =
+	"buttons" | "modals" | "selectMenus" | "overflowMenus";
 
 export interface ParsedCustomId {
 	base: string;
