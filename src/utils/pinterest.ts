@@ -743,7 +743,7 @@ export function buildPinterestContainer(
 					.setDisabled(isLast),
 				new ButtonBuilder()
 					.setStyle(ButtonStyle.Secondary)
-					.setLabel("⇅")
+					.setLabel(`${page + 1}/${total}`)
 					.setCustomId(pinterestSortId(session.id)),
 				new ButtonBuilder()
 					.setStyle(ButtonStyle.Danger)
