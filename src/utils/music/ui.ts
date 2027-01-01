@@ -13,6 +13,10 @@ import {
 	Collapsible,
 	CollapsibleItem,
 	type ContainerChild,
+	MenuActionItem,
+	MenuActionItemStyle,
+	OverflowMenu,
+	OverflowMenuGroup,
 	Separator,
 	secondaryButton,
 	successButton,
@@ -131,7 +135,7 @@ export function buildNowPlaying(
 	track: TrackLike,
 	state: NowPlayingState = {},
 ): ContainerBuilder {
-	const { accent = Colors.White, paused = false, loop } = state;
+	const { accent = Colors.White, paused = false, loop = LoopMode.Off } = state;
 	const title = cleanTitle(track.info.title);
 	const author = cleanAuthor(track.info.author);
 	const uri = safeUri(track.info.uri);
@@ -143,16 +147,38 @@ export function buildNowPlaying(
 		artwork && /^https?:\/\//.test(artwork)
 			? baseSection([text], Thumbnail("Track artwork", artwork))
 			: text;
-	const loopActive = loop === LoopMode.Track || loop === LoopMode.Queue;
-	const controls = ActionRow([
+	const menu = OverflowMenu([
+		OverflowMenuGroup([
+			MenuActionItem("Loop Off", {
+				customId: "music:loop:off",
+				disabled: loop === LoopMode.Off,
+			}),
+			MenuActionItem("Loop Track", {
+				customId: "music:loop:track",
+				disabled: loop === LoopMode.Track,
+			}),
+			MenuActionItem("Loop Queue", {
+				customId: "music:loop:queue",
+				disabled: loop === LoopMode.Queue,
+			}),
+		]),
+		OverflowMenuGroup([
+			MenuActionItem("Shuffle", {
+				customId: "music:shuffle",
+			}),
+			MenuActionItem("Clear Queue", {
+				customId: "music:clear",
+				style: MenuActionItemStyle.Danger,
+			}),
+		]),
+	]);
+	const controls = ActionRow<ButtonBuilder | OverflowMenuBuilder>([
 		paused
 			? successButton("Play", "music:toggle")
 			: secondaryButton("Pause", "music:toggle"),
 		secondaryButton("Skip", "music:skip"),
 		secondaryButton("Stop", "music:stop"),
-		loopActive
-			? successButton("Loop", "music:loop")
-			: secondaryButton("Loop", "music:loop"),
+		menu,
 	]);
 	return baseContainer([section, controls], accent);
 }

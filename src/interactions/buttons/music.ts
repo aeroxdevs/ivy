@@ -12,10 +12,6 @@ import {
 const NO_PLAYER = "There is no music playing in this server.";
 const EPHEMERAL = MessageFlags.IsComponentsV2 | MessageFlags.Ephemeral;
 
-function toggleLoopMode(mode: LoopMode): LoopMode {
-	return mode === LoopMode.Off ? LoopMode.Track : LoopMode.Off;
-}
-
 export default {
 	async execute(interaction, params, client) {
 		const [action = ""] = params;
@@ -168,21 +164,13 @@ export default {
 			return;
 		}
 
-		if (action !== "toggle" && action !== "loop") return;
+		if (action !== "toggle") return;
 
 		await interaction.deferUpdate();
 		try {
-			if (action === "toggle") {
-				await player.setPaused(!player.paused);
-			} else {
-				player.setLoop(toggleLoopMode(player.loop));
-			}
+			await player.setPaused(!player.paused);
 		} catch {
-			await fail(
-				action === "toggle"
-					? "Could not change the playback state."
-					: "Could not change the loop mode.",
-			);
+			await fail("Could not change the playback state.");
 			return;
 		}
 
@@ -206,21 +194,10 @@ export default {
 			})
 			.catch(() => {});
 
-		const notice =
-			action === "toggle"
-				? { prefix: player.paused ? "Paused" : "Resumed" }
-				: {
-						prefix: "Loop",
-						message:
-							player.loop === LoopMode.Track
-								? "Looping the current track."
-								: "Loop disabled.",
-					};
-		const message =
-			notice.message ?? `${notice.prefix} ${trackLinkedLabel(track)}`;
+		const prefix = player.paused ? "Paused" : "Resumed";
 		await interaction
 			.followUp({
-				components: [buildNotice("", message)],
+				components: [buildNotice("", `${prefix} ${trackLinkedLabel(track)}`)],
 				flags: EPHEMERAL,
 			})
 			.catch(() => {});
