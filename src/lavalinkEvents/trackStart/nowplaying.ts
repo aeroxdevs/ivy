@@ -5,6 +5,8 @@ import { artworkColor } from "@/utils/music/color";
 import { sendNowplaying, sendToPlayerChannel } from "@/utils/music/events";
 import { buildNotice, buildNowPlaying } from "@/utils/music/ui";
 
+const startIds = new WeakMap<PlayerStructure, number>();
+
 export default {
 	async execute(
 		client: Client,
@@ -29,8 +31,12 @@ export default {
 		}
 
 		if (!track) return;
+		const startId = (startIds.get(player) ?? 0) + 1;
+		startIds.set(player, startId);
+		const isStillCurrent = () =>
+			startIds.get(player) === startId && player.queue.current === track;
 		const accent = await artworkColor(track.info.artworkUrl);
-		if (player.queue.current !== track) return;
+		if (!isStillCurrent()) return;
 		void sendNowplaying(
 			client,
 			player,
@@ -44,7 +50,7 @@ export default {
 				],
 				flags: MessageFlags.IsComponentsV2,
 			},
-			() => player.queue.current === track,
+			isStillCurrent,
 		);
 	},
 };

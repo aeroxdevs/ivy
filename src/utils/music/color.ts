@@ -139,8 +139,32 @@ async function extract(url: string): Promise<number> {
 	if (!response.ok) return Colors.White;
 	const type = response.headers.get("content-type") ?? "";
 	if (type && !type.startsWith("image/")) return Colors.White;
-	const buffer = Buffer.from(await response.arrayBuffer());
-	if (buffer.length === 0 || buffer.length > MAX_BYTES) return Colors.White;
+	const contentLength = Number(response.headers.get("content-length"));
+	if (Number.isFinite(contentLength) && contentLength > MAX_BYTES) {
+		await response.body?.cancel();
+		return Colors.White;
+	}
+	const reader = response.body?.getReader();
+	if (!reader) return Colors.White;
+	const chunks: Uint8Array[] = [];
+	let total = 0;
+	try {
+		while (true) {
+			const { done, value } = await reader.read();
+			if (done) break;
+			if (!value) continue;
+			total += value.byteLength;
+			if (total > MAX_BYTES) {
+				await reader.cancel();
+				return Colors.White;
+			}
+			chunks.push(value);
+		}
+	} finally {
+		reader.releaseLock();
+	}
+	if (total === 0) return Colors.White;
+	const buffer = Buffer.concat(chunks, total);
 
 	const image = await loadImage(buffer);
 	const canvas = createCanvas(SAMPLE_SIZE, SAMPLE_SIZE);

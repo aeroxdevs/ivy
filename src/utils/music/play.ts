@@ -1,6 +1,6 @@
 import type { ChatInputCommandInteraction, Message } from "discord.js";
 import { MessageFlags } from "discord.js";
-import { LoadType, type PlayerStructure } from "hoshimi";
+import { LoadType, type PlayerStructure, SearchSources } from "hoshimi";
 import {
 	fail,
 	type MusicPayload,
@@ -9,7 +9,6 @@ import {
 	slashMember,
 	voiceError,
 } from "./shared";
-import { enrichTrackMetadata } from "./spotify";
 import {
 	buildAddedTrack,
 	buildNotice,
@@ -29,7 +28,11 @@ async function searchResult(
 	query: string,
 	requester: { id: string; username: string; displayName: string },
 ): Promise<MusicResult> {
-	const result = await player.search({ query, requester });
+	const result = await player.search({
+		query,
+		source: SearchSources.Spotify,
+		requester,
+	});
 	if (result.loadType === LoadType.Error) {
 		return fail(
 			`An error occurred while searching for music: ${result.exception?.message}`,
@@ -47,7 +50,6 @@ async function searchResult(
 		};
 	}
 	const track = result.tracks[0];
-	await enrichTrackMetadata(track);
 	await player.queue.add(track);
 	const position = player.queue.size;
 	return {

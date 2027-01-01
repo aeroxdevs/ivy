@@ -92,10 +92,17 @@ export default {
 			const current = player.queue.current;
 			if (player.loop === LoopMode.Track && current) {
 				await interaction.deferUpdate();
+				let requeued = false;
 				try {
 					await player.queue.unshift(current);
+					requeued = true;
 					await player.skip();
 				} catch {
+					if (requeued && player.queue.tracks[0] === current) {
+						await player.queue
+							.remove((t, index) => index === 0 && t === current)
+							.catch(() => {});
+					}
 					await fail("Could not skip the track.");
 					return;
 				}

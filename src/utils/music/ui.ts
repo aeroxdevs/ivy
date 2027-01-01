@@ -166,14 +166,14 @@ function ordinal(n: number): string {
 
 export function buildSearchingTrack(): ContainerBuilder {
 	return baseContainer(
-		[TextDisplay("🔍 | **Searching for requested track...**")],
+		[TextDisplay("**Searching for requested track...**")],
 		Colors.White,
 	);
 }
 
 export function buildSearchingPlaylist(): ContainerBuilder {
 	return baseContainer(
-		[TextDisplay("🔍 | **Searching for requested playlist...**")],
+		[TextDisplay("**Searching for requested playlist...**")],
 		Colors.White,
 	);
 }

@@ -17,8 +17,19 @@ async function skipResult(
 ): Promise<MusicResult> {
 	const current = player.queue.current;
 	if (position === 1 && player.loop === LoopMode.Track && current) {
-		await player.queue.unshift(current);
-		await player.skip();
+		let requeued = false;
+		try {
+			await player.queue.unshift(current);
+			requeued = true;
+			await player.skip();
+		} catch {
+			if (requeued && player.queue.tracks[0] === current) {
+				await player.queue
+					.remove((t, index) => index === 0 && t === current)
+					.catch(() => {});
+			}
+			return fail("Could not skip the track.");
+		}
 		return {
 			ok: true,
 			components: [
