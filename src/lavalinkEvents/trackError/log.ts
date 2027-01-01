@@ -5,7 +5,7 @@ import type {
 	TrackStructure,
 } from "hoshimi";
 import { sendToPlayerChannel } from "@/utils/music/events";
-import { buildNotice, trackLabel } from "@/utils/music/ui";
+import { buildNotice, trackLinkedLabel } from "@/utils/music/ui";
 
 export default {
 	execute(
@@ -18,7 +18,7 @@ export default {
 			components: [
 				buildNotice(
 					"Playback Error",
-					`Failed to play ${trackLabel(track)}: ${payload.exception?.message ?? "Unknown error"}`,
+					`Failed to play ${trackLinkedLabel(track)}: ${payload.exception?.message ?? "Unknown error"}`,
 					Colors.Red,
 				),
 			],

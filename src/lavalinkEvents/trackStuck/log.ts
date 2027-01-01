@@ -1,7 +1,7 @@
 import { type Client, Colors, MessageFlags } from "discord.js";
 import type { PlayerStructure, TrackStructure } from "hoshimi";
 import { sendToPlayerChannel } from "@/utils/music/events";
-import { buildNotice, trackLabel } from "@/utils/music/ui";
+import { buildNotice, trackLinkedLabel } from "@/utils/music/ui";
 
 export default {
 	execute(
@@ -13,7 +13,7 @@ export default {
 			components: [
 				buildNotice(
 					"Playback Error",
-					`Track stuck: ${trackLabel(track)}`,
+					`Track stuck: ${trackLinkedLabel(track)}`,
 					Colors.Red,
 				),
 			],

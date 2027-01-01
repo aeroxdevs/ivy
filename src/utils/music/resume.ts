@@ -9,7 +9,7 @@ import {
 	slashPlayer,
 	slashReply,
 } from "./shared";
-import { buildNotice, trackLabel } from "./ui";
+import { buildNotice, trackLinkedLabel } from "./ui";
 
 async function resumeResult(player: PlayerStructure): Promise<MusicResult> {
 	if (!player.paused) return fail("The music is not paused.");
@@ -20,7 +20,7 @@ async function resumeResult(player: PlayerStructure): Promise<MusicResult> {
 		components: [
 			buildNotice(
 				"Resumed",
-				current ? trackLabel(current) : "Playback resumed.",
+				current ? `Resumed ${trackLinkedLabel(current)}` : "Playback resumed.",
 			),
 		],
 		flags: MessageFlags.IsComponentsV2,

@@ -1,6 +1,7 @@
 import { type Client, Colors, MessageFlags } from "discord.js";
 import type { PlayerStructure, TrackStartEvent, TrackStructure } from "hoshimi";
 import { ensureBotCanSpeak } from "@/utils/core/voice";
+import { artworkColor } from "@/utils/music/color";
 import { sendNowplaying, sendToPlayerChannel } from "@/utils/music/events";
 import { buildNotice, buildNowPlaying } from "@/utils/music/ui";
 
@@ -28,8 +29,15 @@ export default {
 		}
 
 		if (!track) return;
+		const accent = await artworkColor(track.info.artworkUrl);
 		void sendNowplaying(client, player, {
-			components: [buildNowPlaying(track)],
+			components: [
+				buildNowPlaying(track, {
+					accent,
+					paused: player.paused,
+					loop: player.loop,
+				}),
+			],
 			flags: MessageFlags.IsComponentsV2,
 		});
 	},

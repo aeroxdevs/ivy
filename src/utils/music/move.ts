@@ -9,7 +9,7 @@ import {
 	slashPlayer,
 	slashReply,
 } from "./shared";
-import { buildNotice, trackLabel } from "./ui";
+import { buildNotice, trackLinkedLabel } from "./ui";
 
 async function moveResult(
 	player: PlayerStructure,
@@ -41,7 +41,10 @@ async function moveResult(
 	return {
 		ok: true,
 		components: [
-			buildNotice("Moved", `Moved ${trackLabel(track)} to position **${to}**.`),
+			buildNotice(
+				"Moved",
+				`Moved ${trackLinkedLabel(track)} to position **${to}**.`,
+			),
 		],
 		flags: MessageFlags.IsComponentsV2,
 	};
