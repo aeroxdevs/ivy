@@ -9,6 +9,7 @@ import logger from "@/utils/core/logger";
 
 const HANDLER_FOLDERS: InteractionHandlerKind[] = [
 	"buttons",
+	"overflowMenus",
 	"modals",
 	"selectMenus",
 ];
@@ -27,6 +28,8 @@ export default async function loadInteractions(
 
 		for (const { customId, handler } of loaded) {
 			if (folder === "buttons") client.buttonHandlers.set(customId, handler);
+			else if (folder === "overflowMenus")
+				client.overflowMenuHandlers.set(customId, handler);
 			else if (folder === "modals") client.modalHandlers.set(customId, handler);
 			else client.selectMenuHandlers.set(customId, handler);
 		}

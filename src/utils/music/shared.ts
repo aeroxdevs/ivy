@@ -12,7 +12,6 @@ import type { PlayerStructure } from "hoshimi";
 import { checkVoice } from "@/utils/core/voice";
 
 export type MusicPayload = {
-	content?: string;
 	components?: (ContainerBuilder | ActionRowBuilder<ButtonBuilder>)[];
 	flags?: MessageFlags.IsComponentsV2;
 };
@@ -25,10 +24,11 @@ export const fail = (content: string): MusicResult => ({
 	content,
 });
 
-export function toReply(result: MusicResult): MusicPayload {
+export function toReply(
+	result: MusicResult,
+): MusicPayload | { content: string } {
 	if (!result.ok) return { content: result.content };
 	return {
-		content: result.content,
 		components: result.components,
 		flags: result.flags,
 	};

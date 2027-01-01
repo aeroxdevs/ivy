@@ -1,8 +1,8 @@
 import type { PrefixCommand } from "@/types/commands";
-import { runRoleplayPrefix } from "@/utils/roleplay/roleplay";
+import { runRemovePrefix } from "@/utils/music/remove";
 
 export default {
 	async execute(message, args) {
-		await runRoleplayPrefix("stop", message, args);
+		await runRemovePrefix(message, args);
 	},
 } satisfies PrefixCommand;

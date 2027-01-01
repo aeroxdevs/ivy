@@ -37,7 +37,7 @@ export function loopKeyFromMode(mode: LoopMode): LoopKey {
 export function buildLoopContainer(activeMode: LoopMode): ContainerBuilder {
 	const activeKey = loopKeyFromMode(activeMode);
 	const activeLabel =
-		LOOP_MODES.find((entry) => entry.key === activeKey)?.label ?? "Off";
+		LOOP_MODES.find(({ key }) => key === activeKey)?.label ?? "Off";
 
 	return baseContainer(
 		[

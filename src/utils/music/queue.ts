@@ -1,7 +1,23 @@
 import type { ChatInputCommandInteraction, Message } from "discord.js";
-import { ActionRowBuilder, type ButtonBuilder } from "discord.js";
+import {
+	ActionRowBuilder,
+	type ButtonBuilder,
+	type ContainerBuilder,
+	MessageFlags,
+	type SectionBuilder,
+} from "discord.js";
 import type { PlayerStructure } from "hoshimi";
-import { secondaryButton } from "@/utils/core/components";
+import {
+	ActionRow,
+	baseSection,
+	dangerButton,
+	MenuActionItem,
+	MenuActionItemStyle,
+	OverflowMenu,
+	OverflowMenuGroup,
+	secondaryButton,
+	TextDisplay,
+} from "@/utils/core/components";
 import {
 	fail,
 	type MusicResult,
@@ -10,27 +26,66 @@ import {
 	slashPlayer,
 	slashReply,
 } from "./shared";
+import {
+	buildQueueContainer,
+	type TrackLike,
+	trackIdentity,
+	trackLabel,
+	trackMeta,
+} from "./ui";
 
-export const QUEUE_ITEMS_PER_PAGE = 10;
+export const QUEUE_ITEMS_PER_PAGE = 5;
+export const QUEUE_FIRST_PAGE_ITEMS = 4;
 export const QUEUE_PAGE_PREFIX = "queue";
 
-export function paginateQueue(lines: readonly string[], requestedPage: number) {
-	const totalPages = Math.max(
-		1,
-		Math.ceil(lines.length / QUEUE_ITEMS_PER_PAGE),
-	);
-	const page = Math.min(Math.max(1, requestedPage), totalPages);
-	const start = (page - 1) * QUEUE_ITEMS_PER_PAGE;
+export type QueueConfirmKind = "clear" | "stop";
+
+function queueControlId(action: string, page: number): string {
+	return `${QUEUE_PAGE_PREFIX}:${action}:0:${page}`;
+}
+
+function queueControlMenu(page: number, trackCount: number) {
+	return OverflowMenu([
+		OverflowMenuGroup([
+			MenuActionItem("Reverse", {
+				customId: queueControlId("reverse", page),
+				disabled: trackCount < 2,
+			}),
+			MenuActionItem("Shuffle", {
+				customId: queueControlId("shuffle", page),
+				disabled: trackCount < 2,
+			}),
+			MenuActionItem("Clear", {
+				customId: queueControlId("clear", page),
+				style: MenuActionItemStyle.Danger,
+				disabled: trackCount === 0,
+			}),
+		]),
+	]);
+}
+
+function queuePageRange(page: number): { start: number; count: number } {
+	if (page === 1) return { start: 0, count: QUEUE_FIRST_PAGE_ITEMS };
 	return {
-		page,
-		totalPages,
-		pageLines: lines.slice(start, start + QUEUE_ITEMS_PER_PAGE),
+		start: QUEUE_FIRST_PAGE_ITEMS + (page - 2) * QUEUE_ITEMS_PER_PAGE,
+		count: QUEUE_ITEMS_PER_PAGE,
 	};
 }
 
-export function queueContent(lines: readonly string[]): string {
-	const body = lines.length > 0 ? lines.join("\n") : "The queue is empty.";
-	return `Current Queue:\n${body}`;
+export function queueTotalPages(trackCount: number): number {
+	return Math.max(
+		1,
+		trackCount <= QUEUE_FIRST_PAGE_ITEMS
+			? 1
+			: 1 +
+					Math.ceil(
+						(trackCount - QUEUE_FIRST_PAGE_ITEMS) / QUEUE_ITEMS_PER_PAGE,
+					),
+	);
+}
+
+function clampQueuePage(page: number, totalPages: number): number {
+	return Math.min(Math.max(1, page), totalPages);
 }
 
 export function queuePaginationRow(
@@ -42,13 +97,12 @@ export function queuePaginationRow(
 	return new ActionRowBuilder<ButtonBuilder>().addComponents(
 		secondaryButton("First", `${QUEUE_PAGE_PREFIX}:first:${page}`, atFirst),
 		secondaryButton("Prev", `${QUEUE_PAGE_PREFIX}:prev:${page}`, atFirst),
-		secondaryButton(
-			`${page}/${totalPages}`,
-			`${QUEUE_PAGE_PREFIX}:page:${page}`,
-			true,
-		),
 		secondaryButton("Next", `${QUEUE_PAGE_PREFIX}:next:${page}`, atLast),
-		secondaryButton("Last", `${QUEUE_PAGE_PREFIX}:last:${page}`, atLast),
+		secondaryButton(
+			"Jump",
+			`${QUEUE_PAGE_PREFIX}:jump:${page}`,
+			totalPages <= 1,
+		),
 	);
 }
 
@@ -61,33 +115,128 @@ export function queueTargetPage(
 		case "first":
 			return 1;
 		case "prev":
-			return currentPage - 1;
+			return clampQueuePage(currentPage - 1, totalPages);
 		case "next":
-			return currentPage + 1;
+			return clampQueuePage(currentPage + 1, totalPages);
 		case "last":
 			return totalPages;
 		default:
-			return currentPage;
+			return clampQueuePage(currentPage, totalPages);
 	}
 }
 
-function queueResult(player: PlayerStructure, requested: number): MusicResult {
-	const lines = player.queue.tracks.map(
-		(track, index) =>
-			`${index + 1}. ${track.info.title} - ${track.info.author}`,
+export function queueItemId(
+	action: "play" | "move" | "remove",
+	index: number,
+	page: number,
+	key: string,
+): string {
+	return `${QUEUE_PAGE_PREFIX}:${action}:${index}:${page}:${key}`;
+}
+
+export function queueConfirmId(
+	kind: QueueConfirmKind,
+	userId: string,
+	key: string,
+): string {
+	return `${QUEUE_PAGE_PREFIX}:confirm${kind}:${userId}:${key}`;
+}
+
+export function queueCancelId(kind: QueueConfirmKind, userId: string): string {
+	return `${QUEUE_PAGE_PREFIX}:cancel${kind}:${userId}`;
+}
+
+export function buildQueueConfirmPrompt(options: {
+	content: string;
+	confirmLabel: string;
+	kind: QueueConfirmKind;
+	userId: string;
+	track: TrackLike | null;
+}) {
+	const key = trackIdentity(options.track);
+	return {
+		content: options.content,
+		components: [
+			ActionRow([
+				dangerButton(
+					options.confirmLabel,
+					queueConfirmId(options.kind, options.userId, key),
+				),
+				secondaryButton("Cancel", queueCancelId(options.kind, options.userId)),
+			]),
+		],
+	};
+}
+
+function queueItems(
+	tracks: readonly TrackLike[],
+	page: number,
+): SectionBuilder[] {
+	const { start, count } = queuePageRange(page);
+	return tracks.slice(start, start + count).map((track, offset) => {
+		const index = start + offset;
+		const key = trackIdentity(track);
+		const text = TextDisplay(
+			`**${index + 1}.** ${trackLabel(track)}\n-# ${trackMeta(track)}`,
+		);
+		const menu = OverflowMenu([
+			OverflowMenuGroup([
+				MenuActionItem("Play Now", {
+					customId: queueItemId("play", index, page, key),
+				}),
+				MenuActionItem("Move", {
+					customId: queueItemId("move", index, page, key),
+					disabled: tracks.length < 2,
+				}),
+				MenuActionItem("Remove", {
+					customId: queueItemId("remove", index, page, key),
+					style: MenuActionItemStyle.Danger,
+				}),
+			]),
+		]);
+		return baseSection([text], menu);
+	});
+}
+
+export function buildQueueMessage(
+	player: PlayerStructure,
+	requestedPage: number,
+): { components: ContainerBuilder[]; flags: MessageFlags.IsComponentsV2 } {
+	const tracks = player.queue.tracks;
+	const totalPages = queueTotalPages(tracks.length);
+	const page = clampQueuePage(requestedPage, totalPages);
+	const totalDuration = tracks.reduce(
+		(sum, track) => sum + Math.max(0, track.info.length ?? 0),
+		0,
 	);
-	const { totalPages } = paginateQueue(lines, 1);
+	const pagination =
+		totalPages > 1 ? queuePaginationRow(page, totalPages) : undefined;
+	return {
+		components: [
+			buildQueueContainer({
+				current: page === 1 ? player.queue.current : null,
+				currentMenu:
+					page === 1 ? queueControlMenu(page, tracks.length) : undefined,
+				totalTracks: tracks.length,
+				totalDurationMs: totalDuration,
+				items: queueItems(tracks, page),
+				pagination,
+				page,
+				totalPages,
+			}),
+		],
+		flags: MessageFlags.IsComponentsV2,
+	};
+}
+
+function queueResult(player: PlayerStructure, requested: number): MusicResult {
+	const totalPages = queueTotalPages(player.queue.tracks.length);
 	if (requested < 1 || requested > totalPages) {
 		return fail(
 			`Invalid page number. Please enter a number between 1 and ${totalPages}.`,
 		);
 	}
-	const { page, pageLines } = paginateQueue(lines, requested);
-	return {
-		ok: true,
-		content: queueContent(pageLines),
-		components: [queuePaginationRow(page, totalPages)],
-	};
+	return { ok: true, ...buildQueueMessage(player, requested) };
 }
 
 export async function runQueuePrefix(

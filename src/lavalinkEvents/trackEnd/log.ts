@@ -3,7 +3,7 @@ import type { PlayerStructure } from "hoshimi";
 import { clearNowplaying } from "@/utils/music/events";
 
 export default {
-	async execute(_client: Client, player: PlayerStructure) {
-		await clearNowplaying(_client, player);
+	async execute(client: Client, player: PlayerStructure) {
+		await clearNowplaying(client, player);
 	},
 };

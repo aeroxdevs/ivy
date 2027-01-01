@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client, Collection, Events, GatewayIntentBits } from "discord.js";
-import { createHoshimi, type Hoshimi } from "hoshimi";
+import { createHoshimi } from "hoshimi";
 import mongoose from "mongoose";
 import {
 	lavalinkHost,
@@ -17,12 +17,6 @@ import loadInteractions from "@/handlers/interactions";
 import loadLavalinkEvents from "@/handlers/lavalinkEvents";
 import { registerLifecycleHandlers } from "@/utils/core/lifecycle";
 import logger, { logBanner } from "@/utils/core/logger";
-
-declare module "discord.js" {
-	interface Client {
-		lavalink: Hoshimi;
-	}
-}
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -64,6 +58,7 @@ client.prefixCommands = new Collection();
 client.slashCommands = new Collection();
 client.contextMenuCommands = new Collection();
 client.buttonHandlers = new Collection();
+client.overflowMenuHandlers = new Collection();
 client.modalHandlers = new Collection();
 client.selectMenuHandlers = new Collection();
 

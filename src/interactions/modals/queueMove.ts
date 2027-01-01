@@ -1,0 +1,81 @@
+import { MessageFlags } from "discord.js";
+import type { ModalHandler } from "@/types/interactions";
+import { buildQueueMessage } from "@/utils/music/queue";
+import { trackIdentity } from "@/utils/music/ui";
+
+export default {
+	async execute(interaction, params, client) {
+		const [rawIndex = "", rawPage = "1", key = ""] = params;
+		const index = Number(rawIndex);
+		const page = Number(rawPage) || 1;
+		const guildId = interaction.guildId;
+		const player = guildId
+			? client.lavalink.playerManager.get(guildId)
+			: undefined;
+		if (!player?.queue.current) {
+			await interaction.reply({
+				content: "There is no music playing in this server.",
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
+
+		const tracks = player.queue.tracks;
+		const track = tracks[index];
+		if (
+			!Number.isInteger(index) ||
+			index < 0 ||
+			index >= tracks.length ||
+			!track ||
+			trackIdentity(track) !== key
+		) {
+			await interaction.reply({
+				content: "That track is no longer in the queue.",
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
+
+		const position = Number(
+			interaction.fields.getTextInputValue("position").trim(),
+		);
+		if (
+			!Number.isInteger(position) ||
+			position < 1 ||
+			position > tracks.length
+		) {
+			await interaction.reply({
+				content: `Enter a position from 1 to ${tracks.length}.`,
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
+
+		if (interaction.isFromMessage()) {
+			await interaction.deferUpdate();
+			try {
+				await player.queue.move(track, position - 1);
+				await interaction.editReply(buildQueueMessage(player, page));
+			} catch {
+				await interaction
+					.editReply(buildQueueMessage(player, page))
+					.catch(() => {});
+				await interaction
+					.followUp({
+						content: "Could not update the queue.",
+						flags: MessageFlags.Ephemeral,
+					})
+					.catch(() => {});
+			}
+			return;
+		}
+
+		await interaction.deferReply();
+		try {
+			await player.queue.move(track, position - 1);
+			await interaction.editReply(buildQueueMessage(player, page));
+		} catch {
+			await interaction.editReply({ content: "Could not update the queue." });
+		}
+	},
+} satisfies ModalHandler;

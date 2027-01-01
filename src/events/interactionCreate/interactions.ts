@@ -9,6 +9,7 @@ export default {
 	async execute(interaction, client) {
 		const component =
 			interaction.isButton() ||
+			interaction.isMenuActionItem() ||
 			interaction.isModalSubmit() ||
 			interaction.isAnySelectMenu()
 				? interaction
@@ -19,16 +20,20 @@ export default {
 		try {
 			const kind = component.isButton()
 				? "button"
-				: component.isModalSubmit()
-					? "modal"
-					: "selectMenu";
+				: component.isMenuActionItem()
+					? "overflowMenu"
+					: component.isModalSubmit()
+						? "modal"
+						: "selectMenu";
 
 			const handler =
 				kind === "button"
 					? resolveHandler(client.buttonHandlers, component.customId)
-					: kind === "modal"
-						? resolveHandler(client.modalHandlers, component.customId)
-						: resolveHandler(client.selectMenuHandlers, component.customId);
+					: kind === "overflowMenu"
+						? resolveHandler(client.overflowMenuHandlers, component.customId)
+						: kind === "modal"
+							? resolveHandler(client.modalHandlers, component.customId)
+							: resolveHandler(client.selectMenuHandlers, component.customId);
 
 			if (!handler) {
 				logger.warn("No interaction handler found", {
