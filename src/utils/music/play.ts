@@ -9,7 +9,20 @@ import {
 	slashMember,
 	voiceError,
 } from "./shared";
-import { buildAddedTrack, buildNotice, buildPlaylistCard } from "./ui";
+import { enrichTrackMetadata } from "./spotify";
+import {
+	buildAddedTrack,
+	buildNotice,
+	buildPlaylistCard,
+	buildSearchingPlaylist,
+	buildSearchingTrack,
+} from "./ui";
+
+function isPlaylistQuery(query: string): boolean {
+	return /(?:[?&]list=|\/(?:playlist|playlists|album|albums|sets)\/|^spotify:playlist:)/i.test(
+		query,
+	);
+}
 
 async function searchResult(
 	player: PlayerStructure,
@@ -29,20 +42,17 @@ async function searchResult(
 		await player.queue.add(result.tracks);
 		return {
 			ok: true,
-			components: [
-				buildPlaylistCard(
-					result.playlist?.info.name ?? "Playlist",
-					result.tracks,
-				),
-			],
+			components: [buildPlaylistCard(result.tracks)],
 			flags: MessageFlags.IsComponentsV2,
 		};
 	}
 	const track = result.tracks[0];
+	await enrichTrackMetadata(track);
 	await player.queue.add(track);
+	const position = player.queue.current ? player.queue.size : 1;
 	return {
 		ok: true,
-		components: [buildAddedTrack(track)],
+		components: [buildAddedTrack(track, position)],
 		flags: MessageFlags.IsComponentsV2,
 	};
 }
@@ -82,11 +92,15 @@ export async function runPlayPrefix(
 	player.textId = message.channelId;
 	if (!player.connected) await player.connect();
 
+	const query = args.join(" ");
+	const searching = isPlaylistQuery(query)
+		? buildSearchingPlaylist()
+		: buildSearchingTrack();
 	const replyMessage = await message.reply({
-		components: [buildNotice("Play", "Searching for music...")],
+		components: [searching],
 		flags: MessageFlags.IsComponentsV2,
 	});
-	const result = await searchResult(player, args.join(" "), {
+	const result = await searchResult(player, query, {
 		id: message.author.id,
 		username: message.author.username,
 		displayName: member.displayName,
