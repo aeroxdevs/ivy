@@ -1,0 +1,113 @@
+name: CI report
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ci-report-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}-${{ github.event_name }}
+
+jobs:
+  report:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion != 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const run = context.payload.workflow_run;
+            const marker = "<!-- ci-report -->";
+
+            async function getPull(number) {
+              let pr;
+              for (let i = 0; i < 10; i++) {
+                ({ data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number }));
+                if (pr.mergeable !== null) break;
+                await new Promise((r) => setTimeout(r, 3000));
+              }
+              return pr;
+            }
+
+            async function getRows() {
+              const { data } = await github.rest.actions.listJobsForWorkflowRun({
+                owner, repo, run_id: run.id,
+              });
+              const names = ["install", "lint", "format", "typecheck", "build"];
+              const steps = data.jobs.find((j) => j.name === "checks")?.steps ?? [];
+              return steps
+                .filter((s) => names.includes(s.name))
+                .map((s) => `| ${s.name} | ${s.conclusion} |`);
+            }
+
+            async function report(pr) {
+              let verdict;
+              if (pr.mergeable === false) verdict = "Not mergeable: resolve the merge conflicts.";
+              else if (pr.mergeable === null) verdict = "GitHub hasn't finished computing mergeability.";
+              else if (pr.draft) verdict = "No conflicts, but this is still a draft.";
+              else if (run.conclusion !== "success") verdict = "No conflicts, but CI failed.";
+              else verdict = "No conflicts and CI passed.";
+
+              let behind = null;
+              try {
+                const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                  owner, repo, basehead: `${pr.base.ref}...${pr.head.sha}`,
+                });
+                behind = data.behind_by;
+              } catch (error) {
+                core.warning(`Could not compare branches: ${error.message}`);
+              }
+
+              const rows = run ? await getRows() : [];
+              const body = [
+                marker,
+                "### CI report",
+                verdict,
+                "",
+                `- ${pr.changed_files} files changed, +${pr.additions} -${pr.deletions}`,
+                ...(behind ? [`- ${behind} commits behind \`${pr.base.ref}\``] : []),
+                ...(rows.length ? ["", "| Check | Result |", "| --- | --- |", ...rows] : []),
+                "",
+                `Commit ${pr.head.sha.slice(0, 7)}${run ? ` · [run logs](${run.html_url})` : ""}`,
+                "Reviews and branch protection rules may still block merging.",
+              ].join("\n");
+
+              await core.summary.addRaw(`${body}\n`).write();
+
+              const comments = await github.paginate(github.rest.issues.listComments, {
+                owner, repo, issue_number: pr.number,
+              });
+              const old = comments.find(
+                (c) => c.user?.login === "github-actions[bot]" && c.body?.startsWith(marker),
+              );
+
+              if (!old) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
+              } else if (old.body !== body) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: old.id, body });
+              }
+            }
+
+            const filter = { owner, repo, state: "open", per_page: 100 };
+            if (run) filter.head = `${run.head_repository.owner.login}:${run.head_branch}`;
+            const pulls = await github.paginate(github.rest.pulls.list, filter);
+
+            for (const { number, head } of pulls) {
+              if (run && head.sha !== run.head_sha) continue;
+              const pr = await getPull(number);
+              if (run || pr.mergeable === false) await report(pr);
+            }
