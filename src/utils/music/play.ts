@@ -56,7 +56,9 @@ export async function runPlayPrefix(
 	const player = message.client.lavalink.playerManager.create({
 		guildId: member.guild.id,
 		voiceId: channelId,
+		textId: message.channelId,
 	});
+	player.textId = message.channelId;
 	if (!player.connected) await player.connect();
 
 	const replyMessage = await message.reply({
@@ -92,7 +94,9 @@ export async function runPlaySlash(
 	const player = interaction.client.lavalink.playerManager.create({
 		guildId: member.guild.id,
 		voiceId: channelId,
+		textId: interaction.channelId ?? undefined,
 	});
+	if (interaction.channelId) player.textId = interaction.channelId;
 	if (!player.connected) await player.connect();
 
 	const result = await searchResult(

@@ -2,6 +2,7 @@ import type { ChatInputCommandInteraction, Message } from "discord.js";
 import type { PlayerStructure } from "hoshimi";
 import {
 	fail,
+	formatDuration,
 	type MusicResult,
 	prefixPlayer,
 	prefixReply,
@@ -29,17 +30,6 @@ export function parseSeekPosition(input: string): number | null {
 	return seconds * 1000;
 }
 
-function formatTimestamp(ms: number): string {
-	const totalSeconds = Math.floor(ms / 1000);
-	const hours = Math.floor(totalSeconds / 3600);
-	const minutes = Math.floor((totalSeconds % 3600) / 60);
-	const seconds = totalSeconds % 60;
-	const pad = (value: number) => String(value).padStart(2, "0");
-	return hours > 0
-		? `${hours}:${pad(minutes)}:${pad(seconds)}`
-		: `${minutes}:${pad(seconds)}`;
-}
-
 async function seekResult(
 	player: PlayerStructure,
 	input: string,
@@ -55,11 +45,11 @@ async function seekResult(
 	}
 	if (position >= track.info.length) {
 		return fail(
-			`Position exceeds the track length (${formatTimestamp(track.info.length)}).`,
+			`Position exceeds the track length (${formatDuration(track.info.length)}).`,
 		);
 	}
 	await player.seek(position);
-	return { ok: true, content: `Seeked to **${formatTimestamp(position)}**.` };
+	return { ok: true, content: `Seeked to **${formatDuration(position)}**.` };
 }
 
 export async function runSeekPrefix(
