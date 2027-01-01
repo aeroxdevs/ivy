@@ -192,6 +192,7 @@ export default {
 			return;
 		}
 		const accent = await artworkColor(track.info.artworkUrl);
+		if (player.queue.current !== track) return;
 		await interaction
 			.editReply({
 				components: [

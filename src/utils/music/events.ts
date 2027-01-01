@@ -86,6 +86,11 @@ export async function refreshNowplaying(
 	const message = await channel.messages.fetch(ref.messageId).catch(() => null);
 	if (!message) return;
 	const accent = await artworkColor(track.info.artworkUrl);
+	const latestRef = (await player.data.get(NOWPLAYING_KEY)) as
+		| NowplayingRef
+		| undefined;
+	if (player.queue.current !== track || latestRef?.messageId !== ref.messageId)
+		return;
 	await message
 		.edit({
 			components: [

@@ -65,6 +65,14 @@ function cleanTitle(value: string | null | undefined): string {
 	return truncate(sanitize(value || "") || "Unknown title", MAX_TITLE);
 }
 
+function cleanAuthor(value: string | null | undefined): string {
+	return value ? truncate(sanitize(value), MAX_AUTHOR) : "";
+}
+
+function safeUri(uri: string | null | undefined): string | null {
+	return uri && /^https?:\/\/[^\s)]+$/.test(uri) ? uri : null;
+}
+
 export function trackRequester(track: TrackLike | null): string {
 	const requester = track?.requester as
 		| { id?: string; username?: string }
@@ -77,23 +85,17 @@ export function trackRequester(track: TrackLike | null): string {
 export function trackLabel(track: TrackLike | null): string {
 	if (!track) return "Unknown track";
 	const title = cleanTitle(track.info.title);
-	const author = track.info.author
-		? ` - ${truncate(sanitize(track.info.author), MAX_AUTHOR)}`
-		: "";
-	return `**${title}**${author}`;
+	const author = cleanAuthor(track.info.author);
+	return `**${title}**${author ? ` - ${author}` : ""}`;
 }
 
 export function trackLinkedLabel(track: TrackLike | null): string {
 	if (!track) return "Unknown track";
 	const title = cleanTitle(track.info.title);
-	const author = track.info.author
-		? ` - ${truncate(sanitize(track.info.author), MAX_AUTHOR)}`
-		: "";
-	const text = `${title}${author}`;
-	const uri = track.info.uri;
-	return uri && /^https?:\/\//.test(uri)
-		? `**[${text}](${uri})**`
-		: `**${text}**`;
+	const author = cleanAuthor(track.info.author);
+	const text = `${title}${author ? ` - ${author}` : ""}`;
+	const uri = safeUri(track.info.uri);
+	return uri ? `**[${text}](${uri})**` : `**${text}**`;
 }
 
 export function trackDuration(track: TrackLike): string {
@@ -131,11 +133,9 @@ export function buildNowPlaying(
 ): ContainerBuilder {
 	const { accent = Colors.White, paused = false, loop } = state;
 	const title = cleanTitle(track.info.title);
-	const author = track.info.author
-		? truncate(sanitize(track.info.author), MAX_AUTHOR)
-		: "";
-	const uri = track.info.uri;
-	const label = uri && /^https?:\/\//.test(uri) ? `[${title}](${uri})` : title;
+	const author = cleanAuthor(track.info.author);
+	const uri = safeUri(track.info.uri);
+	const label = uri ? `[${title}](${uri})` : title;
 	const heading = author ? `### ${label}\n**${author}**` : `### ${label}`;
 	const text = TextDisplay(`${heading}\n-# ${trackMeta(track)}`);
 	const artwork = track.info.artworkUrl;
@@ -183,14 +183,10 @@ export function buildAddedTrack(
 	position: number,
 ): ContainerBuilder {
 	const title = cleanTitle(track.info.title);
-	const author = track.info.author
-		? ` - ${truncate(sanitize(track.info.author), MAX_AUTHOR)}`
-		: "";
-	const uri = track.info.uri;
-	const label =
-		uri && /^https?:\/\//.test(uri)
-			? `[${title}${author}](${uri})`
-			: `${title}${author}`;
+	const author = cleanAuthor(track.info.author);
+	const uri = safeUri(track.info.uri);
+	const text = `${title}${author ? ` - ${author}` : ""}`;
+	const label = uri ? `[${text}](${uri})` : text;
 
 	return baseContainer(
 		[
