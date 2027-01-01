@@ -1,5 +1,5 @@
 import type { Event } from "@/types/events";
-import { runInterval } from "@/utils/interval";
+import { runInterval } from "@/utils/core/interval";
 
 export default {
 	once: true,

@@ -1,7 +1,7 @@
 import { EmbedBuilder, SlashCommandBuilder } from "discord.js";
 import type { SlashCommand } from "@/types/commands";
-import { lookupRobloxUser } from "@/utils/roblox";
-import { renderRobloxCard } from "@/utils/robloxCard";
+import { lookupRobloxUser } from "@/utils/social/roblox";
+import { renderRobloxCard } from "@/utils/social/robloxCard";
 
 export default {
 	data: new SlashCommandBuilder()

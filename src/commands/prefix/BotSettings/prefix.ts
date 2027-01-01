@@ -4,8 +4,8 @@ import type { PrefixCommand } from "@/types/commands";
 import {
 	buildPrefixChangedContainer,
 	buildPrefixInfoContainer,
-} from "@/utils/prefix";
-import { PREFIX_PATTERN } from "@/utils/prefixValidation";
+} from "@/utils/botsettings/prefix";
+import { PREFIX_PATTERN } from "@/utils/botsettings/prefixValidation";
 
 export default {
 	async execute(message, args) {

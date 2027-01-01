@@ -5,7 +5,7 @@ import {
 	linkButton,
 	Separator,
 	TextDisplay,
-} from "@/utils/components";
+} from "@/utils/core/components";
 
 export const SUPPORT_SERVER_URL = "https://discord.gg/aerox";
 

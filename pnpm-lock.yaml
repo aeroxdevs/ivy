@@ -20,6 +20,9 @@ importers:
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
+      hoshimi:
+        specifier: ^0.7.0
+        version: 0.7.0
       mongoose:
         specifier: ^9.14.2
         version: 9.14.2
@@ -766,6 +769,9 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
+  hoshimi@0.7.0:
+    resolution: {integrity: sha512-5EQAbmrVwb8eyETnGt2iHGD+2uHZsGPUk7wHo8dvsVkX3/XX6UT7rZF0C3YshMJqg4nf311qC4PeLOCjoPkwAg==}
+
   isexe@2.0.0:
     resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
 
@@ -1032,6 +1038,18 @@ packages:
 
   ws@8.19.0:
     resolution: {integrity: sha512-blAT2mjOEIi0ZzruJfIhb3nps74PRWTCz1IjglWEEpQl5XS/UNama6u2/rjFkDDouqr4L67ry+1aGIALViWjDg==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -1560,6 +1578,13 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
+  hoshimi@0.7.0:
+    dependencies:
+      ws: 8.23.4
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
   isexe@2.0.0: {}
 
   joycon@3.1.1: {}
@@ -1823,5 +1848,7 @@ snapshots:
       isexe: 2.0.0
 
   ws@8.19.0: {}
+
+  ws@8.23.4: {}
 
   zod@4.6.7: {}

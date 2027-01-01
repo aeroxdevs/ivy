@@ -10,7 +10,7 @@ import {
 	type ContainerChild,
 	MediaGallery,
 	TextDisplay,
-} from "@/utils/components";
+} from "@/utils/core/components";
 
 export const ROLEPLAY_COLOR = 0x3b3b3b;
 export const GIFCDN_BASE_URL =

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Colors, type ContainerBuilder } from "discord.js";
+import { SUPPORT_SERVER_URL } from "@/utils/botsettings/prefix";
 import {
 	ActionRow,
 	baseContainer,
@@ -11,9 +12,8 @@ import {
 	type SelectOption,
 	Separator,
 	TextDisplay,
-} from "@/utils/components";
-import { SUPPORT_SERVER_URL } from "@/utils/prefix";
-import { ROLEPLAY_CATEGORIES } from "@/utils/roleplay";
+} from "@/utils/core/components";
+import { ROLEPLAY_CATEGORIES } from "@/utils/roleplay/roleplay";
 
 export const HELP_SELECT_ID = "help:select";
 export const SOURCE_CODE_URL = "https://github.com/shinoholic/ivy";

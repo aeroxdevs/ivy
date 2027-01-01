@@ -4,7 +4,7 @@ import {
 	type RoleplayCategory,
 	runRoleplaySlash,
 	SLASH_ROLEPLAY_CATEGORIES,
-} from "@/utils/roleplay";
+} from "@/utils/roleplay/roleplay";
 
 const data = new SlashCommandBuilder()
 	.setName("roleplay")

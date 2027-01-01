@@ -1,6 +1,6 @@
 import { MessageFlags, SlashCommandBuilder } from "discord.js";
 import type { SlashCommand } from "@/types/commands";
-import { buildHelpHomeContainer, helpBannerFiles } from "@/utils/help";
+import { buildHelpHomeContainer, helpBannerFiles } from "@/utils/utility/help";
 
 export default {
 	data: new SlashCommandBuilder()

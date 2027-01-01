@@ -1,6 +1,6 @@
 import { SlashCommandBuilder } from "discord.js";
 import type { SlashCommand } from "@/types/commands";
-import { runChannelToggleSlash } from "@/utils/moderation";
+import { runChannelToggleSlash } from "@/utils/moderation/moderation";
 
 export default {
 	data: new SlashCommandBuilder()

@@ -3,7 +3,7 @@ import { resolveHandler } from "@/handlers/interactions";
 import { checkCooldown } from "@/services/permissions";
 import type { Event } from "@/types/events";
 import { type InteractionParams, parseCustomId } from "@/types/interactions";
-import logger from "@/utils/logger";
+import logger from "@/utils/core/logger";
 
 export default {
 	async execute(interaction, client) {
