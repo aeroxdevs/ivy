@@ -9,7 +9,7 @@ import type {
 } from "discord.js";
 import { MessageFlags } from "discord.js";
 import type { PlayerStructure } from "hoshimi";
-import { checkVoice } from "@/utils/voice";
+import { checkVoice } from "@/utils/core/voice";
 
 export type MusicPayload = {
 	content?: string;

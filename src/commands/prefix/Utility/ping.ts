@@ -1,6 +1,6 @@
 import { MessageFlags } from "discord.js";
 import type { PrefixCommand } from "@/types/commands";
-import { buildPingContainer, getDbLatency } from "@/utils/ping";
+import { buildPingContainer, getDbLatency } from "@/utils/utility/ping";
 
 export default {
 	async execute(message, _args, client) {

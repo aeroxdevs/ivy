@@ -6,7 +6,7 @@ import {
 } from "@/services/permissions";
 import { resolvePrefix } from "@/services/prefix";
 import type { Event } from "@/types/events";
-import logger from "@/utils/logger";
+import logger from "@/utils/core/logger";
 
 const PERMISSION_MESSAGES: Record<string, string> = {
 	dev: "This command is restricted to developers",

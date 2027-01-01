@@ -3,7 +3,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Client } from "discord.js";
 import { EventNames } from "hoshimi";
-import logger from "@/utils/logger";
+import logger from "@/utils/core/logger";
 
 interface LoadError {
 	file: string;

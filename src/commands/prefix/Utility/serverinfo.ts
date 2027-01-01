@@ -1,6 +1,6 @@
 import { MessageFlags } from "discord.js";
 import type { PrefixCommand } from "@/types/commands";
-import { buildServerInfoContainer } from "@/utils/serverinfo";
+import { buildServerInfoContainer } from "@/utils/utility/serverinfo";
 
 export default {
 	aliases: ["si"],

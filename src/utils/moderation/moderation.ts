@@ -13,8 +13,8 @@ import {
 	type Role,
 	type User,
 } from "discord.js";
-import { baseContainer, TextDisplay } from "@/utils/components";
-import { UTILITY_COLOR } from "@/utils/utility";
+import { baseContainer, TextDisplay } from "@/utils/core/components";
+import { UTILITY_COLOR } from "@/utils/utility/utility";
 
 export type ModerationAction =
 	"ban" | "unban" | "kick" | "softban" | "mute" | "unmute";

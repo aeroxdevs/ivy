@@ -1,7 +1,7 @@
 import type { ChatInputCommandInteraction, Message } from "discord.js";
 import { ActionRowBuilder, type ButtonBuilder } from "discord.js";
 import type { PlayerStructure } from "hoshimi";
-import { secondaryButton } from "@/utils/components";
+import { secondaryButton } from "@/utils/core/components";
 import {
 	fail,
 	type MusicResult,

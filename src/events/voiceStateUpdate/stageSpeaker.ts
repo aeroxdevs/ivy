@@ -1,5 +1,5 @@
 import type { Client, VoiceState } from "discord.js";
-import { unsuppressOnStage } from "@/utils/voice";
+import { unsuppressOnStage } from "@/utils/core/voice";
 
 export default {
 	async execute(oldState: VoiceState, newState: VoiceState, client: Client) {

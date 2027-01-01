@@ -1,7 +1,7 @@
 import { ActivityType } from "discord.js";
 import { deployApplicationCommands } from "@/handlers/commands";
 import type { Event } from "@/types/events";
-import logger from "@/utils/logger";
+import logger from "@/utils/core/logger";
 
 export default {
 	once: true,

@@ -1,7 +1,7 @@
 import { EmbedBuilder, MessageFlags } from "discord.js";
 import { getLastMessageUrl, resolveUser } from "@/services/userinfo";
 import type { PrefixCommand } from "@/types/commands";
-import { buildUserInfoContainer } from "@/utils/userinfo";
+import { buildUserInfoContainer } from "@/utils/utility/userinfo";
 
 export default {
 	aliases: ["ui"],

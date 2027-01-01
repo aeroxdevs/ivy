@@ -1,7 +1,7 @@
 import { EmbedBuilder, MessageFlags, SlashCommandBuilder } from "discord.js";
 import { getLastMessageUrl, resolveUser } from "@/services/userinfo";
 import type { SlashCommand } from "@/types/commands";
-import { buildUserInfoContainer } from "@/utils/userinfo";
+import { buildUserInfoContainer } from "@/utils/utility/userinfo";
 
 export default {
 	data: new SlashCommandBuilder()

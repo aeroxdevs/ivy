@@ -24,14 +24,14 @@ async function searchResult(
 		return fail("No matches found for your search.");
 	}
 	if (result.loadType === LoadType.Playlist) {
-		player.queue.add(result.tracks);
+		await player.queue.add(result.tracks);
 		return {
 			ok: true,
 			content: `Added **${result.tracks.length}** tracks from the playlist **${result.playlist?.info.name}** to the queue.`,
 		};
 	}
 	const track = result.tracks[0];
-	player.queue.add(track);
+	await player.queue.add(track);
 	return { ok: true, content: `Added **${track.info.title}** to the queue.` };
 }
 

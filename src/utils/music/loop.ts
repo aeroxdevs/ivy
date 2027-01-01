@@ -7,7 +7,7 @@ import {
 	secondaryButton,
 	successButton,
 	TextDisplay,
-} from "@/utils/components";
+} from "@/utils/core/components";
 import {
 	type MusicResult,
 	prefixPlayer,

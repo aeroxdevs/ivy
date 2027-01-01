@@ -1,5 +1,6 @@
 import type { Client } from "discord.js";
 import type { PlayerStructure, TrackStartEvent, TrackStructure } from "hoshimi";
+import { ensureBotCanSpeak } from "@/utils/core/voice";
 import {
 	sendNowplaying,
 	sendToPlayerChannel,
@@ -7,7 +8,6 @@ import {
 	trackRequester,
 } from "@/utils/music/events";
 import { formatDuration } from "@/utils/music/shared";
-import { ensureBotCanSpeak } from "@/utils/voice";
 
 export default {
 	async execute(

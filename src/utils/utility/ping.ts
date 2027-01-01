@@ -5,7 +5,7 @@ import {
 	baseSection,
 	secondaryButton,
 	TextDisplay,
-} from "@/utils/components";
+} from "@/utils/core/components";
 
 export const PING_REFRESH_ID = "ping:refresh";
 

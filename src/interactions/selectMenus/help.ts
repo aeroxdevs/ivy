@@ -6,7 +6,7 @@ import {
 	HELP_CATEGORIES,
 	type HelpCategory,
 	helpBannerFiles,
-} from "@/utils/help";
+} from "@/utils/utility/help";
 
 export default {
 	async execute(interaction) {

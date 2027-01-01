@@ -1,6 +1,6 @@
 import { ChannelType, type Client, PermissionFlagsBits } from "discord.js";
 import type { PlayerStructure } from "hoshimi";
-import { unsuppressOnStage } from "@/utils/voice";
+import { unsuppressOnStage } from "@/utils/core/voice";
 
 export default {
 	async execute(client: Client, player: PlayerStructure) {

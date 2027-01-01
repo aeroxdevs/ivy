@@ -15,8 +15,8 @@ import loadCommands from "@/handlers/commands";
 import loadEvents from "@/handlers/events";
 import loadInteractions from "@/handlers/interactions";
 import loadLavalinkEvents from "@/handlers/lavalinkEvents";
-import { registerLifecycleHandlers } from "@/utils/lifecycle";
-import logger, { logBanner } from "@/utils/logger";
+import { registerLifecycleHandlers } from "@/utils/core/lifecycle";
+import logger, { logBanner } from "@/utils/core/logger";
 
 declare module "discord.js" {
 	interface Client {

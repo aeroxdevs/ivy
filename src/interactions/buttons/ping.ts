@@ -1,6 +1,6 @@
 import { MessageFlags } from "discord.js";
 import type { ButtonHandler } from "@/types/interactions";
-import { buildPingContainer, getDbLatency } from "@/utils/ping";
+import { buildPingContainer, getDbLatency } from "@/utils/utility/ping";
 
 export default {
 	async execute(interaction, _params, client) {

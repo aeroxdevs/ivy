@@ -1,5 +1,5 @@
 import type { PrefixCommand } from "@/types/commands";
-import { runSlowmodePrefix } from "@/utils/moderation";
+import { runSlowmodePrefix } from "@/utils/moderation/moderation";
 
 export default {
 	permission: "staff",

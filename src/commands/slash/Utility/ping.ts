@@ -1,6 +1,6 @@
 import { MessageFlags, SlashCommandBuilder } from "discord.js";
 import type { SlashCommand } from "@/types/commands";
-import { buildPingContainer, getDbLatency } from "@/utils/ping";
+import { buildPingContainer, getDbLatency } from "@/utils/utility/ping";
 
 export default {
 	data: new SlashCommandBuilder()

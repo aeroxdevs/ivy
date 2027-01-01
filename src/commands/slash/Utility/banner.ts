@@ -1,6 +1,6 @@
 import { SlashCommandBuilder } from "discord.js";
 import type { SlashCommand } from "@/types/commands";
-import { runUserImageSlash } from "@/utils/utility";
+import { runUserImageSlash } from "@/utils/utility/utility";
 
 export default {
 	data: new SlashCommandBuilder()

@@ -1,6 +1,6 @@
 import type { Client } from "discord.js";
 import type { NodeStructure, Ready } from "hoshimi";
-import logger from "@/utils/logger";
+import logger from "@/utils/core/logger";
 
 export default {
 	execute(

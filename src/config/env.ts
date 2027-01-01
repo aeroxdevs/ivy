@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { z } from "zod";
-import logger from "@/utils/logger";
+import logger from "@/utils/core/logger";
 
 const snowflake = z
 	.string()
