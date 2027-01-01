@@ -17,7 +17,7 @@ import {
 	MediaGallery,
 	Separator,
 	TextDisplay,
-} from "@/utils/components";
+} from "@/utils/core/components";
 
 export const UTILITY_COLOR = 0x7b7b7d;
 

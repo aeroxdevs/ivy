@@ -1,6 +1,6 @@
 import { EmbedBuilder, MessageFlags, SlashCommandBuilder } from "discord.js";
 import type { SlashCommand } from "@/types/commands";
-import { buildServerInfoContainer } from "@/utils/serverinfo";
+import { buildServerInfoContainer } from "@/utils/utility/serverinfo";
 
 export default {
 	data: new SlashCommandBuilder()

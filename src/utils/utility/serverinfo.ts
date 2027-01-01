@@ -15,7 +15,7 @@ import {
 	Separator,
 	TextDisplay,
 	Thumbnail,
-} from "@/utils/components";
+} from "@/utils/core/components";
 
 export function buildServerInfoContainer(guild: Guild): ContainerBuilder {
 	const icon = guild.iconURL({ extension: "png", size: 4096 });

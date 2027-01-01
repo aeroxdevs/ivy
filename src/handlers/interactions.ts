@@ -5,7 +5,7 @@ import type { Client } from "discord.js";
 import { validateCooldown } from "@/services/permissions";
 import type { InteractionHandlerKind } from "@/types/interactions";
 import { parseCustomId } from "@/types/interactions";
-import logger from "@/utils/logger";
+import logger from "@/utils/core/logger";
 
 const HANDLER_FOLDERS: InteractionHandlerKind[] = [
 	"buttons",

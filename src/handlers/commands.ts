@@ -11,7 +11,7 @@ import type {
 	PrefixCommandInstance,
 	SlashCommandInstance,
 } from "@/types/commands";
-import logger from "@/utils/logger";
+import logger from "@/utils/core/logger";
 
 const permissionValues: CommandPermission[] = [
 	"dev",

@@ -6,6 +6,7 @@ import {
 	type ContainerBuilder,
 	escapeMarkdown,
 } from "discord.js";
+import { SUPPORT_SERVER_URL } from "@/utils/botsettings/prefix";
 import {
 	baseContainer,
 	baseSection,
@@ -16,9 +17,8 @@ import {
 	TextDisplay,
 	Thumbnail,
 	ThumbnailSize,
-} from "@/utils/components";
-import { SOURCE_CODE_URL } from "@/utils/help";
-import { SUPPORT_SERVER_URL } from "@/utils/prefix";
+} from "@/utils/core/components";
+import { SOURCE_CODE_URL } from "@/utils/utility/help";
 
 interface PackageInfo {
 	version?: string;

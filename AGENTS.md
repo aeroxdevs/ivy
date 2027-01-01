@@ -1,7 +1,7 @@
 # AGENTS.md
 - No unbounded channels. No new dependency without a reason.
 - Changing a public trait or type needs approval.
-- A task is done only with tests that fail without the change.
+- A task is done only with tests by user  that fail without the change.
 - built for large-scale use: test properly, not just the happy path. Cover edge cases.
 - Treat missing or failed live verification as not verified. Never mark a live-affecting change done or merge it based only on unit tests.
 - Performance must be ideal

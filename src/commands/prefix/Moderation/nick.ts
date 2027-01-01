@@ -1,5 +1,5 @@
 import type { PrefixCommand } from "@/types/commands";
-import { runNickPrefix } from "@/utils/moderation";
+import { runNickPrefix } from "@/utils/moderation/moderation";
 
 export default {
 	permission: "staff",

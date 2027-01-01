@@ -1,6 +1,6 @@
 import { SlashCommandBuilder } from "discord.js";
 import type { SlashCommand } from "@/types/commands";
-import { runRoleSlash } from "@/utils/moderation";
+import { runRoleSlash } from "@/utils/moderation/moderation";
 
 export default {
 	data: new SlashCommandBuilder()

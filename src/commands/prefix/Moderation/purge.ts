@@ -1,5 +1,5 @@
 import type { PrefixCommand } from "@/types/commands";
-import { runPurgePrefix } from "@/utils/moderation";
+import { runPurgePrefix } from "@/utils/moderation/moderation";
 
 export default {
 	permission: "staff",

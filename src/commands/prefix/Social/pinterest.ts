@@ -1,6 +1,6 @@
 import { EmbedBuilder, MessageFlags } from "discord.js";
 import type { PrefixCommand } from "@/types/commands";
-import { errorContainer } from "@/utils/components";
+import { errorContainer } from "@/utils/core/components";
 import {
 	buildPinterestContainer,
 	buildPinterestLoadingContainer,

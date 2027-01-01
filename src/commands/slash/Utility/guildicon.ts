@@ -1,6 +1,6 @@
 import { SlashCommandBuilder } from "discord.js";
 import type { SlashCommand } from "@/types/commands";
-import { runGuildImageSlash } from "@/utils/utility";
+import { runGuildImageSlash } from "@/utils/utility/utility";
 
 export default {
 	data: new SlashCommandBuilder()

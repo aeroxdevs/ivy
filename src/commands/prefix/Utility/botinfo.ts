@@ -1,6 +1,6 @@
 import { MessageFlags } from "discord.js";
 import type { PrefixCommand } from "@/types/commands";
-import { buildBotInfoContainer } from "@/utils/botinfo";
+import { buildBotInfoContainer } from "@/utils/utility/botinfo";
 
 export default {
 	aliases: ["bi"],

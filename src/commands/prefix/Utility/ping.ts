@@ -1,13 +1,12 @@
 import { MessageFlags } from "discord.js";
 import type { PrefixCommand } from "@/types/commands";
-import { buildPingContainer } from "@/utils/ping";
+import { buildPingContainer, getDbLatency } from "@/utils/utility/ping";
 
 export default {
 	async execute(message, _args, client) {
 		const websocketLatency = Math.round(client.ws.ping);
-
 		await message.reply({
-			components: [buildPingContainer(websocketLatency)],
+			components: [buildPingContainer(websocketLatency, await getDbLatency())],
 			flags: MessageFlags.IsComponentsV2,
 		});
 	},

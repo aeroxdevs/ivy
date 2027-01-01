@@ -1,7 +1,7 @@
 import { MessageFlags } from "discord.js";
 import { resolvePrefix } from "@/services/prefix";
 import type { Event } from "@/types/events";
-import { buildPrefixMentionContainer } from "@/utils/prefix";
+import { buildPrefixMentionContainer } from "@/utils/botsettings/prefix";
 
 export default {
 	async execute(message, client) {

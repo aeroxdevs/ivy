@@ -15,7 +15,7 @@ import {
 	baseContainer,
 	MediaGallery,
 	TextDisplay,
-} from "@/utils/components";
+} from "@/utils/core/components";
 
 const APP_VERSION = "9173c77";
 const SEARCH_HANDLER = "www/search/[scope].js";

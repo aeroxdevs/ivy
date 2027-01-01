@@ -10,7 +10,7 @@ import {
 	Separator,
 	TextDisplay,
 	Thumbnail,
-} from "@/utils/components";
+} from "@/utils/core/components";
 
 export function buildUserInfoContainer({
 	user,
