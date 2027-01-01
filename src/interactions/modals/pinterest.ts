@@ -1,26 +1,14 @@
 import { EmbedBuilder, MessageFlags } from "discord.js";
 import type { ModalHandler } from "@/types/interactions";
 import {
-	buildPinterestContainer,
+	buildPinterestPayload,
 	getPinterestSession,
-} from "@/utils/pinterest";
+} from "@/utils/social/pinterest/index";
 
 export default {
 	async execute(interaction, params) {
 		const [sessionId, action] = params;
 		if (action !== "page" || !sessionId) return;
-
-		if (!interaction.isFromMessage()) {
-			await interaction.reply({
-				embeds: [
-					new EmbedBuilder()
-						.setColor("Red")
-						.setDescription("This Pinterest search is no longer available."),
-				],
-				flags: MessageFlags.Ephemeral,
-			});
-			return;
-		}
 
 		const session = getPinterestSession(sessionId);
 		if (!session) {
@@ -66,9 +54,14 @@ export default {
 
 		session.page = page - 1;
 		await interaction.deferUpdate();
-		await interaction.editReply({
-			components: [buildPinterestContainer(session)],
-			flags: MessageFlags.IsComponentsV2,
-		});
+		try {
+			const payload = await buildPinterestPayload(session);
+			await interaction.editReply(payload);
+		} catch {
+			await interaction.followUp({
+				content: "Could not load that Pinterest image. Try again.",
+				flags: MessageFlags.Ephemeral,
+			});
+		}
 	},
 } satisfies ModalHandler;
