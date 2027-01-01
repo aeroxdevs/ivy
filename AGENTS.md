@@ -1,4 +1,5 @@
 # AGENTS.md
+- Never commit, push, or open/merge PRs unless the user explicitly asks.
 - No unbounded channels. No new dependency without a reason.
 - Changing a public trait or type needs approval.
 - A task is done only with tests by user  that fail without the change.

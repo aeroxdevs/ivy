@@ -1,14 +1,11 @@
-import { EmbedBuilder, MessageFlags } from "discord.js";
+import { EmbedBuilder } from "discord.js";
 import type { PrefixCommand } from "@/types/commands";
-import { errorContainer } from "@/utils/core/components";
 import {
-	buildPinterestContainer,
-	buildPinterestLoadingContainer,
+	buildPinterestPayload,
 	createPinterestSession,
 	PinterestError,
 	searchPinterest,
-	startPinterestLoading,
-} from "@/utils/pinterest";
+} from "@/utils/social/pinterest/index";
 
 export default {
 	async execute(message, args) {
@@ -25,43 +22,25 @@ export default {
 		}
 
 		const loading = await message.reply({
-			components: [buildPinterestLoadingContainer(query)],
-			flags: MessageFlags.IsComponentsV2,
+			content: `Searching Pinterest for "${query.slice(0, 100)}"...`,
 		});
-		const stopLoading = startPinterestLoading((frame) =>
-			loading.edit({
-				components: [buildPinterestLoadingContainer(query, frame)],
-				flags: MessageFlags.IsComponentsV2,
-			}),
-		);
 
 		try {
 			const pins = await searchPinterest(query);
-			await stopLoading();
-
 			if (pins.length === 0) {
-				await loading.edit({
-					components: [errorContainer("No Pinterest results found")],
-					flags: MessageFlags.IsComponentsV2,
-				});
+				await loading.edit({ content: "No Pinterest results found" });
 				return;
 			}
 
 			const session = createPinterestSession(message.author.id, query, pins);
-			await loading.edit({
-				components: [buildPinterestContainer(session)],
-				flags: MessageFlags.IsComponentsV2,
-			});
+			const payload = await buildPinterestPayload(session);
+			await loading.edit(payload);
 		} catch (error) {
-			await stopLoading();
 			const text =
 				error instanceof PinterestError
 					? "Pinterest is busy right now. Try again in a moment."
 					: "Could not search Pinterest right now.";
-			await loading.edit({
-				components: [errorContainer(text)],
-				flags: MessageFlags.IsComponentsV2,
-			});
+			await loading.edit({ content: text }).catch(() => {});
 		}
 	},
 } satisfies PrefixCommand;

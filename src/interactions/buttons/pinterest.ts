@@ -8,10 +8,10 @@ import {
 } from "discord.js";
 import type { ButtonHandler } from "@/types/interactions";
 import {
-	buildPinterestContainer,
+	buildPinterestPayload,
 	getPinterestSession,
 	pinterestPageModalId,
-} from "@/utils/pinterest";
+} from "@/utils/social/pinterest/index";
 
 export default {
 	async execute(interaction, params) {
@@ -45,8 +45,8 @@ export default {
 			return;
 		}
 
-		if (action === "sort") {
-			const total = session.pins.length;
+		const total = session.pins.length;
+		if (action === "page") {
 			const modal = new ModalBuilder()
 				.setCustomId(pinterestPageModalId(session.id))
 				.setTitle("Go to page")
@@ -70,16 +70,20 @@ export default {
 			return;
 		}
 
-		const total = session.pins.length;
 		if (action === "prev") session.page = Math.max(0, session.page - 1);
 		else if (action === "next")
 			session.page = Math.min(total - 1, session.page + 1);
 		else return;
 
 		await interaction.deferUpdate();
-		await interaction.editReply({
-			components: [buildPinterestContainer(session)],
-			flags: MessageFlags.IsComponentsV2,
-		});
+		try {
+			const payload = await buildPinterestPayload(session);
+			await interaction.editReply(payload);
+		} catch {
+			await interaction.followUp({
+				content: "Could not load that Pinterest image. Try again.",
+				flags: MessageFlags.Ephemeral,
+			});
+		}
 	},
 } satisfies ButtonHandler;

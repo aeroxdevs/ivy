@@ -3,84 +3,25 @@
  * Credits: The OpenUwU Project (assistant-chawn), github.com/OpenUwU/assistant-chawn
  * Adapted from src/utils/pinterest.ts in that project.
  */
-import { randomBytes } from "node:crypto";
 import {
-	ButtonBuilder,
-	ButtonStyle,
-	Colors,
-	type ContainerBuilder,
-} from "discord.js";
+	ACCEPT_LANGUAGES,
+	APP_VERSION,
+	BROWSER_HEADERS,
+	HOSTS,
+	JITTER,
+	MAX_RETRIES,
+	MIN_INTERVAL,
+	PAGE_SIZE,
+	REQUEST_TIMEOUT_MS,
+	SEARCH_HANDLER,
+	SESSION_POOL_SIZE,
+	USER_AGENTS,
+} from "./constants";
 import {
-	ActionRow,
-	baseContainer,
-	MediaGallery,
-	TextDisplay,
-} from "@/utils/core/components";
-
-const APP_VERSION = "9173c77";
-const SEARCH_HANDLER = "www/search/[scope].js";
-const HOSTS = [
-	"www.pinterest.com",
-	"in.pinterest.com",
-	"uk.pinterest.com",
-	"ca.pinterest.com",
-	"au.pinterest.com",
-	"de.pinterest.com",
-	"fr.pinterest.com",
-];
-const USER_AGENTS = [
-	"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-	"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
-	"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-	"Mozilla/5.0 (X11; Linux x86_64; rv:127.0) Gecko/20100101 Firefox/127.0",
-	"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0",
-	"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15",
-];
-const ACCEPT_LANGUAGES = [
-	"en-US,en;q=0.9",
-	"en-GB,en;q=0.9",
-	"en-US,en;q=0.8,fr;q=0.6",
-	"en-US,en;q=0.8,de;q=0.6",
-];
-const BROWSER_HEADERS: Record<string, string> = {
-	Accept:
-		"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-	"Accept-Language": "en-US,en;q=0.9",
-	"Upgrade-Insecure-Requests": "1",
-	"Sec-Fetch-Dest": "document",
-	"Sec-Fetch-Mode": "navigate",
-	"Sec-Fetch-Site": "none",
-	"Sec-Fetch-User": "?1",
-};
-
-const REQUEST_TIMEOUT_MS = 15_000;
-const MIN_INTERVAL = 0.35;
-const JITTER = 0.25;
-const MAX_RETRIES = 4;
-const SESSION_POOL_SIZE = 2;
-const PAGE_SIZE = 25;
-
-export class PinterestError extends Error {
-	constructor(message: string) {
-		super(message);
-		this.name = "PinterestError";
-	}
-}
-
-export class PinterestRateLimited extends PinterestError {
-	constructor(message: string) {
-		super(message);
-		this.name = "PinterestRateLimited";
-	}
-}
-
-export interface PinterestPin {
-	id: string | null;
-	title: string;
-	description: string;
-	imageUrl: string;
-	pinUrl: string | null;
-}
+	PinterestError,
+	type PinterestPin,
+	PinterestRateLimited,
+} from "./types";
 
 interface PinterestSession {
 	ua: string;
@@ -586,171 +527,4 @@ export async function searchPinterest(
 ): Promise<PinterestPin[]> {
 	scraper ??= new PinterestScraper();
 	return scraper.search(query, limit);
-}
-
-export interface PinterestSearchSession {
-	id: string;
-	userId: string;
-	query: string;
-	pins: PinterestPin[];
-	page: number;
-	createdAt: number;
-}
-
-const SESSION_TTL_MS = 15 * 60 * 1000;
-const MAX_SEARCH_SESSIONS = 500;
-const searchSessions = new Map<string, PinterestSearchSession>();
-
-function pruneSessions(): void {
-	const now = Date.now();
-	for (const [id, session] of searchSessions) {
-		if (now - session.createdAt > SESSION_TTL_MS) searchSessions.delete(id);
-	}
-}
-
-export function createPinterestSession(
-	userId: string,
-	query: string,
-	pins: PinterestPin[],
-): PinterestSearchSession {
-	pruneSessions();
-	const session: PinterestSearchSession = {
-		id: randomBytes(8).toString("hex"),
-		userId,
-		query,
-		pins,
-		page: 0,
-		createdAt: Date.now(),
-	};
-	searchSessions.set(session.id, session);
-	while (searchSessions.size > MAX_SEARCH_SESSIONS) {
-		const oldest = searchSessions.keys().next().value;
-		if (oldest === undefined) break;
-		searchSessions.delete(oldest);
-	}
-	return session;
-}
-
-export function getPinterestSession(id: string): PinterestSearchSession | null {
-	const session = searchSessions.get(id);
-	if (!session) return null;
-	if (Date.now() - session.createdAt > SESSION_TTL_MS) {
-		searchSessions.delete(id);
-		return null;
-	}
-	return session;
-}
-
-export const PINTEREST_CUSTOM_ID = "pinterest";
-
-export function pinterestNavId(
-	sessionId: string,
-	action: "prev" | "next",
-): string {
-	return `${PINTEREST_CUSTOM_ID}:${sessionId}:${action}`;
-}
-
-export function pinterestSortId(sessionId: string): string {
-	return `${PINTEREST_CUSTOM_ID}:${sessionId}:sort`;
-}
-
-export function pinterestDeleteId(sessionId: string): string {
-	return `${PINTEREST_CUSTOM_ID}:${sessionId}:delete`;
-}
-
-export function pinterestPageModalId(sessionId: string): string {
-	return `${PINTEREST_CUSTOM_ID}:${sessionId}:page`;
-}
-
-function plainText(value: string): string {
-	return value
-		.replace(/\s+/g, " ")
-		.replace(/([\\*_~`|>])/g, "\\$1")
-		.trim();
-}
-
-const SPINNER_FRAMES = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
-
-export function buildPinterestLoadingContainer(
-	query: string,
-	frame = 0,
-): ContainerBuilder {
-	const spinner = SPINNER_FRAMES[frame % SPINNER_FRAMES.length] as string;
-	const label = plainText(query).slice(0, 100);
-	return baseContainer(
-		[TextDisplay(`${spinner} Searching Pinterest for \`${label}\`...`)],
-		Colors.White,
-	);
-}
-
-export function startPinterestLoading(
-	edit: (frame: number) => Promise<unknown>,
-	intervalMs = 800,
-): () => Promise<void> {
-	let frame = 1;
-	let stopped = false;
-	let running: Promise<void> | null = null;
-	const tick = () => {
-		if (stopped || running) return;
-		const current = frame;
-		frame += 1;
-		running = edit(current)
-			.then(
-				() => undefined,
-				() => undefined,
-			)
-			.finally(() => {
-				running = null;
-			});
-	};
-	const timer = setInterval(tick, intervalMs);
-	return async () => {
-		stopped = true;
-		clearInterval(timer);
-		if (running) await running;
-	};
-}
-
-export function buildPinterestContainer(
-	session: PinterestSearchSession,
-): ContainerBuilder {
-	const total = session.pins.length;
-	const page = Math.max(0, Math.min(session.page, total - 1));
-	session.page = page;
-	const pin = session.pins[page] as PinterestPin;
-	const isFirst = page === 0;
-	const isLast = page >= total - 1;
-	const pinUrl =
-		pin.pinUrl ??
-		`https://www.pinterest.com/search/pins/?q=${encodeURIComponent(session.query)}`;
-
-	return baseContainer(
-		[
-			MediaGallery([pin.imageUrl]),
-			TextDisplay(
-				`Page ${page + 1} of ${total} · [Open on Pinterest](${pinUrl})`,
-			),
-			ActionRow([
-				new ButtonBuilder()
-					.setStyle(ButtonStyle.Primary)
-					.setLabel("◀")
-					.setCustomId(pinterestNavId(session.id, "prev"))
-					.setDisabled(isFirst),
-				new ButtonBuilder()
-					.setStyle(ButtonStyle.Primary)
-					.setLabel("▶")
-					.setCustomId(pinterestNavId(session.id, "next"))
-					.setDisabled(isLast),
-				new ButtonBuilder()
-					.setStyle(ButtonStyle.Secondary)
-					.setLabel(`${page + 1}/${total}`)
-					.setCustomId(pinterestSortId(session.id)),
-				new ButtonBuilder()
-					.setStyle(ButtonStyle.Danger)
-					.setLabel("🗑")
-					.setCustomId(pinterestDeleteId(session.id)),
-			]),
-		],
-		Colors.White,
-	);
 }

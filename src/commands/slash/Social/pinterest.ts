@@ -1,14 +1,11 @@
 import { EmbedBuilder, MessageFlags, SlashCommandBuilder } from "discord.js";
 import type { SlashCommand } from "@/types/commands";
-import { errorContainer } from "@/utils/core/components";
 import {
-	buildPinterestContainer,
-	buildPinterestLoadingContainer,
+	buildPinterestPayload,
 	createPinterestSession,
 	PinterestError,
 	searchPinterest,
-	startPinterestLoading,
-} from "@/utils/pinterest";
+} from "@/utils/social/pinterest/index";
 
 export default {
 	data: new SlashCommandBuilder()
@@ -36,44 +33,24 @@ export default {
 			return;
 		}
 
-		await interaction.reply({
-			components: [buildPinterestLoadingContainer(query)],
-			flags: MessageFlags.IsComponentsV2,
-		});
-		const stopLoading = startPinterestLoading((frame) =>
-			interaction.editReply({
-				components: [buildPinterestLoadingContainer(query, frame)],
-				flags: MessageFlags.IsComponentsV2,
-			}),
-		);
+		await interaction.deferReply();
 
 		try {
 			const pins = await searchPinterest(query);
-			await stopLoading();
-
 			if (pins.length === 0) {
-				await interaction.editReply({
-					components: [errorContainer("No Pinterest results found")],
-					flags: MessageFlags.IsComponentsV2,
-				});
+				await interaction.editReply({ content: "No Pinterest results found" });
 				return;
 			}
 
 			const session = createPinterestSession(interaction.user.id, query, pins);
-			await interaction.editReply({
-				components: [buildPinterestContainer(session)],
-				flags: MessageFlags.IsComponentsV2,
-			});
+			const payload = await buildPinterestPayload(session);
+			await interaction.editReply(payload);
 		} catch (error) {
-			await stopLoading();
-			const message =
+			const text =
 				error instanceof PinterestError
 					? "Pinterest is busy right now. Try again in a moment."
 					: "Could not search Pinterest right now.";
-			await interaction.editReply({
-				components: [errorContainer(message)],
-				flags: MessageFlags.IsComponentsV2,
-			});
+			await interaction.editReply({ content: text });
 		}
 	},
 } satisfies SlashCommand;
