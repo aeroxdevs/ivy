@@ -65,7 +65,7 @@ export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
 	},
 	social: {
 		label: "Social",
-		commands: ["roblox"],
+		commands: ["pinterest", "roblox"],
 	},
 	roleplay: {
 		label: "Roleplay",
