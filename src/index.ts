@@ -2,11 +2,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client, Collection, Events, GatewayIntentBits } from "discord.js";
 import { createHoshimi, type Hoshimi } from "hoshimi";
+import mongoose from "mongoose";
 import {
 	lavalinkHost,
 	lavalinkPassword,
 	lavalinkPort,
 	lavalinkSSL,
+	mongoURL,
 	token,
 } from "@/config/env";
 import loadCommands from "@/handlers/commands";
@@ -71,6 +73,16 @@ registerLifecycleHandlers(client);
 
 logBanner("Ivy", "discord");
 logger.info("Starting up...\n");
+
+try {
+	await mongoose.connect(mongoURL, { serverSelectionTimeoutMS: 5_000 });
+	logger.success("Database connected\n");
+} catch (error) {
+	logger.fatal.bold("Database connection failed", {
+		reason: error instanceof Error ? error.message : String(error),
+	});
+	process.exit(1);
+}
 
 await loadCommands(client, rootDir);
 await loadEvents(client, rootDir);

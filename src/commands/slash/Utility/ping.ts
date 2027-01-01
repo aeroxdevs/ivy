@@ -1,6 +1,6 @@
 import { MessageFlags, SlashCommandBuilder } from "discord.js";
 import type { SlashCommand } from "@/types/commands";
-import { buildPingContainer } from "@/utils/ping";
+import { buildPingContainer, getDbLatency } from "@/utils/ping";
 
 export default {
 	data: new SlashCommandBuilder()
@@ -11,7 +11,7 @@ export default {
 		const websocketLatency = Math.round(interaction.client.ws.ping);
 
 		await interaction.reply({
-			components: [buildPingContainer(websocketLatency)],
+			components: [buildPingContainer(websocketLatency, await getDbLatency())],
 			flags: MessageFlags.IsComponentsV2,
 		});
 	},
