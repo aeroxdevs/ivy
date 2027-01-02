@@ -73,7 +73,7 @@ export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
 	},
 	settings: {
 		label: "Bot Settings",
-		commands: ["prefix"],
+		commands: ["prefix", "staff"],
 	},
 };
 
