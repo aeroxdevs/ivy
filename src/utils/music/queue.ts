@@ -40,23 +40,27 @@ export const QUEUE_PAGE_PREFIX = "queue";
 
 export type QueueConfirmKind = "clear" | "stop";
 
-function queueControlId(action: string, page: number): string {
-	return `${QUEUE_PAGE_PREFIX}:${action}:0:${page}`;
+function queueControlId(
+	action: string,
+	page: number,
+	ownerId?: string,
+): string {
+	return `${QUEUE_PAGE_PREFIX}:${action}:0:${page}${ownerId ? `:${ownerId}` : ""}`;
 }
 
-function queueControlMenu(page: number, trackCount: number) {
+function queueControlMenu(page: number, trackCount: number, ownerId?: string) {
 	return OverflowMenu([
 		OverflowMenuGroup([
 			MenuActionItem("Reverse", {
-				customId: queueControlId("reverse", page),
+				customId: queueControlId("reverse", page, ownerId),
 				disabled: trackCount < 2,
 			}),
 			MenuActionItem("Shuffle", {
-				customId: queueControlId("shuffle", page),
+				customId: queueControlId("shuffle", page, ownerId),
 				disabled: trackCount < 2,
 			}),
 			MenuActionItem("Clear", {
-				customId: queueControlId("clear", page),
+				customId: queueControlId("clear", page, ownerId),
 				style: MenuActionItemStyle.Danger,
 				disabled: trackCount === 0,
 			}),
@@ -91,16 +95,30 @@ function clampQueuePage(page: number, totalPages: number): number {
 export function queuePaginationRow(
 	page: number,
 	totalPages: number,
+	ownerId?: string,
 ): ActionRowBuilder<ButtonBuilder> {
 	const atFirst = page <= 1;
 	const atLast = page >= totalPages;
+	const suffix = ownerId ? `:${ownerId}` : "";
 	return new ActionRowBuilder<ButtonBuilder>().addComponents(
-		secondaryButton("First", `${QUEUE_PAGE_PREFIX}:first:${page}`, atFirst),
-		secondaryButton("Prev", `${QUEUE_PAGE_PREFIX}:prev:${page}`, atFirst),
-		secondaryButton("Next", `${QUEUE_PAGE_PREFIX}:next:${page}`, atLast),
+		secondaryButton(
+			"First",
+			`${QUEUE_PAGE_PREFIX}:first:${page}${suffix}`,
+			atFirst,
+		),
+		secondaryButton(
+			"Prev",
+			`${QUEUE_PAGE_PREFIX}:prev:${page}${suffix}`,
+			atFirst,
+		),
+		secondaryButton(
+			"Next",
+			`${QUEUE_PAGE_PREFIX}:next:${page}${suffix}`,
+			atLast,
+		),
 		secondaryButton(
 			"Jump",
-			`${QUEUE_PAGE_PREFIX}:jump:${page}`,
+			`${QUEUE_PAGE_PREFIX}:jump:${page}${suffix}`,
 			totalPages <= 1,
 		),
 	);
@@ -130,8 +148,9 @@ export function queueItemId(
 	index: number,
 	page: number,
 	key: string,
+	ownerId?: string,
 ): string {
-	return `${QUEUE_PAGE_PREFIX}:${action}:${index}:${page}:${key}`;
+	return `${QUEUE_PAGE_PREFIX}:${action}:${index}:${page}:${key}${ownerId ? `:${ownerId}` : ""}`;
 }
 
 export function queueConfirmId(
@@ -171,6 +190,7 @@ export function buildQueueConfirmPrompt(options: {
 function queueItems(
 	tracks: readonly TrackLike[],
 	page: number,
+	ownerId?: string,
 ): SectionBuilder[] {
 	const { start, count } = queuePageRange(page);
 	return tracks.slice(start, start + count).map((track, offset) => {
@@ -182,14 +202,14 @@ function queueItems(
 		const menu = OverflowMenu([
 			OverflowMenuGroup([
 				MenuActionItem("Play Now", {
-					customId: queueItemId("play", index, page, key),
+					customId: queueItemId("play", index, page, key, ownerId),
 				}),
 				MenuActionItem("Move", {
-					customId: queueItemId("move", index, page, key),
+					customId: queueItemId("move", index, page, key, ownerId),
 					disabled: tracks.length < 2,
 				}),
 				MenuActionItem("Remove", {
-					customId: queueItemId("remove", index, page, key),
+					customId: queueItemId("remove", index, page, key, ownerId),
 					style: MenuActionItemStyle.Danger,
 				}),
 			]),
@@ -201,6 +221,7 @@ function queueItems(
 export function buildQueueMessage(
 	player: PlayerStructure,
 	requestedPage: number,
+	ownerId?: string,
 ): { components: ContainerBuilder[]; flags: MessageFlags.IsComponentsV2 } {
 	const tracks = player.queue.tracks;
 	const totalPages = queueTotalPages(tracks.length);
@@ -210,16 +231,18 @@ export function buildQueueMessage(
 		0,
 	);
 	const pagination =
-		totalPages > 1 ? queuePaginationRow(page, totalPages) : undefined;
+		totalPages > 1 ? queuePaginationRow(page, totalPages, ownerId) : undefined;
 	return {
 		components: [
 			buildQueueContainer({
 				current: page === 1 ? player.queue.current : null,
 				currentMenu:
-					page === 1 ? queueControlMenu(page, tracks.length) : undefined,
+					page === 1
+						? queueControlMenu(page, tracks.length, ownerId)
+						: undefined,
 				totalTracks: tracks.length,
 				totalDurationMs: totalDuration,
-				items: queueItems(tracks, page),
+				items: queueItems(tracks, page, ownerId),
 				pagination,
 				page,
 				totalPages,
@@ -229,14 +252,18 @@ export function buildQueueMessage(
 	};
 }
 
-function queueResult(player: PlayerStructure, requested: number): MusicResult {
+function queueResult(
+	player: PlayerStructure,
+	requested: number,
+	ownerId: string,
+): MusicResult {
 	const totalPages = queueTotalPages(player.queue.tracks.length);
 	if (requested < 1 || requested > totalPages) {
 		return fail(
 			`Invalid page number. Please enter a number between 1 and ${totalPages}.`,
 		);
 	}
-	return { ok: true, ...buildQueueMessage(player, requested) };
+	return { ok: true, ...buildQueueMessage(player, requested, ownerId) };
 }
 
 export async function runQueuePrefix(
@@ -252,7 +279,7 @@ export async function runQueuePrefix(
 		});
 		return;
 	}
-	await prefixReply(message)(queueResult(player, requested));
+	await prefixReply(message)(queueResult(player, requested, message.author.id));
 }
 
 export async function runQueueSlash(
@@ -261,5 +288,7 @@ export async function runQueueSlash(
 	const player = await slashPlayer(interaction);
 	if (!player) return;
 	const requested = interaction.options.getInteger("page") ?? 1;
-	await slashReply(interaction)(queueResult(player, requested));
+	await slashReply(interaction)(
+		queueResult(player, requested, interaction.user.id),
+	);
 }

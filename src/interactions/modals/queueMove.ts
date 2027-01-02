@@ -6,7 +6,14 @@ import { trackIdentity } from "@/utils/music/ui";
 
 export default {
 	async execute(interaction, params, client) {
-		const [rawIndex = "", rawPage = "1", key = ""] = params;
+		const [rawIndex = "", rawPage = "1", key = "", ownerId] = params;
+		if (ownerId && ownerId !== interaction.user.id) {
+			await interaction.reply({
+				content: "Only the person who ran this command can use this modal.",
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
 		const index = Number(rawIndex);
 		const page = Number(rawPage) || 1;
 		const player = await requireMusicInteraction(interaction, client);
@@ -47,10 +54,10 @@ export default {
 			await interaction.deferUpdate();
 			try {
 				await player.queue.move(track, position - 1);
-				await interaction.editReply(buildQueueMessage(player, page));
+				await interaction.editReply(buildQueueMessage(player, page, ownerId));
 			} catch {
 				await interaction
-					.editReply(buildQueueMessage(player, page))
+					.editReply(buildQueueMessage(player, page, ownerId))
 					.catch(() => {});
 				await interaction
 					.followUp({
@@ -65,7 +72,7 @@ export default {
 		await interaction.deferReply();
 		try {
 			await player.queue.move(track, position - 1);
-			await interaction.editReply(buildQueueMessage(player, page));
+			await interaction.editReply(buildQueueMessage(player, page, ownerId));
 		} catch {
 			await interaction.editReply({ content: "Could not update the queue." });
 		}

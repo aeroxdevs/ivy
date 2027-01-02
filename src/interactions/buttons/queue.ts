@@ -77,6 +77,14 @@ export default {
 			return;
 		}
 
+		const ownerId = rest[1];
+		if (ownerId && ownerId !== interaction.user.id) {
+			await interaction.reply({
+				content: "Only the person who ran this command can use this button.",
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
 		const player = await requireMusicInteraction(interaction, client);
 		if (!player?.queue.current) return;
 
@@ -84,7 +92,7 @@ export default {
 		const totalPages = queueTotalPages(player.queue.tracks.length);
 		if (action === "jump") {
 			const modal = new ModalBuilder()
-				.setCustomId("queueJump")
+				.setCustomId(ownerId ? `queueJump:${ownerId}` : "queueJump")
 				.setTitle("Jump to page")
 				.addComponents(
 					new ActionRowBuilder<TextInputBuilder>().addComponents(
@@ -101,6 +109,6 @@ export default {
 		}
 
 		const target = queueTargetPage(action, currentPage, totalPages);
-		await interaction.update(buildQueueMessage(player, target));
+		await interaction.update(buildQueueMessage(player, target, ownerId));
 	},
 } satisfies ButtonHandler;

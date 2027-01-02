@@ -34,7 +34,10 @@ export function loopKeyFromMode(mode: LoopMode): LoopKey {
 	return LOOP_MODES.find((entry) => entry.mode === mode)?.key ?? "off";
 }
 
-export function buildLoopContainer(activeMode: LoopMode): ContainerBuilder {
+export function buildLoopContainer(
+	activeMode: LoopMode,
+	ownerId?: string,
+): ContainerBuilder {
 	const activeKey = loopKeyFromMode(activeMode);
 	const activeLabel =
 		LOOP_MODES.find(({ key }) => key === activeKey)?.label ?? "Off";
@@ -44,7 +47,8 @@ export function buildLoopContainer(activeMode: LoopMode): ContainerBuilder {
 			TextDisplay(`Loop mode: **${activeLabel}**`),
 			ActionRow(
 				LOOP_MODES.map(({ key, label }) => {
-					const customId = `${LOOP_BUTTON_BASE}:set:${key}`;
+					const baseId = `${LOOP_BUTTON_BASE}:set:${key}`;
+					const customId = ownerId ? `${baseId}:${ownerId}` : baseId;
 					return key === activeKey
 						? successButton(label, customId, true)
 						: secondaryButton(label, customId);
@@ -55,10 +59,10 @@ export function buildLoopContainer(activeMode: LoopMode): ContainerBuilder {
 	);
 }
 
-function loopResult(player: PlayerStructure): MusicResult {
+function loopResult(player: PlayerStructure, ownerId: string): MusicResult {
 	return {
 		ok: true,
-		components: [buildLoopContainer(player.loop)],
+		components: [buildLoopContainer(player.loop, ownerId)],
 		flags: MessageFlags.IsComponentsV2,
 	};
 }
@@ -66,7 +70,7 @@ function loopResult(player: PlayerStructure): MusicResult {
 export async function runLoopPrefix(message: Message): Promise<void> {
 	const player = await prefixPlayer(message);
 	if (!player) return;
-	await prefixReply(message)(loopResult(player));
+	await prefixReply(message)(loopResult(player, message.author.id));
 }
 
 export async function runLoopSlash(
@@ -74,5 +78,5 @@ export async function runLoopSlash(
 ): Promise<void> {
 	const player = await slashPlayer(interaction);
 	if (!player) return;
-	await slashReply(interaction)(loopResult(player));
+	await slashReply(interaction)(loopResult(player, interaction.user.id));
 }
