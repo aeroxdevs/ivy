@@ -10,7 +10,8 @@ import {
 	buildQueueConfirmPrompt,
 	buildQueueMessage,
 } from "@/utils/music/queue";
-import { buildNotice, trackIdentity } from "@/utils/music/ui";
+import { requireMusicInteraction } from "@/utils/music/shared";
+import { trackIdentity } from "@/utils/music/ui";
 
 const ACTIONS = new Set(["play", "move", "remove"]);
 
@@ -18,19 +19,8 @@ export default {
 	async execute(interaction, params, client) {
 		const [action = "", rawIndex = "", rawPage = "1", key = ""] = params;
 		const page = Number(rawPage) || 1;
-		const guildId = interaction.guildId;
-		const player = guildId
-			? client.lavalink.playerManager.get(guildId)
-			: undefined;
-		if (!player?.queue.current) {
-			await interaction.update({
-				components: [
-					buildNotice("Queue", "There is no music playing in this server."),
-				],
-				flags: MessageFlags.IsComponentsV2,
-			});
-			return;
-		}
+		const player = await requireMusicInteraction(interaction, client);
+		if (!player?.queue.current) return;
 
 		if (action === "clear") {
 			const count = player.queue.tracks.length;

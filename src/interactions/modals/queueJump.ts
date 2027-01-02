@@ -1,20 +1,12 @@
 import { MessageFlags } from "discord.js";
 import type { ModalHandler } from "@/types/interactions";
 import { buildQueueMessage, queueTotalPages } from "@/utils/music/queue";
+import { requireMusicInteraction } from "@/utils/music/shared";
 
 export default {
 	async execute(interaction, _params, client) {
-		const guildId = interaction.guildId;
-		const player = guildId
-			? client.lavalink.playerManager.get(guildId)
-			: undefined;
-		if (!player?.queue.current) {
-			await interaction.reply({
-				content: "There is no music playing in this server.",
-				flags: MessageFlags.Ephemeral,
-			});
-			return;
-		}
+		const player = await requireMusicInteraction(interaction, client);
+		if (!player?.queue.current) return;
 
 		const totalPages = queueTotalPages(player.queue.tracks.length);
 		const page = Number(interaction.fields.getTextInputValue("page").trim());

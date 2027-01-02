@@ -11,15 +11,12 @@ import {
 	queueTargetPage,
 	queueTotalPages,
 } from "@/utils/music/queue";
-import { buildNotice, trackIdentity } from "@/utils/music/ui";
+import { requireMusicInteraction } from "@/utils/music/shared";
+import { trackIdentity } from "@/utils/music/ui";
 
 export default {
 	async execute(interaction, params, client) {
 		const [action = "", ...rest] = params;
-		const guildId = interaction.guildId;
-		const player = guildId
-			? client.lavalink.playerManager.get(guildId)
-			: undefined;
 
 		if (action === "cancelclear" || action === "cancelstop") {
 			const [userId = ""] = rest;
@@ -43,13 +40,8 @@ export default {
 				});
 				return;
 			}
-			if (!player?.queue.current) {
-				await interaction.update({
-					content: "There is no music playing in this server.",
-					components: [],
-				});
-				return;
-			}
+			const player = await requireMusicInteraction(interaction, client);
+			if (!player?.queue.current) return;
 			if (trackIdentity(player.queue.current) !== key) {
 				await interaction.update({
 					content: "This prompt is no longer valid.",
@@ -85,15 +77,8 @@ export default {
 			return;
 		}
 
-		if (!player?.queue.current) {
-			await interaction.update({
-				components: [
-					buildNotice("Queue", "There is no music playing in this server."),
-				],
-				flags: MessageFlags.IsComponentsV2,
-			});
-			return;
-		}
+		const player = await requireMusicInteraction(interaction, client);
+		if (!player?.queue.current) return;
 
 		const currentPage = Number(rest[0]) || 1;
 		const totalPages = queueTotalPages(player.queue.tracks.length);

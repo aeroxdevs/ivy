@@ -228,6 +228,21 @@ function drawStats(
 }
 
 export async function renderRobloxCard(user: RobloxUser): Promise<Buffer> {
+	// Fetch avatar before allocating the card surface so slow CDN responses don't pin Skia memory.
+	let avatar: Image | null = null;
+	if (user.avatarUrl) {
+		try {
+			const response = await fetch(user.avatarUrl, {
+				signal: AbortSignal.timeout(5000),
+			});
+			if (response.ok) {
+				avatar = await loadImage(Buffer.from(await response.arrayBuffer()));
+			}
+		} catch {
+			avatar = null;
+		}
+	}
+
 	const canvas = createCanvas(WIDTH, HEIGHT);
 	const ctx = canvas.getContext("2d");
 
@@ -241,17 +256,6 @@ export async function renderRobloxCard(user: RobloxUser): Promise<Buffer> {
 	ctx.lineWidth = 2;
 	ctx.stroke();
 
-	let avatar: Image | null = null;
-	if (user.avatarUrl) {
-		try {
-			const response = await fetch(user.avatarUrl);
-			if (response.ok) {
-				avatar = await loadImage(Buffer.from(await response.arrayBuffer()));
-			}
-		} catch {
-			avatar = null;
-		}
-	}
 	drawAvatar(ctx, avatar, 180, 210, 112);
 
 	ctx.beginPath();
