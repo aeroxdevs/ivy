@@ -5,11 +5,21 @@ import {
 	type ContainerBuilder,
 	type OverflowMenuBuilder,
 } from "discord.js";
+import { LoopMode } from "hoshimi";
 import {
+	ActionRow,
 	baseContainer,
 	baseSection,
+	Collapsible,
+	CollapsibleItem,
 	type ContainerChild,
+	MenuActionItem,
+	MenuActionItemStyle,
+	OverflowMenu,
+	OverflowMenuGroup,
 	Separator,
+	secondaryButton,
+	successButton,
 	TextDisplay,
 	Thumbnail,
 } from "@/utils/core/components";
@@ -31,18 +41,40 @@ export interface TrackLike {
 const MAX_TITLE = 100;
 const MAX_AUTHOR = 60;
 
-function sanitize(value: string): string {
+function stripEmoji(value: string): string {
 	return value
+		.replace(
+			/\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?)*/gu,
+			"",
+		)
+		.replace(/[\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0E\uFE0F\u20E3]/gu, "")
+		.replace(/\u200D/gu, "");
+}
+
+function sanitize(value: string): string {
+	return stripEmoji(value)
 		.replace(/\s+/g, " ")
 		.trim()
 		.replace(/@(everyone|here)/gi, "@\u200b$1")
 		.replace(/<(@[!&]?)/g, "<\u200b$1")
-		.replace(/([\\*_~`|>])/g, "\\$1");
+		.replace(/([\\[\]()<>*_~`|>])/g, "\\$1");
 }
 
 function truncate(value: string, max: number): string {
 	const text = value;
 	return text.length > max ? `${text.slice(0, max - 3)}...` : text;
+}
+
+function cleanTitle(value: string | null | undefined): string {
+	return truncate(sanitize(value || "") || "Unknown title", MAX_TITLE);
+}
+
+function cleanAuthor(value: string | null | undefined): string {
+	return value ? truncate(sanitize(value), MAX_AUTHOR) : "";
+}
+
+function safeUri(uri: string | null | undefined): string | null {
+	return uri && /^https?:\/\/[^\s)]+$/.test(uri) ? uri : null;
 }
 
 export function trackRequester(track: TrackLike | null): string {
@@ -56,14 +88,18 @@ export function trackRequester(track: TrackLike | null): string {
 
 export function trackLabel(track: TrackLike | null): string {
 	if (!track) return "Unknown track";
-	const title = truncate(
-		sanitize(track.info.title || "Unknown title"),
-		MAX_TITLE,
-	);
-	const author = track.info.author
-		? ` - ${truncate(sanitize(track.info.author), MAX_AUTHOR)}`
-		: "";
-	return `**${title}**${author}`;
+	const title = cleanTitle(track.info.title);
+	const author = cleanAuthor(track.info.author);
+	return `**${title}**${author ? ` - ${author}` : ""}`;
+}
+
+export function trackLinkedLabel(track: TrackLike | null): string {
+	if (!track) return "Unknown track";
+	const title = cleanTitle(track.info.title);
+	const author = cleanAuthor(track.info.author);
+	const text = `${title}${author ? ` - ${author}` : ""}`;
+	const uri = safeUri(track.info.uri);
+	return uri ? `**[${text}](${uri})**` : `**${text}**`;
 }
 
 export function trackDuration(track: TrackLike): string {
@@ -89,60 +125,114 @@ export function trackMeta(track: TrackLike): string {
 	return `**${trackDuration(track)}** · Requested by ${trackRequester(track)}`;
 }
 
-function trackSection(track: TrackLike, heading: string): ContainerChild {
-	const text = TextDisplay(`### ${heading}\n${trackLabel(track)}`);
-	const artwork = track.info.artworkUrl;
-	if (!artwork || !/^https?:\/\//.test(artwork)) return text;
-	return baseSection(
-		[text],
-		Thumbnail(
-			truncate(sanitize(track.info.title || "Track artwork"), MAX_TITLE),
-			artwork,
-		),
-	);
+export interface NowPlayingState {
+	accent?: number;
+	paused?: boolean;
+	loop?: LoopMode;
 }
 
-export function buildNowPlaying(track: TrackLike): ContainerBuilder {
+export function buildNowPlaying(
+	track: TrackLike,
+	state: NowPlayingState = {},
+): ContainerBuilder {
+	const { accent = Colors.White, paused = false, loop = LoopMode.Off } = state;
+	const title = cleanTitle(track.info.title);
+	const author = cleanAuthor(track.info.author);
+	const uri = safeUri(track.info.uri);
+	const label = uri ? `[${title}](${uri})` : title;
+	const heading = author ? `### ${label}\n**${author}**` : `### ${label}`;
+	const text = TextDisplay(`${heading}\n-# ${trackMeta(track)}`);
+	const artwork = track.info.artworkUrl;
+	const section =
+		artwork && /^https?:\/\//.test(artwork)
+			? baseSection([text], Thumbnail("Track artwork", artwork))
+			: text;
+	const menu = OverflowMenu([
+		OverflowMenuGroup([
+			MenuActionItem("Loop Off", {
+				customId: "music:loop:off",
+				disabled: loop === LoopMode.Off,
+			}),
+			MenuActionItem("Loop Track", {
+				customId: "music:loop:track",
+				disabled: loop === LoopMode.Track,
+			}),
+			MenuActionItem("Loop Queue", {
+				customId: "music:loop:queue",
+				disabled: loop === LoopMode.Queue,
+			}),
+		]),
+		OverflowMenuGroup([
+			MenuActionItem("Shuffle", {
+				customId: "music:shuffle",
+			}),
+			MenuActionItem("Clear Queue", {
+				customId: "music:clear",
+				style: MenuActionItemStyle.Danger,
+			}),
+		]),
+	]);
+	const controls = ActionRow<ButtonBuilder | OverflowMenuBuilder>([
+		paused
+			? successButton("Play", "music:toggle")
+			: secondaryButton("Pause", "music:toggle"),
+		secondaryButton("Skip", "music:skip"),
+		secondaryButton("Stop", "music:stop"),
+		menu,
+	]);
+	return baseContainer([section, controls], accent);
+}
+
+function ordinal(n: number): string {
+	const mod100 = n % 100;
+	if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+	const suffix = ["th", "st", "nd", "rd"][n % 10] ?? "th";
+	return `${n}${suffix}`;
+}
+
+export function buildSearchingTrack(): ContainerBuilder {
 	return baseContainer(
-		[
-			trackSection(track, "Now Playing"),
-			Separator(),
-			TextDisplay(`-# ${trackMeta(track)}`),
-		],
+		[TextDisplay("**Searching for requested track...**")],
 		Colors.White,
 	);
 }
 
-export function buildAddedTrack(track: TrackLike): ContainerBuilder {
+export function buildSearchingPlaylist(): ContainerBuilder {
+	return baseContainer(
+		[TextDisplay("**Searching for requested playlist...**")],
+		Colors.White,
+	);
+}
+
+export function buildAddedTrack(
+	track: TrackLike,
+	position: number,
+): ContainerBuilder {
+	const title = cleanTitle(track.info.title);
+	const author = cleanAuthor(track.info.author);
+	const uri = safeUri(track.info.uri);
+	const text = `${title}${author ? ` - ${author}` : ""}`;
+	const label = uri ? `[${text}](${uri})` : text;
+
 	return baseContainer(
 		[
-			TextDisplay(`Added to queue\n${trackLabel(track)}`),
-			Separator(),
-			TextDisplay(`-# ${trackMeta(track)}`),
+			TextDisplay(
+				`**${label}** has been enqueued as **${ordinal(position)}**.`,
+			),
 		],
 		Colors.White,
 	);
 }
 
 export function buildPlaylistCard(
-	name: string,
 	tracks: readonly TrackLike[],
 ): ContainerBuilder {
-	const total = tracks.reduce(
-		(sum, track) => sum + Math.max(0, track.info.length ?? 0),
-		0,
-	);
-	const count = `${tracks.length} ${tracks.length === 1 ? "track" : "tracks"}`;
-	return baseContainer(
-		[
-			TextDisplay(
-				`Playlist added\n**${truncate(sanitize(name || "Playlist"), MAX_TITLE)}**`,
-			),
-			Separator(),
-			TextDisplay(`-# ${count} · ${formatDuration(total)}`),
-		],
-		Colors.White,
-	);
+	const count = tracks.length;
+	const line =
+		count === 1
+			? `**${count} track has been added to queue**.`
+			: `**${count} tracks have been added to queue**.`;
+	return baseContainer([TextDisplay(line)], Colors.White);
 }
 
 export function buildStatusCard(
@@ -159,11 +249,11 @@ export function buildStatusCard(
 }
 
 export function buildNotice(
-	heading: string,
+	_heading: string,
 	message: string,
 	accent: number = Colors.White,
 ): ContainerBuilder {
-	return buildStatusCard(heading, [message], accent);
+	return baseContainer([TextDisplay(message)], accent);
 }
 
 export interface QueueContainerOptions {
@@ -190,33 +280,48 @@ export function buildQueueContainer(
 		page,
 		totalPages,
 	} = options;
+	if (!current && items.length === 0) {
+		return baseContainer([TextDisplay("Queue is empty.")], Colors.White);
+	}
+
 	const children: ContainerChild[] = [];
 	if (!current) children.push(TextDisplay("### Queue"), Separator());
 
 	if (current) {
-		const text = TextDisplay(
-			`### Now Playing\n${trackLabel(current)}\n-# ${trackMeta(current)}`,
+		const title = cleanTitle(current.info.title);
+		const author = current.info.author
+			? truncate(sanitize(current.info.author), MAX_AUTHOR)
+			: "";
+		const meta = TextDisplay(
+			`> **Duration:** \`${trackDuration(current)}\`\n> **Requestor:** ${trackRequester(current)}`,
 		);
+		const body = currentMenu ? baseSection([meta], currentMenu) : meta;
 		children.push(
-			currentMenu ? baseSection([text], currentMenu) : text,
-			Separator(),
+			Collapsible([
+				CollapsibleItem(title, [body], {
+					description: author || undefined,
+					expanded: true,
+				}),
+			]),
 		);
 	}
 
 	if (items.length > 0) {
 		children.push(...items);
-	} else {
+	} else if (!current) {
 		children.push(TextDisplay("Queue is empty."));
 	}
 	if (pagination) {
 		children.push(Separator());
 		children.push(pagination);
 	}
-	children.push(
-		TextDisplay(
-			`-# **${totalTracks}** ${totalTracks === 1 ? "track" : "tracks"} · **${formatDuration(totalDurationMs)}** · Page **${page}**/**${totalPages}**`,
-		),
-	);
+	if (totalTracks > 0) {
+		children.push(
+			TextDisplay(
+				`-# **${totalTracks}** ${totalTracks === 1 ? "track" : "tracks"} · **${formatDuration(totalDurationMs)}** · Page **${page}**/**${totalPages}**`,
+			),
+		);
+	}
 
 	return baseContainer(children, Colors.White);
 }

@@ -1,6 +1,6 @@
 import type { ChatInputCommandInteraction, Message } from "discord.js";
 import { MessageFlags } from "discord.js";
-import type { PlayerStructure } from "hoshimi";
+import { LoopMode, type PlayerStructure } from "hoshimi";
 import {
 	fail,
 	type MusicResult,
@@ -9,12 +9,38 @@ import {
 	slashPlayer,
 	slashReply,
 } from "./shared";
-import { buildNotice, trackLabel } from "./ui";
+import { buildNotice, trackLinkedLabel } from "./ui";
 
 async function skipResult(
 	player: PlayerStructure,
 	position: number,
 ): Promise<MusicResult> {
+	const current = player.queue.current;
+	if (position === 1 && player.loop === LoopMode.Track && current) {
+		let requeued = false;
+		try {
+			await player.queue.unshift(current);
+			requeued = true;
+			await player.skip();
+		} catch {
+			if (requeued && player.queue.tracks[0] === current) {
+				await player.queue
+					.remove((t, index) => index === 0 && t === current)
+					.catch(() => {});
+			}
+			return fail("Could not skip the track.");
+		}
+		return {
+			ok: true,
+			components: [
+				buildNotice(
+					"Skipped",
+					`Skipped directly to ${trackLinkedLabel(current)}`,
+				),
+			],
+			flags: MessageFlags.IsComponentsV2,
+		};
+	}
 	if (player.queue.isEmpty()) {
 		return fail("There are no more songs in the queue to skip to.");
 	}
@@ -29,7 +55,7 @@ async function skipResult(
 			buildNotice(
 				"Skipped",
 				target
-					? `Skipped to ${trackLabel(target)}`
+					? `Skipped directly to ${trackLinkedLabel(target)}`
 					: "Skipped the current track.",
 			),
 		],

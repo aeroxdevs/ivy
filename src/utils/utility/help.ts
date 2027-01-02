@@ -21,7 +21,7 @@ export const HELP_BANNER_NAME = "banner.png";
 export const HELP_BANNER_URL = `attachment://${HELP_BANNER_NAME}`;
 
 export type HelpCategory =
-	"moderation" | "utility" | "social" | "roleplay" | "settings";
+	"moderation" | "utility" | "social" | "roleplay" | "music" | "settings";
 export type HelpView = HelpCategory | "home";
 
 interface HelpCategoryInfo {
@@ -70,6 +70,24 @@ export const HELP_CATEGORIES: Record<HelpCategory, HelpCategoryInfo> = {
 	roleplay: {
 		label: "Roleplay",
 		commands: [...ROLEPLAY_CATEGORIES],
+	},
+	music: {
+		label: "Music",
+		commands: [
+			"play",
+			"pause",
+			"resume",
+			"skip",
+			"stop",
+			"queue",
+			"seek",
+			"loop",
+			"shuffle",
+			"reverse",
+			"move",
+			"remove",
+			"clear",
+		],
 	},
 	settings: {
 		label: "Bot Settings",

@@ -10,7 +10,7 @@ import {
 	slashPlayer,
 	slashReply,
 } from "./shared";
-import { buildNotice, trackDuration, trackLabel } from "./ui";
+import { buildNotice, trackDuration, trackLinkedLabel } from "./ui";
 
 export function parseSeekPosition(input: string): number | null {
 	const text = input.trim();
@@ -56,7 +56,7 @@ async function seekResult(
 		components: [
 			buildNotice(
 				"Seeked",
-				`${trackLabel(track)} · ${formatDuration(position)} of ${trackDuration(track)}`,
+				`Seeked ${trackLinkedLabel(track)} · ${formatDuration(position)} of ${trackDuration(track)}`,
 			),
 		],
 		flags: MessageFlags.IsComponentsV2,

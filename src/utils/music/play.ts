@@ -1,6 +1,6 @@
 import type { ChatInputCommandInteraction, Message } from "discord.js";
 import { MessageFlags } from "discord.js";
-import { LoadType, type PlayerStructure } from "hoshimi";
+import { LoadType, type PlayerStructure, SearchSources } from "hoshimi";
 import {
 	fail,
 	type MusicPayload,
@@ -9,14 +9,37 @@ import {
 	slashMember,
 	voiceError,
 } from "./shared";
-import { buildAddedTrack, buildNotice, buildPlaylistCard } from "./ui";
+import {
+	buildAddedTrack,
+	buildNotice,
+	buildPlaylistCard,
+	buildSearchingPlaylist,
+	buildSearchingTrack,
+} from "./ui";
+
+function isPlaylistQuery(query: string): boolean {
+	return /(?:[?&]list=|\/(?:playlist|playlists|album|albums|sets)\/|^spotify:playlist:)/i.test(
+		query,
+	);
+}
 
 async function searchResult(
 	player: PlayerStructure,
 	query: string,
 	requester: { id: string; username: string; displayName: string },
 ): Promise<MusicResult> {
-	const result = await player.search({ query, requester });
+	let result = await player.search({
+		query,
+		source: SearchSources.Spotify,
+		requester,
+	});
+	if (
+		(result.loadType === LoadType.Error ||
+			result.loadType === LoadType.Empty) &&
+		!/^https?:\/\//i.test(query.trim())
+	) {
+		result = await player.search({ query, requester });
+	}
 	if (result.loadType === LoadType.Error) {
 		return fail(
 			`An error occurred while searching for music: ${result.exception?.message}`,
@@ -29,20 +52,16 @@ async function searchResult(
 		await player.queue.add(result.tracks);
 		return {
 			ok: true,
-			components: [
-				buildPlaylistCard(
-					result.playlist?.info.name ?? "Playlist",
-					result.tracks,
-				),
-			],
+			components: [buildPlaylistCard(result.tracks)],
 			flags: MessageFlags.IsComponentsV2,
 		};
 	}
 	const track = result.tracks[0];
 	await player.queue.add(track);
+	const position = player.queue.size;
 	return {
 		ok: true,
-		components: [buildAddedTrack(track)],
+		components: [buildAddedTrack(track, position)],
 		flags: MessageFlags.IsComponentsV2,
 	};
 }
@@ -82,11 +101,15 @@ export async function runPlayPrefix(
 	player.textId = message.channelId;
 	if (!player.connected) await player.connect();
 
+	const query = args.join(" ");
+	const searching = isPlaylistQuery(query)
+		? buildSearchingPlaylist()
+		: buildSearchingTrack();
 	const replyMessage = await message.reply({
-		components: [buildNotice("Play", "Searching for music...")],
+		components: [searching],
 		flags: MessageFlags.IsComponentsV2,
 	});
-	const result = await searchResult(player, args.join(" "), {
+	const result = await searchResult(player, query, {
 		id: message.author.id,
 		username: message.author.username,
 		displayName: member.displayName,

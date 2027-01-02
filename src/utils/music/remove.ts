@@ -9,7 +9,7 @@ import {
 	slashPlayer,
 	slashReply,
 } from "./shared";
-import { buildNotice, trackLabel } from "./ui";
+import { buildNotice, trackLinkedLabel } from "./ui";
 
 async function removeResult(
 	player: PlayerStructure,
@@ -29,7 +29,7 @@ async function removeResult(
 	}
 	return {
 		ok: true,
-		components: [buildNotice("Removed", `Removed ${trackLabel(track)}.`)],
+		components: [buildNotice("Removed", `Removed ${trackLinkedLabel(track)}.`)],
 		flags: MessageFlags.IsComponentsV2,
 	};
 }
