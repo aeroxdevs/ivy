@@ -107,7 +107,6 @@ export function trackDuration(track: TrackLike): string {
 	return formatDuration(track.info.length ?? 0);
 }
 
-
 export function trackIdentity(track: TrackLike | null): string {
 	if (!track) return "none";
 	const source =

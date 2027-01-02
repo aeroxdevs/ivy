@@ -67,7 +67,6 @@ export function formatDuration(ms: number): string {
 	return parts.join(" ");
 }
 
-
 export async function prefixMember(
 	message: Message,
 ): Promise<GuildMember | null> {
