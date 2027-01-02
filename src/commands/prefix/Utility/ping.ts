@@ -6,7 +6,13 @@ export default {
 	async execute(message, _args, client) {
 		const websocketLatency = Math.round(client.ws.ping);
 		await message.reply({
-			components: [buildPingContainer(websocketLatency, await getDbLatency())],
+			components: [
+				buildPingContainer(
+					websocketLatency,
+					await getDbLatency(),
+					message.author.id,
+				),
+			],
 			flags: MessageFlags.IsComponentsV2,
 		});
 	},

@@ -8,6 +8,8 @@ const SAMPLE_SIZE = 48;
 
 const cache = new Map<string, number>();
 const pending = new Map<string, Promise<number>>();
+const sampleCanvas = createCanvas(SAMPLE_SIZE, SAMPLE_SIZE);
+const sampleCtx = sampleCanvas.getContext("2d");
 
 function remember(url: string, color: number): number {
 	cache.set(url, color);
@@ -167,10 +169,9 @@ async function extract(url: string): Promise<number> {
 	const buffer = Buffer.concat(chunks, total);
 
 	const image = await loadImage(buffer);
-	const canvas = createCanvas(SAMPLE_SIZE, SAMPLE_SIZE);
-	const ctx = canvas.getContext("2d");
-	ctx.drawImage(image, 0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
-	const data = ctx.getImageData(0, 0, SAMPLE_SIZE, SAMPLE_SIZE).data;
+	sampleCtx.clearRect(0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
+	sampleCtx.drawImage(image, 0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
+	const data = sampleCtx.getImageData(0, 0, SAMPLE_SIZE, SAMPLE_SIZE).data;
 	return dominantColor(data);
 }
 
@@ -179,7 +180,11 @@ export async function artworkColor(
 ): Promise<number> {
 	if (!url || !/^https?:\/\//i.test(url)) return Colors.White;
 	const cached = cache.get(url);
-	if (cached !== undefined) return cached;
+	if (cached !== undefined) {
+		cache.delete(url);
+		cache.set(url, cached);
+		return cached;
+	}
 	const running = pending.get(url);
 	if (running) return running;
 

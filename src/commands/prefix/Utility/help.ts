@@ -7,7 +7,7 @@ export default {
 		const files = helpBannerFiles();
 
 		await message.reply({
-			components: [buildHelpHomeContainer(files.length > 0)],
+			components: [buildHelpHomeContainer(files.length > 0, message.author.id)],
 			files,
 			flags: MessageFlags.IsComponentsV2,
 		});

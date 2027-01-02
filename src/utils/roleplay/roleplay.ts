@@ -210,7 +210,9 @@ async function getGifIndex(): Promise<Record<string, number>> {
 	const cached = globalCache.__ivyGifIndexCache;
 	if (cached && cached.expiresAt > Date.now()) return cached.categories;
 
-	const response = await fetch(GIFCDN_INDEX_URL);
+	const response = await fetch(GIFCDN_INDEX_URL, {
+		signal: AbortSignal.timeout(5000),
+	});
 	if (!response.ok)
 		throw new Error(`Failed to load gifcdn index (${response.status})`);
 

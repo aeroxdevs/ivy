@@ -24,7 +24,9 @@ export async function getDbLatency(): Promise<number | null> {
 export function buildPingContainer(
 	websocketLatency: number,
 	dbLatency: number | null,
+	ownerId?: string,
 ): ContainerBuilder {
+	const customId = ownerId ? `${PING_REFRESH_ID}:${ownerId}` : PING_REFRESH_ID;
 	return baseContainer(
 		[
 			baseSection(
@@ -33,7 +35,7 @@ export function buildPingContainer(
 						`My **websocket** latency is **${websocketLatency}** ms.\nMy **database** latency is **${dbLatency ?? "N/A"}** ms.`,
 					),
 				],
-				secondaryButton("Refresh", PING_REFRESH_ID),
+				secondaryButton("Refresh", customId),
 			),
 		],
 		Colors.White,
