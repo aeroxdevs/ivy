@@ -1,5 +1,4 @@
 import {
-	EmbedBuilder,
 	MessageFlags,
 	PermissionFlagsBits,
 	SlashCommandBuilder,
@@ -11,11 +10,15 @@ import {
 	buildStaffRolesContainer,
 	changeStaffRole,
 } from "@/utils/botsettings/staff";
+import { errorContainer } from "@/utils/core/components";
 
 export default {
 	data: new SlashCommandBuilder()
 		.setName("staff")
 		.setDescription("View or change the staff roles")
+		.addSubcommand((sub) =>
+			sub.setName("list").setDescription("List the staff roles"),
+		)
 		.addSubcommand((sub) =>
 			sub
 				.setName("add")
@@ -39,9 +42,8 @@ export default {
 	async execute(interaction) {
 		const replyError = (description: string) =>
 			interaction.reply({
-				embeds: [
-					new EmbedBuilder().setColor("Red").setDescription(description),
-				],
+				components: [errorContainer(description)],
+				flags: MessageFlags.IsComponentsV2,
 			});
 
 		if (!interaction.guildId || !interaction.guild) {
@@ -49,10 +51,13 @@ export default {
 			return;
 		}
 
-		const subcommand = interaction.options.getSubcommand(false);
+		const subcommand = interaction.options.getSubcommand() as
+			| "list"
+			| "add"
+			| "remove";
 		const current = await getGuildConfig(interaction.guildId);
 
-		if (subcommand !== "add" && subcommand !== "remove") {
+		if (subcommand === "list") {
 			await interaction.reply({
 				components: [
 					buildStaffRolesContainer(interaction.user.id, current.staffRoleIds),
