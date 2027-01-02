@@ -122,7 +122,7 @@ export function trackIdentity(track: TrackLike | null): string {
 }
 
 export function trackMeta(track: TrackLike): string {
-	return `**${trackDuration(track)}** · Requested by ${trackRequester(track)}`;
+	return `${trackDuration(track)} · Requested by ${trackRequester(track)}`;
 }
 
 export interface NowPlayingState {
@@ -140,8 +140,8 @@ export function buildNowPlaying(
 	const author = cleanAuthor(track.info.author);
 	const uri = safeUri(track.info.uri);
 	const label = uri ? `[${title}](${uri})` : title;
-	const heading = author ? `### ${label}\n**${author}**` : `### ${label}`;
-	const text = TextDisplay(`${heading}\n-# ${trackMeta(track)}`);
+	const heading = author ? `### ${label}\n-# **${author}**` : `### ${label}`;
+	const text = TextDisplay(`${heading}\n\n-# ${trackMeta(track)}`);
 	const artwork = track.info.artworkUrl;
 	const section =
 		artwork && /^https?:\/\//.test(artwork)
