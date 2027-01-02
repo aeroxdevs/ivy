@@ -4,10 +4,10 @@ import type {
 	ChatInputCommandInteraction,
 	Client,
 	ContainerBuilder,
-	GuildMember,
+	Guild,
 	Message,
 } from "discord.js";
-import { MessageFlags } from "discord.js";
+import { GuildMember, MessageFlags } from "discord.js";
 import type { PlayerStructure } from "hoshimi";
 import { checkVoice } from "@/utils/core/voice";
 
@@ -136,6 +136,53 @@ export async function slashPlayer(
 	const member = await slashMember(interaction);
 	if (!member) return null;
 	const result = await requirePlayer(interaction.client, member);
+	if (!result.ok) {
+		await interaction.reply({
+			content: result.content,
+			flags: MessageFlags.Ephemeral,
+		});
+		return null;
+	}
+	return result.player;
+}
+
+interface MusicInteractionLike {
+	guild: Guild | null;
+	member?: unknown;
+	user: { id: string };
+	reply: (options: {
+		content: string;
+		flags: MessageFlags.Ephemeral;
+	}) => Promise<unknown>;
+}
+
+/** Guards music component/modal handlers with same-voice access and an active player. */
+export async function requireMusicInteraction(
+	interaction: MusicInteractionLike,
+	client: Client,
+): Promise<PlayerStructure | null> {
+	if (!interaction.guild) {
+		await interaction.reply({
+			content: "This can only be used in a server.",
+			flags: MessageFlags.Ephemeral,
+		});
+		return null;
+	}
+	const member =
+		interaction.member instanceof GuildMember
+			? interaction.member
+			: (interaction.guild.members.cache.get(interaction.user.id) ??
+				(await interaction.guild.members
+					.fetch(interaction.user.id)
+					.catch(() => null)));
+	if (!member) {
+		await interaction.reply({
+			content: "This can only be used in a server.",
+			flags: MessageFlags.Ephemeral,
+		});
+		return null;
+	}
+	const result = await requirePlayer(client, member);
 	if (!result.ok) {
 		await interaction.reply({
 			content: result.content,

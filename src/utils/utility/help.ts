@@ -102,7 +102,8 @@ export function helpBannerFiles(): { attachment: string; name: string }[] {
 		: [];
 }
 
-function buildMenu(view: HelpView) {
+function buildMenu(view: HelpView, ownerId?: string) {
+	const customId = ownerId ? `${HELP_SELECT_ID}:${ownerId}` : HELP_SELECT_ID;
 	const options: SelectOption[] = [];
 
 	if (view !== "home") {
@@ -123,10 +124,13 @@ function buildMenu(view: HelpView) {
 		});
 	}
 
-	return ActionRow([SelectMenu("Select a category", options, HELP_SELECT_ID)]);
+	return ActionRow([SelectMenu("Select a category", options, customId)]);
 }
 
-export function buildHelpHomeContainer(includeBanner = true): ContainerBuilder {
+export function buildHelpHomeContainer(
+	includeBanner = true,
+	ownerId?: string,
+): ContainerBuilder {
 	const children: ContainerChild[] = [];
 
 	if (includeBanner) {
@@ -142,7 +146,7 @@ export function buildHelpHomeContainer(includeBanner = true): ContainerBuilder {
 			linkButton("Support", SUPPORT_SERVER_URL),
 		]),
 		Separator(),
-		buildMenu("home"),
+		buildMenu("home", ownerId),
 		Separator(),
 		TextDisplay(
 			"-# Use **`,help (command)`** for details about a specific command.",
@@ -154,6 +158,7 @@ export function buildHelpHomeContainer(includeBanner = true): ContainerBuilder {
 
 export function buildHelpCategoryContainer(
 	category: HelpCategory,
+	ownerId?: string,
 ): ContainerBuilder {
 	const info = HELP_CATEGORIES[category];
 
@@ -162,7 +167,7 @@ export function buildHelpCategoryContainer(
 			TextDisplay(`### ${info.label}`),
 			TextDisplay(info.commands.map((name) => `\`${name}\``).join(" ")),
 			Separator(),
-			buildMenu(category),
+			buildMenu(category, ownerId),
 		],
 		Colors.White,
 	);

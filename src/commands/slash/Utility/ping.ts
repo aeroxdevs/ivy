@@ -11,7 +11,13 @@ export default {
 		const websocketLatency = Math.round(interaction.client.ws.ping);
 
 		await interaction.reply({
-			components: [buildPingContainer(websocketLatency, await getDbLatency())],
+			components: [
+				buildPingContainer(
+					websocketLatency,
+					await getDbLatency(),
+					interaction.user.id,
+				),
+			],
 			flags: MessageFlags.IsComponentsV2,
 		});
 	},

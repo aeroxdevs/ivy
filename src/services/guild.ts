@@ -13,6 +13,7 @@ const cacheStore = globalThis as typeof globalThis & {
 cacheStore.__ivyGuildConfigCache ??= new Map();
 const configCache = cacheStore.__ivyGuildConfigCache;
 const CACHE_DURATION = 60_000;
+const MAX_CACHE_SIZE = 5_000;
 
 function resolveGuildId(guildId?: string): string {
 	const target = guildId ?? defaultGuildId;
@@ -44,6 +45,10 @@ export async function getGuildConfig(guildId?: string): Promise<GuildDocument> {
 
 	if (!config) throw new Error(`Could not load guild config for ${target}`);
 
+	if (configCache.size >= MAX_CACHE_SIZE) {
+		const oldest = configCache.keys().next().value;
+		if (oldest !== undefined) configCache.delete(oldest);
+	}
 	configCache.set(target, { config, cachedAt: now });
 	return config;
 }

@@ -11,7 +11,9 @@ export default {
 		const files = helpBannerFiles();
 
 		await interaction.reply({
-			components: [buildHelpHomeContainer(files.length > 0)],
+			components: [
+				buildHelpHomeContainer(files.length > 0, interaction.user.id),
+			],
 			files,
 			flags: MessageFlags.IsComponentsV2,
 		});

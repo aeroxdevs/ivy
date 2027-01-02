@@ -2,7 +2,7 @@ import { MessageFlags } from "discord.js";
 import { LoopMode } from "hoshimi";
 import type { ButtonHandler } from "@/types/interactions";
 import { artworkColor } from "@/utils/music/color";
-import { voiceError } from "@/utils/music/shared";
+import { requireMusicInteraction } from "@/utils/music/shared";
 import {
 	buildNotice,
 	buildNowPlaying,
@@ -15,42 +15,8 @@ const EPHEMERAL = MessageFlags.IsComponentsV2 | MessageFlags.Ephemeral;
 export default {
 	async execute(interaction, params, client) {
 		const [action = ""] = params;
-		const guild = interaction.guild;
-		if (!guild) {
-			await interaction.reply({
-				content: "This button can only be used in a server.",
-				flags: MessageFlags.Ephemeral,
-			});
-			return;
-		}
-
-		const member = await guild.members
-			.fetch(interaction.user.id)
-			.catch(() => null);
-		if (!member) {
-			await interaction.reply({
-				content: "This button can only be used in a server.",
-				flags: MessageFlags.Ephemeral,
-			});
-			return;
-		}
-		const accessError = await voiceError(client, member);
-		if (accessError) {
-			await interaction.reply({
-				components: [buildNotice("", accessError)],
-				flags: EPHEMERAL,
-			});
-			return;
-		}
-
-		const player = client.lavalink.playerManager.get(guild.id);
-		if (!player?.queue.current) {
-			await interaction.reply({
-				content: NO_PLAYER,
-				flags: MessageFlags.Ephemeral,
-			});
-			return;
-		}
+		const player = await requireMusicInteraction(interaction, client);
+		if (!player?.queue.current) return;
 
 		const fail = async (message: string) => {
 			await interaction
