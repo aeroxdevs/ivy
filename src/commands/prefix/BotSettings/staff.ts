@@ -1,71 +1,96 @@
-import { EmbedBuilder, MessageFlags, PermissionFlagsBits } from "discord.js";
-import { getGuildConfig } from "@/services/guild";
-import type { PrefixCommand } from "@/types/commands";
-import {
-	buildStaffRoleChangedContainer,
-	buildStaffRolesContainer,
-	changeStaffRole,
-	resolveStaffRole,
-} from "@/utils/botsettings/staff";
+import { Colors, type ContainerBuilder, type Guild } from "discord.js";
+import { addStaffRole, removeStaffRole } from "@/services/guild";
+import { baseContainer, TextDisplay } from "@/utils/core/components";
 
-export default {
-	async execute(message, args) {
-		if (!message.guildId || !message.guild) return;
+export type StaffRoleAction = "add" | "remove";
 
-		const current = await getGuildConfig(message.guildId);
+const ROLE_MENTION_OR_ID = /^(?:<@&(\d{15,20})>|(\d{15,20}))$/;
 
-		const replyError = (description: string) =>
-			message.reply({
-				embeds: [
-					new EmbedBuilder().setColor("Red").setDescription(description),
-				],
-			});
+function parseRoleId(query: string): string | null {
+	const match = query.trim().match(ROLE_MENTION_OR_ID);
+	return match?.[1] ?? match?.[2] ?? null;
+}
 
-		const action = args[0]?.toLowerCase();
+export async function resolveStaffRole(
+	guild: Guild,
+	query: string,
+	allowMissing = false,
+): Promise<{ id: string } | null> {
+	const id = parseRoleId(query);
+	if (id) {
+		const cached = guild.roles.cache.get(id);
+		if (cached) return cached;
+		const role = await guild.roles.fetch(id).catch(() => null);
+		if (role) return role;
+		return allowMissing ? { id } : null;
+	}
 
-		if (action !== "add" && action !== "remove") {
-			await message.reply({
-				components: [
-					buildStaffRolesContainer(message.author.id, current.staffRoleIds),
-				],
-				flags: MessageFlags.IsComponentsV2,
-			});
-			return;
-		}
+	const needle = query.trim().toLowerCase();
+	if (!needle) return null;
+	return (
+		guild.roles.cache.find((role) => role.name.toLowerCase() === needle) ?? null
+	);
+}
 
-		if (!message.member?.permissions.has(PermissionFlagsBits.ManageGuild)) {
-			await replyError(
-				"You need the Manage Server permission to change staff roles.",
-			);
-			return;
-		}
+export async function changeStaffRole(
+	guildId: string,
+	role: { id: string },
+	action: StaffRoleAction,
+	currentRoleIds: string[],
+): Promise<
+	{ ok: true; action: "added" | "removed" } | { ok: false; reason: string }
+> {
+	if (role.id === guildId) {
+		return {
+			ok: false,
+			reason: "You cannot use the `@everyone` role as a staff role.",
+		};
+	}
 
-		const role = resolveStaffRole(message.guild, args.slice(1).join(" "));
-		if (!role) {
-			await replyError("Role not found.");
-			return;
-		}
+	const hasRole = currentRoleIds.includes(role.id);
+	if (action === "add" && hasRole) {
+		return { ok: false, reason: `<@&${role.id}> is already a staff role.` };
+	}
+	if (action === "remove" && !hasRole) {
+		return { ok: false, reason: `<@&${role.id}> is not a staff role.` };
+	}
 
-		const result = await changeStaffRole(
-			message.guildId,
-			role,
-			action,
-			current.staffRoleIds,
-		);
-		if (!result.ok) {
-			await replyError(result.reason);
-			return;
-		}
+	if (action === "add") await addStaffRole(role.id, guildId);
+	else await removeStaffRole(role.id, guildId);
 
-		await message.reply({
-			components: [
-				buildStaffRoleChangedContainer(
-					message.author.id,
-					result.action,
-					role.id,
-				),
-			],
-			flags: MessageFlags.IsComponentsV2,
-		});
-	},
-} satisfies PrefixCommand;
+	return { ok: true, action: action === "add" ? "added" : "removed" };
+}
+
+export function buildStaffRolesContainer(
+	userId: string,
+	roleIds: string[],
+): ContainerBuilder {
+	const list =
+		roleIds.length > 0
+			? roleIds.map((id) => `<@&${id}>`).join(" ")
+			: "No staff roles are set.";
+
+	return baseContainer(
+		[
+			TextDisplay(
+				`<@${userId}> · **Staff Roles**\n${list}\n-# Use \`staff add (role)\` or \`staff remove (role)\` to change them.`,
+			),
+		],
+		Colors.White,
+	);
+}
+
+export function buildStaffRoleChangedContainer(
+	userId: string,
+	action: "added" | "removed",
+	roleId: string,
+): ContainerBuilder {
+	return baseContainer(
+		[
+			TextDisplay(
+				`<@${userId}> · **Staff Role** <@&${roleId}> has been **${action}**.`,
+			),
+		],
+		Colors.White,
+	);
+}
