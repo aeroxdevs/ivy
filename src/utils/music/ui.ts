@@ -107,6 +107,21 @@ export function trackDuration(track: TrackLike): string {
 	return formatDuration(track.info.length ?? 0);
 }
 
+function formatDuration(ms: number): string {
+	const totalSeconds = Math.floor(ms / 1000);
+	const hours = Math.floor(totalSeconds / 3600);
+	const minutes = Math.floor((totalSeconds % 3600) / 60);
+	const seconds = totalSeconds % 60;
+
+	const parts: string[] = [];
+	if (hours > 0) parts.push(`${hours}h`);
+	if (minutes > 0 || hours > 0) parts.push(`${minutes}m`);
+	parts.push(`${seconds}s`);
+
+	return parts.join(" ");
+}
+
+
 export function trackIdentity(track: TrackLike | null): string {
 	if (!track) return "none";
 	const source =
@@ -140,8 +155,8 @@ export function buildNowPlaying(
 	const author = cleanAuthor(track.info.author);
 	const uri = safeUri(track.info.uri);
 	const label = uri ? `[${title}](${uri})` : title;
-	const heading = author ? `### ${label}\n**${author}**` : `### ${label}`;
-	const text = TextDisplay(`${heading}\n-# ${trackMeta(track)}`);
+	const heading = author ? `### ${label}\n-# **${author}**` : `### ${label}`;
+	const text = TextDisplay(`${heading}\n\n-# ${trackMeta(track)}`);
 	const artwork = track.info.artworkUrl;
 	const section =
 		artwork && /^https?:\/\//.test(artwork)
