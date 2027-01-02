@@ -4,7 +4,15 @@ import { buildQueueMessage, queueTotalPages } from "@/utils/music/queue";
 import { requireMusicInteraction } from "@/utils/music/shared";
 
 export default {
-	async execute(interaction, _params, client) {
+	async execute(interaction, params, client) {
+		const ownerId = params[0];
+		if (ownerId && ownerId !== interaction.user.id) {
+			await interaction.reply({
+				content: "Only the person who ran this command can use this modal.",
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
 		const player = await requireMusicInteraction(interaction, client);
 		if (!player?.queue.current) return;
 
@@ -18,7 +26,7 @@ export default {
 			return;
 		}
 
-		const payload = buildQueueMessage(player, page);
+		const payload = buildQueueMessage(player, page, ownerId);
 		if (interaction.isFromMessage()) {
 			await interaction.update(payload);
 			return;

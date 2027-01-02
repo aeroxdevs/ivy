@@ -8,13 +8,21 @@ export default {
 	async execute(interaction, params, client) {
 		const mode = loopModeFromKey(params[1] ?? "");
 		if (mode === null) return;
+		const ownerId = params[2];
+		if (ownerId && ownerId !== interaction.user.id) {
+			await interaction.reply({
+				content: "Only the person who ran this command can use this button.",
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
 
 		const player = await requireMusicInteraction(interaction, client);
 		if (!player?.queue.current) return;
 
 		player.setLoop(mode);
 		await interaction.update({
-			components: [buildLoopContainer(mode)],
+			components: [buildLoopContainer(mode, ownerId)],
 			flags: MessageFlags.IsComponentsV2,
 		});
 		await refreshNowplaying(client, player);

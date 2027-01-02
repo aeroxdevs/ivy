@@ -17,7 +17,18 @@ const ACTIONS = new Set(["play", "move", "remove"]);
 
 export default {
 	async execute(interaction, params, client) {
-		const [action = "", rawIndex = "", rawPage = "1", key = ""] = params;
+		const [action = "", rawIndex = "", rawPage = "1", key = "", itemOwnerId] =
+			params;
+		const isControl =
+			action === "clear" || action === "reverse" || action === "shuffle";
+		const ownerId = isControl ? key || undefined : itemOwnerId;
+		if (ownerId && ownerId !== interaction.user.id) {
+			await interaction.reply({
+				content: "Only the person who ran this command can use this menu.",
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
 		const page = Number(rawPage) || 1;
 		const player = await requireMusicInteraction(interaction, client);
 		if (!player?.queue.current) return;
@@ -53,10 +64,10 @@ export default {
 				} else {
 					await player.queue.shuffle();
 				}
-				await interaction.editReply(buildQueueMessage(player, page));
+				await interaction.editReply(buildQueueMessage(player, page, ownerId));
 			} catch {
 				await interaction
-					.editReply(buildQueueMessage(player, page))
+					.editReply(buildQueueMessage(player, page, ownerId))
 					.catch(() => {});
 				await interaction
 					.followUp({
@@ -86,7 +97,7 @@ export default {
 			!track ||
 			trackIdentity(track) !== key
 		) {
-			await interaction.update(buildQueueMessage(player, page));
+			await interaction.update(buildQueueMessage(player, page, ownerId));
 			await interaction.followUp({
 				content: "That track is no longer in the queue.",
 				flags: MessageFlags.Ephemeral,
@@ -96,7 +107,9 @@ export default {
 
 		if (action === "move") {
 			const modal = new ModalBuilder()
-				.setCustomId(`queueMove:${index}:${page}:${key}`)
+				.setCustomId(
+					`queueMove:${index}:${page}:${key}${ownerId ? `:${ownerId}` : ""}`,
+				)
 				.setTitle("Move track")
 				.addComponents(
 					new ActionRowBuilder<TextInputBuilder>().addComponents(
@@ -116,7 +129,7 @@ export default {
 		try {
 			// Re-find by identity: another interaction may have shifted or removed it.
 			if (!player.queue.tracks.includes(track)) {
-				await interaction.editReply(buildQueueMessage(player, page));
+				await interaction.editReply(buildQueueMessage(player, page, ownerId));
 				await interaction.followUp({
 					content: "That track is no longer in the queue.",
 					flags: MessageFlags.Ephemeral,
@@ -130,10 +143,10 @@ export default {
 				await player.queue.move(track, 0);
 				await player.skip();
 			}
-			await interaction.editReply(buildQueueMessage(player, page));
+			await interaction.editReply(buildQueueMessage(player, page, ownerId));
 		} catch {
 			await interaction
-				.editReply(buildQueueMessage(player, page))
+				.editReply(buildQueueMessage(player, page, ownerId))
 				.catch(() => {});
 			await interaction
 				.followUp({
