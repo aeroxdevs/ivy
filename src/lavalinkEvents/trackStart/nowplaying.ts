@@ -14,6 +14,9 @@ export default {
 		track: TrackStructure | null,
 		_payload: TrackStartEvent,
 	) {
+		const startId = (startIds.get(player) ?? 0) + 1;
+		startIds.set(player, startId);
+
 		const speakCheck = await ensureBotCanSpeak(client, player.guildId);
 		if (!speakCheck.success) {
 			await sendToPlayerChannel(client, player, {
@@ -31,10 +34,9 @@ export default {
 		}
 
 		if (!track) return;
-		const startId = (startIds.get(player) ?? 0) + 1;
-		startIds.set(player, startId);
 		const isStillCurrent = () =>
 			startIds.get(player) === startId && player.queue.current === track;
+		if (!isStillCurrent()) return;
 		const accent = await artworkColor(track.info.artworkUrl);
 		if (!isStillCurrent()) return;
 		void sendNowplaying(
