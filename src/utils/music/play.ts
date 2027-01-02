@@ -28,11 +28,18 @@ async function searchResult(
 	query: string,
 	requester: { id: string; username: string; displayName: string },
 ): Promise<MusicResult> {
-	const result = await player.search({
+	let result = await player.search({
 		query,
 		source: SearchSources.Spotify,
 		requester,
 	});
+	if (
+		(result.loadType === LoadType.Error ||
+			result.loadType === LoadType.Empty) &&
+		!/^https?:\/\//i.test(query.trim())
+	) {
+		result = await player.search({ query, requester });
+	}
 	if (result.loadType === LoadType.Error) {
 		return fail(
 			`An error occurred while searching for music: ${result.exception?.message}`,
